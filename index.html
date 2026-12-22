@@ -134,12 +134,12 @@
 #menus .nutrition86 :is(th,td){padding:9px 4px}
 }
 @media print{.byday86 :is(td,th){font-size:8pt;padding:5pt 2pt}}
-.plan86,#office{scroll-margin-top:var(--top)}
+.plan86{scroll-margin-top:var(--top)}
 .plan86{font-variant-numeric:tabular-nums}
 .plan86 h3{font-size:clamp(1.16rem,1.5vw,1.36rem);line-height:1.28}
-.volume86,.formats86,.tariffs86,.reach86,.offers86{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.volume86,.formats86,.reach86,.offers86{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .volume86{grid-template-columns:1fr 1.2fr;align-items:center;background:var(--wash);border-radius:20px;padding:clamp(20px,3vw,38px);gap:4%}
-.volume86 p,.reach86 p,.formats86 p,.offers86 p,.conclusion86 p,.scope86 p,#office p+p{margin-top:10px}
+.volume86 p,.reach86 p,.formats86 p,.offers86 p,.conclusion86 p{margin-top:10px}
 .plan86 .explain86,.volume86 p.explain86{font-size:.94rem;line-height:1.5;color:var(--muted);margin-top:16px;max-width:95ch}
 .volume86 table{table-layout:fixed}
 .volume86 th,.volume86 td{vertical-align:middle;text-align:right;padding:10px 6px}
@@ -152,11 +152,11 @@
 .formats86 article,.offers86 article{background:white; border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2vw,28px)}
 .formats86 article>span{display:block;color:var(--accent);font-size:.92rem;font-weight:650;margin-bottom:14px}
 .reach86 p,.formats86 p,.offers86 ul{color:var(--muted)}
-.tariffs86{margin:18px 0 0;gap:0;background:#dfeeff;border-radius:16px;padding:22px 0}
-.tariffs86>div{padding:0 clamp(16px,2.3vw,32px);display:grid;gap:3px}
-.tariffs86>div+div{border-left:1px solid #b2cde9}
-.tariffs86 strong,.offers86 strong{letter-spacing:-.045em;line-height:1.18;font-weight:670;display:block;font-size:clamp(1.8rem,3vw,2.55rem);color:var(--accent)}
-.tariffs86 small{color:var(--muted);font-size:.9rem}
+
+
+
+
+
 .plan86 .fold{margin-top:24px}
 .plan86 .fold+.fold{margin-top:0}
 .check86,.offers86 ul{padding-left:1.2em}
@@ -168,45 +168,41 @@
 .offers86{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .offers86 article{display:flex;flex-direction:column;--ink:#102d53;--accent:#104bc3;--muted:#345270;color:var(--ink);border:0;padding:clamp(22px,2.4vw,36px)}
 .offers86 article:first-child{background:#e5f1ff}
-.offers86 strong{margin:12px 0 4px;font-size:clamp(2.3rem,3.8vw,3.4rem)}
+.offers86 strong{letter-spacing:-.045em;line-height:1.18;font-weight:670;display:block;color:var(--accent);margin:12px 0 4px;font-size:clamp(2.3rem,3.8vw,3.4rem)}
 .offers86 ul{margin:18px 0 24px}
 .offers86 li::marker{color:var(--accent)}
 .offers86 footer{margin-top:auto;padding-top:16px;border-top:1px solid #c1d3e6;font-weight:640;font-size:1rem}
-.scope86 th,.scope86 td{text-align:left;width:36%}
-.scope86 tr>:first-child{width:28%}
-.scope86 tbody tr:last-child>*{font-weight:680}
-.extra86,.scope86 p{color:var(--muted);font-size:.94rem}
+.extra86{color:var(--muted);font-size:.94rem}
 .extra86{margin-top:15px}
 .conclusion86{border-left:3px solid #8bc3ff;padding-left:22px;margin-top:34px;max-width:94ch}
 #summary .to-top{color:var(--muted)}
 @media screen and (max-width:1000px){.volume86{grid-template-columns:1fr;gap:12px}.reach86{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media screen and (max-width:780px){
-.formats86,.offers86,.tariffs86,.reach86{grid-template-columns:1fr;gap:14px}
+.formats86,.offers86,.reach86{grid-template-columns:1fr;gap:14px}
 .formats86 article{display:grid;grid-template-columns:auto 1fr;gap:0 12px}
 .formats86 article>span{margin:0;line-height:1.73}
 .formats86 p{grid-column:2}
-.tariffs86{padding:16px;gap:12px}
-.tariffs86>div{padding:0;grid-template-columns:1fr auto;align-items:center}
-.tariffs86>div+div{border:0;border-top:1px solid #b2cde9;padding-top:12px}
-.tariffs86 strong{font-size:1.48rem;text-align:right}
-.tariffs86 span{grid-column:2;grid-row:2;font-size:.85rem;text-align:right}
-.tariffs86 small{grid-column:1;grid-row:2;font-size:.85rem}
+
+
+
+
+
+
 .volume86{padding:16px}
 .volume86 table{font-size:.85rem}
 .volume86 td span{font-size:1rem}
 .volume86 :is(td,th){padding:9px 2px}
 .volume86 th:first-child{width:30%}
 .volume86 tr>:last-child{width:40%}
-.scope86 table,.scope86 tbody,.scope86 tr,.scope86 tbody th{display:block;width:100%!important}
-.scope86 thead{display:none}
-.scope86 tr{padding:12px 0;border-bottom:1px solid var(--line)}
-.scope86 :is(td,th){border:none;padding:3px 0}
-.scope86 td{display:grid;grid-template-columns:64px 1fr;gap:6px;width:100%;line-height:1.42}
-.scope86 td:before{content:attr(data-label);color:var(--muted);font-size:.85rem}
 .conclusion86{padding-left:14px}
 }
-@media screen and (max-width:390px){.volume86 table{font-size:.77rem}.volume86 td span{font-size:.9rem}.tariffs86 small,.tariffs86 span{font-size:.77rem}.tariffs86 strong{font-size:1.25rem}.tariffs86 b{font-size:.9rem}.volume86 th:first-child{width:32%}}
-@media print{.plan86{break-before:auto!important}.plan86 article,.volume86,.tariffs86,.conclusion86{break-inside:avoid}.plan86 p,.plan86 li,.plan86 td,.plan86 th,.plan86 small,.offers86 footer{font-size:9pt!important}.plan86 .fold>.inner{display:block!important}.offers86 article{border:1px solid #b1c9de;padding:14px}.offers86 strong{font-size:22pt}.volume86{gap:12px;padding:10pt}.reach86{gap:10pt}.plan86 h3{font-size:12pt}.scope86 tr{break-inside:avoid}}
+@media screen and (max-width:390px){.volume86 table{font-size:.77rem}.volume86 td span{font-size:.9rem}.volume86 th:first-child{width:32%}}
+@media print{.plan86{break-before:auto!important}.plan86 article,.volume86,.conclusion86{break-inside:avoid}.plan86 p,.plan86 li,.plan86 td,.plan86 th,.plan86 small,.offers86 footer{font-size:9pt!important}.plan86 .fold>.inner{display:block!important}.offers86 article{border:1px solid #b1c9de;padding:14px}.offers86 strong{font-size:22pt}.volume86{gap:12px;padding:10pt}.reach86{gap:10pt}.plan86 h3{font-size:12pt}}
+.offers86 .flow86{margin:auto 0 20px;font-size:.97rem;color:var(--muted)}
+.offers86 .flow86 b{display:block;color:var(--ink);margin-bottom:5px}
+.offers86 article footer{margin-top:0}
+#launch .formats86{margin-bottom:0}
+#launch .clienttake{max-width:86ch}
 </style>
 </head>
 <body>
@@ -224,7 +220,7 @@
   <div class="bar wrap">
     <a class="brand" href="#idea" aria-label="Пироговая компания. К началу"><img src="assets/logo.svg?v=b0a10c276ee4" alt="Пироговая компания" width="83" height="63"></a>
     <nav id="nav" aria-label="Разделы анализа">
-      <a href="#idea">Рынок</a><a href="#audience">Покупатели</a><a href="#companies">Конкуренты</a><a href="#week">Меню</a><a href="#menus">Сравнение</a><a href="#prospects">Перспективы</a><a href="#launch">Запуск</a><a href="#reach">Продвижение</a><a href="#summary">Стоимость</a>
+      <a href="#idea">Рынок</a><a href="#audience">Покупатели</a><a href="#companies">Конкуренты</a><a href="#week">Меню</a><a href="#menus">Сравнение</a><a href="#prospects">Перспективы</a><a href="#launch">Наборы</a><a href="#reach">Продвижение</a><a href="#summary">Стоимость</a>
     </nav>
     <div class="tools">
       <button class="print" type="button" aria-label="Печать" title="Распечатать обзор"><svg class="icon" aria-hidden="true"><use href="#printer"/></svg></button>
@@ -267,7 +263,7 @@
 <tr><th scope="row"><a href="https://xfirm.ru/company/7724457620">Level Kitchen</a></th><td data-label="Выручка">2,12 млрд ₽</td><td data-label="Прибыль / убыток"><strong class="loss">−83,2 млн ₽</strong></td><td data-label="Рентабельность"><strong class="loss">−3,9%</strong></td></tr>
 <tr><th scope="row"><a href="https://xfirm.ru/company/7811715411">Grow Food</a></th><td data-label="Выручка">5,82 млрд ₽</td><td data-label="Прибыль / убыток"><strong class="loss">−442,2 млн ₽</strong></td><td data-label="Рентабельность"><strong class="loss">−7,6%</strong></td></tr>
     </tbody></table></div>
-    <p class="clienttake"><strong>В чём преимущество Пироговой</strong><br>У Пироговой уже есть кухня, доставка и постоянные покупатели. Для пробного запуска можно собрать набор из блюд действующего меню и предложить его тем, кто уже заказывает готовую еду.</p>
+    <p class="clienttake"><strong>В чём преимущество Пироговой</strong><br>У Пироговой уже есть кухня, доставка и постоянные покупатели. Для первых заказов предлагаю собрать набор из блюд действующего меню.</p>
   </section>
   <section class="wash" id="audience"><div class="wrap chapter">
     <div class="chapter-heading"><h2>Кому нужна готовая еда на неделю</h2>
@@ -291,7 +287,7 @@
         <div><strong>6%</strong><b>Практически весь рацион</b></div>
       </div>
     </div>
-    <p class="clienttake"><strong>Что предложить клиентам Пироговой</strong><br>Вместе с полным рационом на неделю стоит проверить спрос на обеды, ужины и наборы на 2–3 дня. Первыми их можно предложить тем, кто регулярно заказывает супы, салаты и горячие блюда.</p>
+    <p class="clienttake"><strong>Кому предложить пробный набор</strong><br>Рекомендую начать с покупателей, которые регулярно заказывают в Пироговой супы, салаты и горячие блюда. Они уже знакомы с меню и размером порций.</p>
   </div></section>
   <section id="companies" class="wrap chapter">
     <div class="chapter-heading">
@@ -315,7 +311,7 @@
               <div class="inner">
                 <p>По будням принимают заказы до 10:00, привозят с 12:00 до 14:00. К каждому обеду добавляют булочку.</p>
                 <div class="tablebox"><table><thead><tr><th scope="col">День</th><th scope="col">Суп</th><th scope="col">Горячее с гарниром</th><th scope="col">Салат</th></tr></thead><tbody><tr><th scope="row">Пн</th><td data-label="Суп">Домашняя лапша</td><td data-label="Горячее с гарниром">Куриная отбивная с пюре</td><td data-label="Салат">Оливье</td></tr><tr><th scope="row">Вт</th><td data-label="Суп">Уха</td><td data-label="Горячее с гарниром">Мясная котлета с картофелем по-деревенски</td><td data-label="Салат">Крабовый</td></tr><tr><th scope="row">Ср</th><td data-label="Суп">Солянка</td><td data-label="Горячее с гарниром">Курица в сливочном соусе с макаронами</td><td data-label="Салат">Свежие овощи</td></tr><tr><th scope="row">Чт</th><td data-label="Суп">Борщ</td><td data-label="Горячее с гарниром">Жаркое из свинины</td><td data-label="Салат">Винегрет</td></tr><tr><th scope="row">Пт</th><td data-label="Суп">Гороховый суп</td><td data-label="Горячее с гарниром">Свиной гуляш с гречкой</td><td data-label="Салат">Свекольный</td></tr></tbody></table></div>
-                <a class="plain" href="#office">Цены на обеды <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+
               </div></details>
 <details class="company lunch-row"><summary><b><a href="https://gurmanfoodsurgut.ru/korporativnoe-pitanie" target="_blank" rel="noopener noreferrer">GurmanFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span>Корпоративная доставка от 10 обедов</span><strong>от 525 ₽ за обед</strong><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><p>В тариф «Оптимальный» входят салат или закуска, суп и горячее. Обеды привозят к согласованному времени. Для организаций доступна постоплата.</p></div></details>
 </div><div class="roster" data-panel="city" data-id="1"><h3 class="forprint">Москва</h3>
@@ -335,7 +331,7 @@
 <details class="company moscow" data-group="Обеды и розница"><summary><b><a href="https://vkusvill.ru/b2b/pitanie-v-ofis/" target="_blank" rel="noopener noreferrer">ВкусВилл Бизнес<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span class="tagprice">Питание для сотрудников</span><span>Объединить заказы коллег и привезти обеды к началу перерыва.</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><p>Организация выбирает блюда и перекусы по отдельности. Доставка бесплатная. Доступны предоплата и постоплата в течение пяти рабочих дней.</p></div></details>
 
 </div></div>
-<p class="clienttake"><strong>Что стоит попробовать Пироговой</strong><br>Основные конкуренты в Сургуте специализируются на полноценных дневных рационах. Пироговая может дополнительно предложить покупателям более гибкие варианты питания — только обеды, только ужины или их комбинацию на несколько дней.<br><br>Такие наборы можно сформировать из уже существующего меню.</p>
+<p class="clienttake"><strong>Чем Пироговая может отличаться</strong><br>У трёх рассмотренных сервисов в Сургуте основной продукт — питание на весь день. Предлагаю проверить спрос на более гибкий вариант — обеды или ужины на неделю.</p>
     <div class="chapter-heading subchapter">
       <h2>Примеры рационов конкурентов</h2>
       
@@ -1707,7 +1703,7 @@
       </div>
       <div class="switch controls narrow86 rivals-switch choose86" role="group" aria-label="Конкурент для сравнения" data-choice="brand"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
       <div class="nutrition86" role="region" aria-label="Сравнение четырёх меню за неделю"><table><thead><tr><th scope="col">В среднем за день</th><th scope="col"><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">Пироговая<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Сургут</small></th><th scope="col"><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Balance · Сургут</small></th><th scope="col"><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Slim Balance · Сургут</small></th><th scope="col"><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Normal · Москва</small></th></tr></thead><tbody><tr><th scope="row">Блюд в день</th><td>7</td><td>5</td><td>6</td><td>5</td></tr><tr><th scope="row">Ккал в день</th><td>1 947</td><td>1 934</td><td>1 783</td><td>1 409</td></tr><tr><th scope="row">Белки, г</th><td>80</td><td>104,3</td><td>124,7</td><td>91,6</td></tr><tr><th scope="row">Жиры, г</th><td>121,6</td><td>75,3</td><td>74,7</td><td>59,4</td></tr><tr><th scope="row">Углеводы, г</th><td>132</td><td>209,9</td><td>152,9</td><td>126,9</td></tr><tr><th scope="row">Цена за неделю</th><td>9 929 ₽<small>По меню, без доставки</small></td><td>10 500 ₽</td><td>11 600 ₽</td><td>10 620 ₽</td></tr></tbody></table></div>
-      <p class="clienttake takeaway86"><strong>Что стоит доработать</strong><br>При сопоставимой калорийности в рационе Пироговой в среднем на 24 г меньше белка и на 46 г больше жиров в день, чем в ProFood Balance. Для линейки правильного питания стоит пересмотреть состав и пропорции блюд.</p>
+      <p class="clienttake takeaway86"><strong>Что стоит доработать</strong><br>При сопоставимой калорийности в рационе Пироговой в среднем на 24 г меньше белка и на 46 г больше жиров в день, чем в ProFood Balance. Если Пироговая решит запустить линейку правильного питания, рекомендую пересмотреть состав и пропорции блюд.</p>
       <details class="fold menu86"><summary>Сравнить меню по блюдам <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
       <div class="inner"><div class="control-line">
         <div class="switch rivals-switch controls" data-choice="brand" role="group" aria-label="Сравнить с сервисом"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
@@ -2288,12 +2284,11 @@
   <section id="prospects" class="wrap chapter plan86">
   <div class="chapter-heading">
     <h2>Стоит ли запускать доставку рационов?</h2>
-    <p><strong>Рекомендуем начать с пробных продаж на сайте Пироговой.</strong> Кухня, доставка и постоянные покупатели уже есть. За первый месяц можно проверить, сколько людей возвращаются за следующей неделей и сколько Пироговая зарабатывает на каждом заказе.</p>
+    <p><strong>Рекомендую начать с тестовых продаж на сайте Пироговой.</strong> У компании уже есть кухня, доставка и постоянные покупатели. За первый месяц можно оценить, как часто клиенты заказывают повторно и сколько прибыли приносит каждый заказ.</p>
   </div>
   <div class="volume86">
     <div><h3>Выручка и нагрузка на кухню</h3>
-    <p>Для расчёта взяли полный рацион за <b>8 990 ₽ в неделю</b>. Каждый покупатель заказывает по семь блюд в день и оплачивает четыре недели подряд.</p>
-    <p class="explain86">Это примеры при разном числе постоянных покупателей. Для расчёта прибыли нужно вычесть все расходы.</p></div>
+    <p>Для расчёта я взял полный рацион за <b>8 990 ₽ в неделю</b>. Каждый покупатель получает семь блюд в день и оплачивает четыре недели подряд.</p></div>
     <table aria-label="Выручка за четыре недели и объём производства"><thead><tr><th scope="col">Покупатели</th><th scope="col">Порций в день</th><th scope="col">Выручка за 4 недели</th></tr></thead><tbody>
     <tr><th scope="row">10</th><td>70</td><td><span style="--share:20%">359 600 ₽</span></td></tr>
 <tr><th scope="row">20</th><td>140</td><td><span style="--share:40%">719 200 ₽</span></td></tr>
@@ -2304,67 +2299,40 @@
 </section>
 
 <section id="launch" class="wash plan86"><div class="wrap chapter">
-  <div class="chapter-heading"><h2>Что предлагаем запустить</h2>
-  <p>Начнём с домашней еды на несколько дней. Покупатель сможет заказать полный рацион или выбрать только те приёмы пищи, на которые у него не хватает времени.</p></div>
+  <div class="chapter-heading"><h2>Какие наборы предложить покупателям</h2></div>
   <div class="formats86">
-    <article><span>01</span><h3>Полный рацион</h3><p>Завтрак, обед, полдник и ужин на одного человека. Семь блюд в день, меню на пять или семь дней.</p></article>
-    <article><span>02</span><h3>Обеды и ужины</h3><p>Для тех, кто завтракает дома. Днём можно взять обед на работу, вечером — разогреть готовый ужин.</p></article>
-    <article><span>03</span><h3>Обеды на будни</h3><p>Пять обедов с понедельника по пятницу. Для организаций объединим заказы сотрудников с доставкой к обеденному перерыву.</p></article>
+    <article><span>01</span><h3>Полный рацион</h3><p>Завтрак, обед, полдник и ужин на одного человека. На выбор — пять рабочих дней или вся неделя.</p></article>
+    <article><span>02</span><h3>Обеды в офис</h3><p>Только обеды с понедельника по пятницу. Коллеги могут объединить заказы и получить их к началу обеденного перерыва.</p></article>
+    <article><span>03</span><h3>Ужины домой</h3><p>Только ужины на будние вечера. Можно заказать порции на одного или выбрать набор на двоих.</p></article>
   </div>
-  <h3>Предварительные цены на полный рацион</h3>
-  <div class="tariffs86">
-    <div><b>На пробу · 2 дня</b><strong>2 490 ₽</strong><span>1 245 ₽ в день</span><small>14 блюд · 1 доставка</small></div><div><b>Пять будней</b><strong>6 490 ₽</strong><span>1 298 ₽ в день</span><small>35 блюд · 3 доставки</small></div><div><b>Полная неделя</b><strong>8 990 ₽</strong><span>1 284 ₽ в день</span><small>49 блюд · 4 доставки</small></div>
-  </div>
-  <p class="explain86">Пробный набор доступен один раз, без автопродления. Цены включают доставку по основной зоне Сургута. Перед запуском Пироговой нужно подтвердить себестоимость, сроки хранения и график доставки.</p>
-  <details class="fold"><summary>Что подготовить на кухне <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner">
-    <ul class="check86"><li>Сверить вес порций, калорийность и БЖУ с технологическими картами. Для будущей линейки правильного питания проработать блюда с большим содержанием белка.</li>
-    <li>Составить меню на две недели, расширить выбор супов и гарниров, подобрать замены и варианты порций.</li>
-    <li>Проверить сроки годности каждого блюда, условия перевозки и вкус после разогрева. По результатам утвердить частоту доставок.</li>
-    <li>Для каждого формата посчитать затраты на продукты, работу кухни, упаковку, доставку, списания, привлечение покупателя, налоги и долю общих расходов.</li></ul>
-  </div></details>
-  <details class="fold" id="office"><summary>Сколько может стоить обед для офиса <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner">
-    <p>Лапша с курицей, отбивная с пюре и оливье по меню Пироговой стоят <strong>552 ₽</strong> без доставки. В «Ешь, как дома!» похожий комплекс с булочкой стоит <strong>390 ₽</strong>, от шести порций доставка бесплатная. У GurmanFood комплекс с супом и горячим стоит от <strong>525 ₽</strong> при заказе от десяти обедов.</p>
-    <p>Для офисов предлагаем рассчитать отдельное меню и минимальное число порций на один адрес. От этого зависит, какую цену можно предложить организациям.</p></div></details>
+  <p class="clienttake"><strong>Первый заказ</strong><br>Предлагаю начать с пробного набора на два дня со скидкой. Покупатель сможет оценить вкус и размер порций, прежде чем оплачивать целую неделю.</p>
 </div></section>
 <section id="reach" class="wrap chapter plan86">
-  <div class="chapter-heading"><h2>Как привлекать покупателей</h2><p>Первые заказы предлагаем получить через сайт и действующую доставку. Параллельно можно проверить спрос в офисах. Для привлечения новой аудитории предусмотрели тестовую рекламу в варианте с отдельным сайтом.</p></div>
-  <div class="reach86"><article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a5 5 0 0 1 4 5v1"/></svg>Постоянные покупатели</h3><p>Предложить пробный набор тем, кто уже заказывает готовые блюда. Для рассылок использовать базу клиентов, согласившихся получать предложения.</p></article>
-<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 10h8M8 14h3v3H8zM15 14h1v3h-2"/></svg>Вкладыши в заказы</h3><p>Вложить в заказы Пироговой листовку с предложением двух дней питания за 2 490 ₽. Отдельный QR-код поможет отследить заказы.</p></article>
-<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2M6 13h7M6 16h4"/></svg>Сайт Пироговой</h3><p>Разместить предложение на главной странице, в меню сайта и после оформления заказа. На странице набора показать блюда на оба дня.</p></article>
-<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V3h12v18M16 9h4v12M8 7h.5M11.5 7h.5M8 11h.5M11.5 11h.5M8 21v-5h4v5"/></svg>Организации</h3><p>Предложить пробный обед сотрудникам ближайших офисов, клиник и автосалонов. Согласовать общую доставку и время перерыва.</p></article>
-<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>Яндекс Директ</h3><p>Проверить спрос в Сургуте по запросам о еде на неделю, готовых рационах и обедах в офис. Сравнить стоимость оплаченного заказа по каждому направлению.</p></article>
-<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>Соцсети и ретаргетинг</h3><p>Показать реальные порции и распаковку заказа на два дня. Напомнить о пробном наборе тем, кто уже смотрел меню на сайте.</p></article></div>
+  <div class="chapter-heading"><h2>Как привлекать покупателей</h2></div>
+  <div class="reach86"><article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a5 5 0 0 1 4 5v1"/></svg>Постоянные покупатели</h3><p>В первой рассылке рекомендую предложить пробный набор подписчикам, которые уже заказывали готовые блюда.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 10h8M8 14h3v3H8zM15 14h1v3h-2"/></svg>Вкладыши в заказы</h3><p>К каждому заказу можно приложить листовку со скидкой на первые два дня питания и QR-кодом для перехода к меню.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2M6 13h7M6 16h4"/></svg>Сайт Пироговой</h3><p>На главной странице и в разделе «Полезная еда» стоит показать пробный набор со ссылкой на меню и условия доставки.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V3h12v18M16 9h4v12M8 7h.5M11.5 7h.5M8 11h.5M11.5 11h.5M8 21v-5h4v5"/></svg>Организации</h3><p>Для сотрудников ближайших офисов, клиник и автосалонов можно организовать пробный обед с доставкой на один адрес.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>Яндекс Директ</h3><p>Для отдельного сайта запущу рекламу в Сургуте по запросам о готовой еде на неделю, рационах и обедах в офис.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>Соцсети и ретаргетинг</h3><p>В соцсетях можно показать, как выглядит набор на два дня. Реклама напомнит о нём тем, кто уже смотрел меню.</p></article></div>
 </section>
 <section id="summary" class="ink plan86"><div class="wrap chapter">
   <div class="chapter-heading"><h2>Варианты запуска и стоимость</h2></div>
   <div class="offers86">
-    <article><h3>Тестовый запуск</h3><strong>30 000 ₽</strong><p>Проверим спрос среди покупателей Пироговой на действующем сайте.</p>
-    <ul><li>Оформим раздел с готовыми наборами, меню по дням и выбором срока.</li><li>Подключим заказ через корзину или форму с подтверждением оператором.</li><li>Подготовим баннеры, макет вкладыша и настроим отслеживание заказов.</li></ul>
+    <article><h3>Тестовый запуск</h3><strong>30 000 ₽</strong>
+    <p>Создам отдельный раздел на pirogi86.ru для первых продаж среди клиентов Пироговой.</p>
+    <ul><li>Покажу состав наборов, меню по дням, цены и условия доставки.</li><li>Добавлю форму обратного звонка и настрою отслеживание заявок.</li><li>Подготовлю баннер для сайта и макет вкладыша с QR-кодом.</li></ul>
+    <p class="flow86"><b>Как покупатель оформит заказ</b>Покупатель оставляет номер телефона. Оператор Пироговой перезванивает, уточняет набор, срок и адрес доставки. Корзина сайта не используется.</p>
     <footer>30 000 ₽ за работу · без платной рекламы</footer></article>
-    <article><h3>Отдельный проект</h3><strong>150 000 ₽</strong><p>Разработаем самостоятельный сайт с конструктором питания и запустим рекламу в Сургуте.</p>
-    <ul><li>Создадим адаптивный сайт с каталогом программ и меню по дням.</li><li>Добавим выбор приёмов пищи, замену блюд и автоматический пересчёт цены.</li><li>Разместим предложение на сайте Пироговой, подготовим вкладыш, настроим аналитику и Яндекс Директ.</li></ul>
-    <footer>130 000 ₽ за работу + 20 000 ₽ на рекламу</footer></article>
+    <article><h3>Отдельный проект</h3><strong>150 000 ₽</strong>
+    <p>Разработаю самостоятельный сайт с конструктором питания и запущу рекламу в Сургуте.</p>
+    <ul><li>Создам дизайн и каталог рационов с фотографиями, составом блюд и меню по дням.</li><li>Добавлю выбор срока, приёмов пищи и замену блюд с пересчётом стоимости.</li><li>Размещу предложение на сайте Пироговой, подготовлю вкладыш, настрою аналитику и Яндекс Директ.</li></ul>
+    <p class="flow86"><b>Как покупатель оформит заказ</b>Покупатель собирает рацион, видит итоговую цену и оформляет заказ на сайте. Оператор подтверждает доставку.</p>
+    <footer>90 000 ₽ за работу + 60 000 ₽ на рекламу</footer></article>
   </div>
-  <details class="fold scope86"><summary>Сравнить состав работ и бюджет <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-  <div class="inner"><table aria-label="Состав работ по двум вариантам запуска"><thead><tr><th scope="col">Состав работ</th><th scope="col">Тестовый запуск</th><th scope="col">Отдельный проект</th></tr></thead><tbody><tr><th scope="row">Площадка</th><td data-label="Тест">Раздел pirogi86.ru</td><td data-label="Проект">Отдельный сайт и размещение на pirogi86.ru</td></tr>
-<tr><th scope="row">Дизайн</th><td data-label="Тест">В стиле Пироговой</td><td data-label="Проект">Индивидуальный дизайн</td></tr>
-<tr><th scope="row">Меню</th><td data-label="Тест">Готовые наборы по дням, фото и цены</td><td data-label="Проект">Каталог рационов с фото, составом и БЖУ</td></tr>
-<tr><th scope="row">Выбор питания</th><td data-label="Тест">Готовый набор и срок</td><td data-label="Проект">Конструктор по дням и приёмам пищи</td></tr>
-<tr><th scope="row">Замены</th><td data-label="Тест">Через оператора</td><td data-label="Проект">На сайте из доступных вариантов</td></tr>
-<tr><th scope="row">Стоимость заказа</th><td data-label="Тест">Фиксированная за набор</td><td data-label="Проект">Пересчитывается при изменении меню</td></tr>
-<tr><th scope="row">Оформление</th><td data-label="Тест">Корзина Пироговой или форма заявки</td><td data-label="Проект">Оформление на сайте с подтверждением оператором</td></tr>
-<tr><th scope="row">Материалы</th><td data-label="Тест">Баннеры и макет вкладыша</td><td data-label="Проект">Баннеры и макет вкладыша</td></tr>
-<tr><th scope="row">Аналитика</th><td data-label="Тест">Источники заявок и заказов</td><td data-label="Проект">Источники заказов и результаты рекламы</td></tr>
-<tr><th scope="row">Контекстная реклама</th><td data-label="Тест">Без платного запуска</td><td data-label="Проект">Настройка и тестовая кампания</td></tr>
-<tr><th scope="row">Наши работы</th><td data-label="Тест">30 000 ₽</td><td data-label="Проект">130 000 ₽</td></tr>
-<tr><th scope="row">Рекламный бюджет</th><td data-label="Тест">0 ₽</td><td data-label="Проект">20 000 ₽</td></tr>
-<tr><th scope="row">Всего на запуск</th><td data-label="Тест">30 000 ₽</td><td data-label="Проект">150 000 ₽</td></tr></tbody></table>
-  <p>В отдельном проекте 110 000 ₽ заложено на проектирование, дизайн и разработку сайта, 10 000 ₽ — на размещение на pirogi86.ru и рекламные материалы, ещё 10 000 ₽ — на настройку рекламы и аналитики.</p>
-  <p>При переходе с тестового запуска на отдельный сайт в течение трёх месяцев можно обсудить зачёт стоимости работ, которые получится использовать повторно.</p>
-  <p>В обоих вариантах Пироговая предоставляет фотографии, цены и состав блюд, готовит и доставляет заказы. Обработку заявок и переносы ведёт оператор Пироговой. Личный кабинет, автосписания и интеграцию с производственной системой можно оценить отдельно.</p></div></details>
-  <p class="extra86">Предварительная оценка запуска. Печать вкладышей, новая фотосъёмка и дальнейшее ведение рекламы в стоимость не входят.</p>
-  <div class="conclusion86"><h3>Наша рекомендация</h3><p>Начать с раздела на сайте Пироговой за <strong>30 000 ₽</strong>. В первый месяц отследить, сколько покупателей после пробных двух дней оплачивают пять или семь дней и сколько возвращаются за следующей неделей по обычной цене.</p>
-  <p>Если покупатели заказывают снова, каждый рацион приносит прибыль и кухня справляется с нагрузкой, стоит перейти к отдельному сайту и расширить рекламу.</p></div>
+  <p class="extra86">Печать вкладышей, новая фотосъёмка и дальнейшее ведение рекламы оплачиваются отдельно.</p>
+  <div class="conclusion86"><h3>Моя рекомендация</h3><p>Для первого месяца я бы выбрал тестовый запуск за <strong>30 000 ₽</strong>. Главный показатель — сколько покупателей после пробы оплатят питание на пять или семь дней, а затем закажут его снова по обычной цене.</p>
+  <p>Если клиенты возвращаются, заказы приносят прибыль и кухня справляется с нагрузкой, рекомендую перейти к отдельному сайту и подключить рекламу.</p></div>
   <a class="plain to-top" href="#idea">К началу <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
 </div></section>
 </main>
@@ -2408,10 +2376,6 @@
       updateChoice(group,button);
     });
   }
-  const office = $('#office');
-  const revealOffice = () => { if (location.hash === '#office') office.open = true; };
-  window.addEventListener('hashchange', revealOffice);
-  revealOffice();
   const nav = $('#nav');
   const toggle = $('.toggle');
   function openNav(value) {
