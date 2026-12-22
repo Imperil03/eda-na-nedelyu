@@ -98,6 +98,56 @@
 .quick86 button{padding:6px 10px;font-size:.87rem}
 }
 @media print{.nutrition86 table{min-width:0}.nutrition86 :is(th,td){padding:5pt}.nutrition86{overflow:visible}.quick86{display:none}}
+#profiles summary a,#samples h3 a,#menus .nutrition86 a{color:var(--ink);text-decoration:none}
+#profiles summary a:is(:hover,:focus-visible),#samples h3 a:is(:hover,:focus-visible),#menus .nutrition86 a:is(:hover,:focus-visible){color:var(--accent)}
+#menus .nutrition86 a .icon,#samples h3 .icon{width:.75em;height:.75em;color:var(--accent)}
+#profiles .office86{margin:24px 0 6px}
+#companies .subchapter,#menus .chapter-heading,#week .chapter-heading{margin-bottom:18px}
+#samples .sample-heading{padding:18px 0 14px}
+#samples h3 span{color:var(--muted);font-size:.88em;font-weight:450}
+#samples .plate-info .dishstat{padding-top:3px}
+.week-facts{margin:18px 0 24px}
+#week .portion .energy{font:inherit;color:inherit}
+#week .week-total{margin-bottom:18px}
+#menus .takeaway86{margin:22px 0;max-width:86ch}
+#menus .nutrition86 small{font-weight:450}
+.narrow86,.smallDay86{display:none}
+.byday86 table{font-variant-numeric:tabular-nums}
+.byday86 :is(td,th){text-align:right;vertical-align:middle;padding:11px 8px}
+.byday86 th:first-child:not(.bju){text-align:left}
+.byday86 .wide86 th[colspan]{text-align:center;background:var(--wash);border-left:2px solid white}
+.byday86 .amt:not(small){background:#eff6ff;white-space:nowrap}
+.byday86 .bju+.amt{background:white;font-weight:660}
+.byday86 .mean86>*,.byday86 tfoot>*{font-weight:680}
+.byday86 tfoot tr>*:is(th,td){background:#dcecff;color:#093c96}
+.byday86 small{display:block;margin-top:10px;color:var(--muted);font-size:.84rem}
+@media screen and (max-width:900px){
+.byday86 .narrow86{display:flex;width:fit-content;max-width:100%;margin-bottom:10px}
+.byday86 .wide86,.byday86:has([data-value="cost"][aria-pressed=true]) .bju,.byday86:has([data-value="food"][aria-pressed=true]) :is(.amt,tfoot){display:none}
+.byday86 .smallDay86{display:table-cell}
+.byday86 :is(td,th){padding:10px 4px}
+}
+@media screen and (max-width:780px){
+#menus .choose86{display:grid;grid-template-columns:1fr 1.55fr .85fr;width:100%;margin-bottom:12px;background:#deebf9}
+#menus .nutrition86 table{min-width:0;width:100%;table-layout:fixed}
+#menus .nutrition86 tr>:first-child{position:static;width:31%;box-shadow:none}
+#menus .nutrition86 tr>:nth-child(2){width:34%}
+#menus .nutrition86 :is(th,td){padding:10px 5px;font-size:clamp(.78rem,3.5vw,.93rem);line-height:1.36}
+#menus .nutrition86 small{margin-top:5px;display:block;font-size:.84em}
+#menus .nutrition86 a{overflow-wrap:anywhere}
+#menus .choose86:has([data-value="1"][aria-pressed=true])+.nutrition86 tr>:is(:nth-child(4),:nth-child(5)),
+#menus .choose86:has([data-value="0"][aria-pressed=true])+.nutrition86 tr>:is(:nth-child(3),:nth-child(5)),
+#menus .choose86:has([data-value="2"][aria-pressed=true])+.nutrition86 tr>:is(:nth-child(3),:nth-child(4)){display:none}
+#week .byday86 table{font-size:clamp(.73rem,3.32vw,.93rem)}
+.byday86 .narrow86 button{padding:.65em .78em;font-size:.85rem}
+#samples .sample-heading{gap:6px}
+}
+@media screen and (max-width:420px){
+#week .byday86 :is(td,th){padding:9px 2px;letter-spacing:-.025em}
+#week .byday86 .narrow86 button{font-size:.8rem;padding:.68em .57em}
+#menus .nutrition86 :is(th,td){padding:9px 4px}
+}
+@media print{.byday86 :is(td,th){font-size:8pt;padding:5pt 2pt}}
 </style>
 </head>
 <body>
@@ -187,8 +237,8 @@
   <section id="companies" class="wrap chapter">
     <div class="chapter-heading">
       <h2>Что предлагают конкуренты</h2>
-      <p data-panel="city" data-id="0">В Сургуте сервисы доставки предлагают рационы для снижения веса, поддержания формы и набора массы. Есть и повседневные меню — «Не хочу готовить» у «Твоего выбора» и Everyday у ProFood.</p>
-      <p data-panel="city" data-id="1">В Москве можно заказать еду в больших контейнерах, собрать меню из отдельных блюд или исключить нелюбимые продукты. Посмотрим, какие из этих решений подойдут Пироговой.</p>
+      <p data-panel="city" data-id="0">В Сургуте сервисы предлагают рационы для снижения веса, поддержания формы и набора массы. Для повседневного питания есть программы «Не хочу готовить» и Everyday.</p>
+      <p data-panel="city" data-id="1">У московских сервисов Пироговая может перенять идеи семейных наборов, конструктора меню и замены блюд.</p>
     </div>
     <div class="tabs-head">
       <div class="switch controls" role="group" aria-label="Город" data-choice="city"><button type="button" data-value="0" aria-pressed="true">Сургут</button><button type="button" data-value="1" aria-pressed="false">Москва</button></div>
@@ -198,9 +248,9 @@
 <details class="company city-row" data-group="Рационы"><summary><b><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span class="statcell" data-title="За весь срок"><span data-five="5 950–10 150 ₽" data-seven="8 250–13 950 ₽">8 250–13 950 ₽</span></span><span class="statcell" data-title="За день"><span data-five="1 190–2 030 ₽" data-seven="1 179–1 993 ₽">1 179–1 993 ₽</span></span><span class="statcell" data-title="Блюд в день">3–6</span><span class="calrange">950–3 150</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><div class="terms86"><p><strong>Первый заказ</strong>Можно заказать один день. Slim Balance на 950 ккал — 1 200 ₽ до скидки. На первый заказ заявлена скидка 15%.</p><p><strong>Доставка</strong>В пределах Сургута бесплатно, с 19:00 до 23:00. Возможна доставка в день заказа.</p><p><strong>Замены</strong>На сайте нет условий замены блюд по просьбе клиента.</p></div><div class="tablebox"><table><thead><tr><th scope="col">Программа</th><th scope="col">Ккал/день</th><th scope="col">Блюд в день</th><th scope="col">5 дней</th><th scope="col">7 дней</th></tr></thead><tbody><tr><th scope="row">Slim Balance</th><td data-label="Ккал/день">950</td><td data-label="Блюд в день">3</td><td data-label="5 дней">5 950 ₽</td><td data-label="7 дней">8 250 ₽</td></tr><tr><th scope="row">Slim Balance</th><td data-label="Ккал/день">1 150</td><td data-label="Блюд в день">4</td><td data-label="5 дней">6 450 ₽</td><td data-label="7 дней">8 950 ₽</td></tr><tr><th scope="row">Slim Balance</th><td data-label="Ккал/день">1 350</td><td data-label="Блюд в день">5</td><td data-label="5 дней">7 350 ₽</td><td data-label="7 дней">10 050 ₽</td></tr><tr><th scope="row">Slim Balance</th><td data-label="Ккал/день">1 525</td><td data-label="Блюд в день">5</td><td data-label="5 дней">7 950 ₽</td><td data-label="7 дней">10 900 ₽</td></tr><tr><th scope="row">Slim Balance</th><td data-label="Ккал/день">1 800</td><td data-label="Блюд в день">6</td><td data-label="5 дней">8 400 ₽</td><td data-label="7 дней">11 600 ₽</td></tr><tr><th scope="row">Slim Balance</th><td data-label="Ккал/день">2 025</td><td data-label="Блюд в день">5</td><td data-label="5 дней">8 900 ₽</td><td data-label="7 дней">12 300 ₽</td></tr><tr><th scope="row">Athletic Balance</th><td data-label="Ккал/день">2 475</td><td data-label="Блюд в день">6</td><td data-label="5 дней">9 650 ₽</td><td data-label="7 дней">13 250 ₽</td></tr><tr><th scope="row">Athletic Balance</th><td data-label="Ккал/день">3 150</td><td data-label="Блюд в день">6</td><td data-label="5 дней">10 150 ₽</td><td data-label="7 дней">13 950 ₽</td></tr></tbody></table></div></div></details>
 <details class="company city-row" data-group="Рационы"><summary><b><a href="https://vibiraiedu.ru/" target="_blank" rel="noopener noreferrer">Твой выбор<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span class="statcell" data-title="За весь срок"><span data-five="6 000–8 900 ₽" data-seven="8 350–12 300 ₽">8 350–12 300 ₽</span></span><span class="statcell" data-title="За день"><span data-five="1 200–1 780 ₽" data-seven="1 193–1 757 ₽">1 193–1 757 ₽</span></span><span class="statcell" data-title="Блюд в день">3–5</span><span class="calrange">900–3 000</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><div class="terms86"><p><strong>Первый заказ</strong>Пробные два дня от 2 125 ₽ за 1 200 ккал в сутки. При 1 800 ккал — 2 720 ₽. Скидка доступна и после перерыва больше двух месяцев.</p><p><strong>Доставка</strong>Бесплатно, 3–4 раза в неделю с 18:00 до 23:00. Перенести доставку можно до 12:00 в день приезда курьера.</p><p><strong>Замены</strong>Замену блюд согласуют с менеджером по телефону или в мессенджере.</p></div><div class="tablebox"><table><thead><tr><th scope="col">Программа</th><th scope="col">Ккал/день</th><th scope="col">Блюд в день</th><th scope="col">5 дней</th><th scope="col">7 дней</th></tr></thead><tbody><tr><th scope="row">Экспресс фигуры</th><td data-label="Ккал/день">900</td><td data-label="Блюд в день">5</td><td data-label="5 дней">6 500 ₽</td><td data-label="7 дней">9 000 ₽</td></tr><tr><th scope="row">Не хочу готовить</th><td data-label="Ккал/день">1 200</td><td data-label="Блюд в день">3</td><td data-label="5 дней">6 000 ₽</td><td data-label="7 дней">8 350 ₽</td></tr><tr><th scope="row">Коррекция фигуры</th><td data-label="Ккал/день">1 400</td><td data-label="Блюд в день">5</td><td data-label="5 дней">6 750 ₽</td><td data-label="7 дней">9 300 ₽</td></tr><tr><th scope="row">Будь в форме</th><td data-label="Ккал/день">1 800</td><td data-label="Блюд в день">5</td><td data-label="5 дней">7 000 ₽</td><td data-label="7 дней">9 650 ₽</td></tr><tr><th scope="row">Всегда в форме</th><td data-label="Ккал/день">2 200</td><td data-label="Блюд в день">5</td><td data-label="5 дней">7 450 ₽</td><td data-label="7 дней">10 300 ₽</td></tr><tr><th scope="row">Набор массы</th><td data-label="Ккал/день">3 000</td><td data-label="Блюд в день">5</td><td data-label="5 дней">8 900 ₽</td><td data-label="7 дней">12 300 ₽</td></tr></tbody></table></div></div></details>
 <details class="company city-row" data-group="Рационы"><summary><b><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span class="statcell" data-title="За весь срок"><span data-five="6 250–8 700 ₽" data-seven="8 000–11 100 ₽">8 000–11 100 ₽</span></span><span class="statcell" data-title="За день"><span data-five="1 250–1 740 ₽" data-seven="1 143–1 586 ₽">1 143–1 586 ₽</span></span><span class="statcell" data-title="Блюд в день">3–7</span><span class="calrange">768–2 474</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><div class="terms86"><p><strong>Первый заказ</strong>Любой рацион можно попробовать на один день. Цена от 1 000 ₽.</p><p><strong>Доставка</strong>Бесплатно в черте города по вторникам, четвергам, пятницам и воскресеньям с 17:00 до 22:00.</p><p><strong>Замены</strong>Нежелательные продукты можно заменить по предварительной договорённости с менеджером.</p></div><div class="tablebox"><table><thead><tr><th scope="col">Программа</th><th scope="col">Ккал/день</th><th scope="col">Блюд в день</th><th scope="col">5 дней</th><th scope="col">7 дней</th></tr></thead><tbody><tr><th scope="row">Super lite</th><td data-label="Ккал/день">768</td><td data-label="Блюд в день">3</td><td data-label="5 дней">6 250 ₽</td><td data-label="7 дней">8 000 ₽</td></tr><tr><th scope="row">Lite</th><td data-label="Ккал/день">959</td><td data-label="Блюд в день">4</td><td data-label="5 дней">6 550 ₽</td><td data-label="7 дней">8 350 ₽</td></tr><tr><th scope="row">Fit</th><td data-label="Ккал/день">1 256</td><td data-label="Блюд в день">5</td><td data-label="5 дней">7 050 ₽</td><td data-label="7 дней">9 550 ₽</td></tr><tr><th scope="row">Everyday</th><td data-label="Ккал/день">1 540</td><td data-label="Блюд в день">4</td><td data-label="5 дней">6 750 ₽</td><td data-label="7 дней">9 000 ₽</td></tr><tr><th scope="row">Balance</th><td data-label="Ккал/день">1 934</td><td data-label="Блюд в день">5</td><td data-label="5 дней">8 000 ₽</td><td data-label="7 дней">10 500 ₽</td></tr><tr><th scope="row">Power</th><td data-label="Ккал/день">2 474</td><td data-label="Блюд в день">7</td><td data-label="5 дней">8 700 ₽</td><td data-label="7 дней">11 100 ₽</td></tr></tbody></table></div></div></details>
-<p class="refline">Цены без скидки на первый заказ. Откройте строку сервиса, чтобы посмотреть пробные предложения, график доставки и условия замены блюд.</p>
+
 <h3 class="office86">Доставка домашних обедов</h3>
-<p>Для офисов есть отдельные предложения. Если коллеги заказывают на один адрес, кафе могут привезти обеды бесплатно.</p>
+
 <details class="company lunch-row">
               <summary><b><a href="https://yesh-kak-doma.ru/" target="_blank" rel="noopener noreferrer">Ешь, как дома!<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span>Бесплатная доставка от 6 порций</span><strong>390 ₽ за обед</strong><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
               <div class="inner">
@@ -229,7 +279,7 @@
 <p class="clienttake"><strong>Что стоит попробовать Пироговой</strong><br>Основные конкуренты в Сургуте специализируются на полноценных дневных рационах. Пироговая может дополнительно предложить покупателям более гибкие варианты питания — только обеды, только ужины или их комбинацию на несколько дней.<br><br>Такие наборы можно сформировать из уже существующего меню.</p>
     <div class="chapter-heading subchapter">
       <h2>Примеры рационов конкурентов</h2>
-      <p>В трёх программах из Сургута и Москвы на день приходится пять или шесть блюд. В ProFood есть отдельный десерт, в Perfect Balance — поздний ужин, а в BeFit — второй завтрак.</p>
+      
     </div>
     <div class="control-line">
       <div class="switch controls rivals-switch" data-choice="brand" role="group" aria-label="Меню сервиса"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
@@ -237,8 +287,7 @@
     </div>
     <div id="samples"><div data-panel="day" data-id="0"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Понедельник · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -287,8 +336,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 755 ккал</span><span>Б 159 г</span><span>Ж 63 г</span><span>У 138 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Понедельник · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -330,8 +378,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 910 ккал</span><span>Б 110,5 г</span><span>Ж 86,6 г</span><span>У 172,2 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Понедельник · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -373,8 +420,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 483 ккал</span><span>Б 97,4 г</span><span>Ж 62 г</span><span>У 133,6 г</span></div>
         </article></div><div data-panel="day" data-id="1"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Вторник · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -423,8 +469,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 763 ккал</span><span>Б 130 г</span><span>Ж 71 г</span><span>У 151 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Вторник · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -466,8 +511,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 908 ккал</span><span>Б 99,3 г</span><span>Ж 75,1 г</span><span>У 208,7 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Вторник · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -509,8 +553,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 432 ккал</span><span>Б 83,3 г</span><span>Ж 68,2 г</span><span>У 121,3 г</span></div>
         </article></div><div data-panel="day" data-id="2"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Среда · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -559,8 +602,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 790 ккал</span><span>Б 132 г</span><span>Ж 82 г</span><span>У 131 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Среда · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -602,8 +644,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 948 ккал</span><span>Б 97,6 г</span><span>Ж 79,7 г</span><span>У 210 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Среда · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -645,8 +686,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 305 ккал</span><span>Б 104 г</span><span>Ж 56,6 г</span><span>У 94,7 г</span></div>
         </article></div><div data-panel="day" data-id="3"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Четверг · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -695,8 +735,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 823 ккал</span><span>Б 115 г</span><span>Ж 75 г</span><span>У 172 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Четверг · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -738,8 +777,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 931 ккал</span><span>Б 107,8 г</span><span>Ж 66,6 г</span><span>У 225,2 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Четверг · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -781,8 +819,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 379 ккал</span><span>Б 85,2 г</span><span>Ж 65,2 г</span><span>У 112,8 г</span></div>
         </article></div><div data-panel="day" data-id="4"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Пятница · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -831,8 +868,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 715 ккал</span><span>Б 109 г</span><span>Ж 67 г</span><span>У 169 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Пятница · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -874,8 +910,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 910 ккал</span><span>Б 98 г</span><span>Ж 76 г</span><span>У 208,5 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Пятница · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -917,8 +952,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 356 ккал</span><span>Б 94,7 г</span><span>Ж 55 г</span><span>У 120,3 г</span></div>
         </article></div><div data-panel="day" data-id="5"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Суббота · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -967,8 +1001,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 790 ккал</span><span>Б 118 г</span><span>Ж 70 г</span><span>У 172 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Суббота · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -1010,8 +1043,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 921 ккал</span><span>Б 95,5 г</span><span>Ж 61 г</span><span>У 247,5 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Суббота · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -1053,8 +1085,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 475 ккал</span><span>Б 88,2 г</span><span>Ж 58,1 г</span><span>У 149,9 г</span></div>
         </article></div><div data-panel="day" data-id="6"><article class="sample" data-panel="brand" data-id="0">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Slim Balance</h3>
-               <p>Сургут · Воскресенье · 6 блюд</p></div>
+             <div><h3><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener noreferrer">Slim Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 783 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 657 ₽ в день</strong><span>11 600 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:6"><li>
@@ -1103,8 +1134,7 @@
            <div class="sample-total"><strong>За день</strong><span>1 843 ккал</span><span>Б 110 г</span><span>Ж 95 г</span><span>У 137 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="1">
            <div class="sample-heading">
-             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Balance</h3>
-               <p>Сургут · Воскресенье · 5 блюд</p></div>
+             <div><h3><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener noreferrer">Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 934 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 500 ₽ в день</strong><span>10 500 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -1146,8 +1176,7 @@
            <div class="sample-total"><strong>За день</strong><span>2 011 ккал</span><span>Б 121,4 г</span><span>Ж 81,9 г</span><span>У 197 г</span></div>
         </article><article class="sample" data-panel="brand" data-id="2">
            <div class="sample-heading">
-             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> · Normal</h3>
-               <p>Москва · Воскресенье · 5 блюд</p></div>
+             <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
            <ul class="plates" style="--cols:5"><li>
@@ -1192,10 +1221,10 @@
   </section>
   <section class="wrap chapter" id="week">
     <div class="chapter-heading">
-      <h2>Пример недельного рациона Пироговой</h2>
-      <p>Из блюд раздела <a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">«Полезная еда»</a> составили меню на одного человека. На каждый день подобрали завтрак, обед, полдник и ужин.</p>
+      <h2>Недельный рацион Пироговой</h2>
+      <p>Пример меню на одного человека из раздела <a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">«Полезная еда»</a>.</p>
     </div>
-    <div class="week-facts"><div><strong>7 дней</strong>Продолжительность</div><div><strong>4</strong>Приёма пищи в день</div><div><strong>49</strong>Порций за неделю</div><div><strong>1 947 ккал</strong>В среднем за день</div></div>
+    <div class="week-facts"><div><strong>7</strong>Блюд в день</div><div><strong>4</strong>Приёма пищи в день</div><div><strong>49</strong>Порций за неделю</div><div><strong>1 947</strong>Ккал в день</div></div>
     <div class="daypicker controls" role="group" aria-label="День меню Пироговой" data-choice="day"><button type="button" data-value="0" aria-pressed="true"><span>Пн</span><small>1 673 ₽</small></button><button type="button" data-value="1" aria-pressed="false"><span>Вт</span><small>1 383 ₽</small></button><button type="button" data-value="2" aria-pressed="false"><span>Ср</span><small>1 393 ₽</small></button><button type="button" data-value="3" aria-pressed="false"><span>Чт</span><small>1 272 ₽</small></button><button type="button" data-value="4" aria-pressed="false"><span>Пт</span><small>1 588 ₽</small></button><button type="button" data-value="5" aria-pressed="false"><span>Сб</span><small>1 245 ₽</small></button><button type="button" data-value="6" aria-pressed="false"><span>Вс</span><small>1 375 ₽</small></button></div>
     <div id="daypanels" aria-live="polite"><div class="menuday" data-panel="day" data-id="0"><h3 class="forprint">Понедельник</h3>
     <div class="meals"><section class="serving">
@@ -1204,15 +1233,13 @@
         <img src="assets/food/42.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Каша «5 злаков» с черникой и семечками</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">270 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">270 ккал</span></div>
           <b>179 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/sirniki-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
-          <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span></div>
+          <div class="portion">140 г · <span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1221,15 +1248,13 @@
         <img src="assets/food/18.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Солянка по-домашнему</strong>
-          <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">177 ккал</span></div>
+          <div class="portion">260 г · <span class="energy">177 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/gulyash-iz-govyadini-s-kartofelnim-pure" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/22.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Гуляш из говядины с пюре</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">333 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">333 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1238,8 +1263,7 @@
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
-          <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span></div>
+          <div class="portion">2 шт. · 100 г · <span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1248,15 +1272,13 @@
         <img src="assets/food/21.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Горбуша с томатом, рисом и брокколи</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">446 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">446 ккал</span></div>
           <b>431 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-svejest" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/4.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Свежесть»</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">96 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">96 ккал</span></div>
           <b>105 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1267,15 +1289,13 @@
         <img src="assets/food/1.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Яичница из двух яиц</strong>
-          <div class="portion">90 г</div>
-          <div class="meal-facts"><span class="energy">222 ккал</span></div>
+          <div class="portion">90 г · <span class="energy">222 ккал</span></div>
           <b>95 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/zapekanka-tvorojnaya" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/35.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Творожная запеканка</strong>
-          <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">436 ккал</span></div>
+          <div class="portion">150 г · <span class="energy">436 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1284,15 +1304,13 @@
         <img src="assets/food/15.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Борщ с говядиной</strong>
-          <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">137 ккал</span></div>
+          <div class="portion">260 г · <span class="energy">137 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/oladi-kurinie-s-grechkoy-otvarnoy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/27.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриные оладьи с гречкой</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">545 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">545 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1301,8 +1319,7 @@
         <img src="assets/food/5.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Греческий салат</strong>
-          <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">162 ккал</span></div>
+          <div class="portion">150 г · <span class="energy">162 ккал</span></div>
           <b>205 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1311,15 +1328,13 @@
         <img src="assets/food/33.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Тушёная капуста с курицей</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">155 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">155 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-vetchinoy-i-sirom-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/37.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с ветчиной и сыром</strong>
-          <div class="portion">2 шт. · 140 г</div>
-          <div class="meal-facts"><span class="energy">277 ккал</span></div>
+          <div class="portion">2 шт. · 140 г · <span class="energy">277 ккал</span></div>
           <b>162 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1330,15 +1345,13 @@
         <img src="assets/food/0.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Скрембл</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">386 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">386 ккал</span></div>
           <b>193 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-tvorogom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
-          <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span></div>
+          <div class="portion">2 шт. · 100 г · <span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1347,15 +1360,13 @@
         <img src="assets/food/16.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Суп с фрикадельками</strong>
-          <div class="portion">280 г</div>
-          <div class="meal-facts"><span class="energy">148 ккал</span></div>
+          <div class="portion">280 г · <span class="energy">148 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/plov-s-kurinim-file" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/26.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Плов с курицей</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">356 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">356 ккал</span></div>
           <b>227 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1364,8 +1375,7 @@
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
-          <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span></div>
+          <div class="portion">140 г · <span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1374,15 +1384,13 @@
         <img src="assets/food/25.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Горбуша с томатом и пюре</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">421 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">421 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-vesenniy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/10.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Весенний»</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">99 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">99 ккал</span></div>
           <b>94 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1393,15 +1401,13 @@
         <img src="assets/food/41.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Рисовая каша с черникой</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">256 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">256 ккал</span></div>
           <b>195 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/sirniki-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
-          <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span></div>
+          <div class="portion">140 г · <span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1410,15 +1416,13 @@
         <img src="assets/food/17.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Домашняя лапша с курицей</strong>
-          <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">88 ккал</span></div>
+          <div class="portion">260 г · <span class="energy">88 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/file-kurinoe-zapech-s-pomidorom-pod-sirom-s-otvarnim-risom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/32.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриное филе под сыром с томатом и рисом</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">488 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">488 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1427,8 +1431,7 @@
         <img src="assets/food/2.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Столичный»</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">199 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">199 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1437,15 +1440,13 @@
         <img src="assets/food/28.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Спагетти с сосиской гриль</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">489 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">489 ккал</span></div>
           <b>238 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/vinegret-ovoshnoy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/3.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Овощной винегрет</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">110 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">110 ккал</span></div>
           <b>105 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1456,15 +1457,13 @@
         <img src="assets/food/1.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Яичница из двух яиц</strong>
-          <div class="portion">90 г</div>
-          <div class="meal-facts"><span class="energy">222 ккал</span></div>
+          <div class="portion">90 г · <span class="energy">222 ккал</span></div>
           <b>95 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-tvorogom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
-          <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span></div>
+          <div class="portion">2 шт. · 100 г · <span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1473,15 +1472,13 @@
         <img src="assets/food/15.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Борщ с говядиной</strong>
-          <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">137 ккал</span></div>
+          <div class="portion">260 г · <span class="energy">137 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/makaroni-po-flotski" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/24.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Макароны по-флотски</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">342 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">342 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1490,8 +1487,7 @@
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
-          <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span></div>
+          <div class="portion">140 г · <span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1500,15 +1496,13 @@
         <img src="assets/food/20.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Горбуша с томатом и рисом</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">502 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">502 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-tsezar-s-kuritsey-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/9.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Цезарь с курицей</strong>
-          <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">232 ккал</span></div>
+          <div class="portion">150 г · <span class="energy">232 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1519,15 +1513,13 @@
         <img src="assets/food/42.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Каша «5 злаков» с черникой и семечками</strong>
-          <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">270 ккал</span></div>
+          <div class="portion">200 г · <span class="energy">270 ккал</span></div>
           <b>179 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/zapekanka-tvorojnaya" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/35.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Творожная запеканка</strong>
-          <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">436 ккал</span></div>
+          <div class="portion">150 г · <span class="energy">436 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1536,15 +1528,13 @@
         <img src="assets/food/17.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Домашняя лапша с курицей</strong>
-          <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">88 ккал</span></div>
+          <div class="portion">260 г · <span class="energy">88 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/otbivnaya-kurinaya-s-kartofelnim-pure" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/29.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриная отбивная с пюре</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">435 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">435 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1553,8 +1543,7 @@
         <img src="assets/food/13.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Глория»</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">106 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">106 ккал</span></div>
           <b>105 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1563,15 +1552,13 @@
         <img src="assets/food/30.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Голубцы с мясом, рисом и пюре</strong>
-          <div class="portion">300 г</div>
-          <div class="meal-facts"><span class="energy">510 ккал</span></div>
+          <div class="portion">300 г · <span class="energy">510 ккал</span></div>
           <b>227 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-vkusniy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/8.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Вкусный»</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">70 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">70 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1582,15 +1569,13 @@
         <img src="assets/food/1.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Яичница из двух яиц</strong>
-          <div class="portion">90 г</div>
-          <div class="meal-facts"><span class="energy">222 ккал</span></div>
+          <div class="portion">90 г · <span class="energy">222 ккал</span></div>
           <b>95 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/sirniki-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
-          <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span></div>
+          <div class="portion">140 г · <span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1599,15 +1584,13 @@
         <img src="assets/food/16.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Суп с фрикадельками</strong>
-          <div class="portion">280 г</div>
-          <div class="meal-facts"><span class="energy">148 ккал</span></div>
+          <div class="portion">280 г · <span class="energy">148 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/gulyash-iz-govyadini-s-grechkoy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/31.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Гуляш из говядины с гречкой</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">459 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">459 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1616,8 +1599,7 @@
         <img src="assets/food/40.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Фасолинка»</strong>
-          <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">181 ккал</span></div>
+          <div class="portion">100 г · <span class="energy">181 ккал</span></div>
           <b>116 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1626,44 +1608,48 @@
         <img src="assets/food/23.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриная отбивная с макаронами</strong>
-          <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">428 ккал</span></div>
+          <div class="portion">250 г · <span class="energy">428 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-tvorogom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
-          <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span></div>
+          <div class="portion">2 шт. · 100 г · <span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
     <div class="day-amount"><b>Воскресенье</b><div><span>1 988 ккал</span><span>Б 89,6 г</span><span>Ж 116 г</span><span>У 146,4 г</span></div><strong>1 375 ₽</strong></div></div></div>
     <div class="week-total">
-      <div><span>Стоимость блюд за неделю</span><strong>9 929 ₽</strong></div>
+      <div><span>Стоимость по меню</span><strong>9 929 ₽</strong></div>
       <div><span>В среднем за день</span><strong>1 418 ₽</strong></div>
-      <div><span>С учётом четырёх доставок</span><strong>10 129 ₽</strong></div>
+      <div><span>С четырьмя доставками</span><strong>10 129 ₽</strong></div>
     </div>
-    <p class="note">В расчёте использованы розничные цены Пироговой без скидки за подписку.</p>
-    <details class="fold">
-      <summary>Калорийность, БЖУ и стоимость по дням <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-      <div class="inner"><div class="tablebox"><table><thead><tr><th scope="col">День</th><th scope="col">Ккал</th><th scope="col">Белки, г</th><th scope="col">Жиры, г</th><th scope="col">Углеводы, г</th><th scope="col">Стоимость по меню</th></tr></thead><tbody><tr><th scope="row">Понедельник</th><td data-label="Ккал">1 871</td><td data-label="Белки, г">75,7</td><td data-label="Жиры, г">108,6</td><td data-label="Углеводы, г">145,8</td><td data-label="Стоимость по меню">1 673 ₽</td></tr><tr><th scope="row">Вторник</th><td data-label="Ккал">1 934</td><td data-label="Белки, г">83,8</td><td data-label="Жиры, г">126,1</td><td data-label="Углеводы, г">116,2</td><td data-label="Стоимость по меню">1 383 ₽</td></tr><tr><th scope="row">Среда</th><td data-label="Ккал">1 960</td><td data-label="Белки, г">95,2</td><td data-label="Жиры, г">116,6</td><td data-label="Углеводы, г">132,3</td><td data-label="Стоимость по меню">1 393 ₽</td></tr><tr><th scope="row">Четверг</th><td data-label="Ккал">1 975</td><td data-label="Белки, г">72,2</td><td data-label="Жиры, г">123,1</td><td data-label="Углеводы, г">141,6</td><td data-label="Стоимость по меню">1 272 ₽</td></tr><tr><th scope="row">Пятница</th><td data-label="Ккал">1 984</td><td data-label="Белки, г">81,6</td><td data-label="Жиры, г">130,1</td><td data-label="Углеводы, г">120,1</td><td data-label="Стоимость по меню">1 588 ₽</td></tr><tr><th scope="row">Суббота</th><td data-label="Ккал">1 915</td><td data-label="Белки, г">61,7</td><td data-label="Жиры, г">131</td><td data-label="Углеводы, г">121,9</td><td data-label="Стоимость по меню">1 245 ₽</td></tr><tr><th scope="row">Воскресенье</th><td data-label="Ккал">1 988</td><td data-label="Белки, г">89,6</td><td data-label="Жиры, г">116</td><td data-label="Углеводы, г">146,4</td><td data-label="Стоимость по меню">1 375 ₽</td></tr><tr><th scope="row">В среднем за день</th><td data-label="Ккал">1 947</td><td data-label="Белки, г">80</td><td data-label="Жиры, г">121,6</td><td data-label="Углеводы, г">132</td><td data-label="Стоимость по меню">1 418 ₽</td></tr></tbody></table></div></div>
-    </details>
+    
+    <details class="fold byday86"><summary>Калорийность и стоимость питания по дням <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+<div class="inner">
+<div class="switch controls narrow86" role="group" aria-label="Показатели по дням" data-choice="breakdown"><button type="button" data-value="cost" aria-pressed="true">Стоимость</button><button type="button" data-value="food" aria-pressed="false">Калорийность и БЖУ</button></div>
+<table aria-label="Питание на одного человека за неделю"><thead><tr class="wide86"><th rowspan="2" scope="col">День</th><th colspan="4" scope="colgroup">Пищевая ценность</th><th colspan="4" scope="colgroup">Стоимость питания</th></tr>
+<tr><th class="smallDay86" scope="col">День</th><th scope="col" class="bju">Ккал</th><th scope="col" class="bju">Б, г</th><th scope="col" class="bju">Ж, г</th><th scope="col" class="bju">У, г</th><th scope="col" class="amt">По меню</th><th scope="col" class="amt">−10%</th><th scope="col" class="amt">−15%</th><th scope="col" class="amt">−20%</th></tr></thead>
+<tbody><tr><th scope="row">Пн</th><td class="bju">1 871</td><td class="bju">75,7</td><td class="bju">108,6</td><td class="bju">145,8</td><td class="amt">1 673 ₽</td><td class="amt">1 506 ₽</td><td class="amt">1 422 ₽</td><td class="amt">1 338 ₽</td></tr>
+<tr><th scope="row">Вт</th><td class="bju">1 934</td><td class="bju">83,8</td><td class="bju">126,1</td><td class="bju">116,2</td><td class="amt">1 383 ₽</td><td class="amt">1 245 ₽</td><td class="amt">1 176 ₽</td><td class="amt">1 106 ₽</td></tr>
+<tr><th scope="row">Ср</th><td class="bju">1 960</td><td class="bju">95,2</td><td class="bju">116,6</td><td class="bju">132,3</td><td class="amt">1 393 ₽</td><td class="amt">1 254 ₽</td><td class="amt">1 184 ₽</td><td class="amt">1 114 ₽</td></tr>
+<tr><th scope="row">Чт</th><td class="bju">1 975</td><td class="bju">72,2</td><td class="bju">123,1</td><td class="bju">141,6</td><td class="amt">1 272 ₽</td><td class="amt">1 145 ₽</td><td class="amt">1 081 ₽</td><td class="amt">1 018 ₽</td></tr>
+<tr><th scope="row">Пт</th><td class="bju">1 984</td><td class="bju">81,6</td><td class="bju">130,1</td><td class="bju">120,1</td><td class="amt">1 588 ₽</td><td class="amt">1 429 ₽</td><td class="amt">1 350 ₽</td><td class="amt">1 270 ₽</td></tr>
+<tr><th scope="row">Сб</th><td class="bju">1 915</td><td class="bju">61,7</td><td class="bju">131</td><td class="bju">121,9</td><td class="amt">1 245 ₽</td><td class="amt">1 121 ₽</td><td class="amt">1 058 ₽</td><td class="amt">996 ₽</td></tr>
+<tr><th scope="row">Вс</th><td class="bju">1 988</td><td class="bju">89,6</td><td class="bju">116</td><td class="bju">146,4</td><td class="amt">1 375 ₽</td><td class="amt">1 238 ₽</td><td class="amt">1 169 ₽</td><td class="amt">1 100 ₽</td></tr>
+<tr class="mean86"><th scope="row">Среднее</th><td class="bju">1 947</td><td class="bju">80</td><td class="bju">121,6</td><td class="bju">132</td><td class="amt">1 418 ₽</td><td class="amt">1 277 ₽</td><td class="amt">1 206 ₽</td><td class="amt">1 135 ₽</td></tr></tbody>
+<tfoot><tr><th scope="row">Неделя</th><td class="bju" colspan="4"></td><td class="amt">9 929 ₽</td><td class="amt">8 936 ₽</td><td class="amt">8 440 ₽</td><td class="amt">7 943 ₽</td></tr></tfoot></table>
+<small class="amt">Скидка рассчитана от цены по меню. Итоги за неделю округлены после расчёта скидки.</small></div></details>
   </section>
   <section id="menus" class="wash">
     <div class="wrap chapter">
       <div class="chapter-heading">
-        <h2>Как рацион Пироговой выглядит на фоне конкурентов</h2>
-        <p>Сравнили четыре меню за неделю. Калорийность, белки, жиры и углеводы указаны в среднем за день.</p>
+        <h2>Сравнение рационов</h2>
       </div>
-      <div class="nutrition86" tabindex="0" role="region" aria-label="Сравнение четырёх меню за неделю"><table><thead><tr><th scope="col">Показатель</th><th scope="col"><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">Пироговая</a><small>Пример меню · Сургут</small></th><th scope="col"><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener">ProFood</a><small>Balance · Сургут</small></th><th scope="col"><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener">Perfect Balance</a><small>Slim Balance · Сургут</small></th><th scope="col"><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener">BeFit</a><small>Normal · Москва</small></th></tr></thead><tbody><tr><th scope="row">Блюд в день</th><td>7</td><td>5</td><td>6</td><td>5</td></tr><tr><th scope="row">Ккал в день</th><td>1 947</td><td>1 934</td><td>1 783</td><td>1 409</td></tr><tr><th scope="row">Белки, г</th><td>80</td><td>104,3</td><td>124,7</td><td>91,6</td></tr><tr><th scope="row">Жиры, г</th><td>121,6</td><td>75,3</td><td>74,7</td><td>59,4</td></tr><tr><th scope="row">Углеводы, г</th><td>132</td><td>209,9</td><td>152,9</td><td>126,9</td></tr><tr><th scope="row">За 7 дней</th><td>9 929 ₽*</td><td>10 500 ₽</td><td>11 600 ₽</td><td>10 620 ₽</td></tr></tbody></table></div>
-      <p class="note">* У Пироговой указана стоимость блюд по меню без доставки и скидки. У конкурентов — цена недельной программы.</p>
-      <div class="findings86">
-        <div><strong>Количество блюд</strong><p>У Пироговой семь блюд на четыре приёма пищи. В выбранных программах конкурентов — пять или шесть блюд в день.</p></div>
-        <div><strong>Калорийность</strong><p>Ближе всего к меню Пироговой программа Balance от ProFood. Разница всего 13 ккал в день.</p></div>
-        <div><strong>Состав рациона</strong><p>У Пироговой в среднем на 24 г меньше белка и на 46 г больше жиров в день, чем у ProFood. Для линейки правильного питания стоит пересмотреть состав блюд.</p></div>
-      </div>
-      <details class="fold menu86"><summary>Сравнить рацион Пироговой с конкурентами по блюдам <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+      <div class="switch controls narrow86 rivals-switch choose86" role="group" aria-label="Конкурент для сравнения" data-choice="brand"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
+      <div class="nutrition86" role="region" aria-label="Сравнение четырёх меню за неделю"><table><thead><tr><th scope="col">В среднем за день</th><th scope="col"><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">Пироговая<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Сургут</small></th><th scope="col"><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Balance · Сургут</small></th><th scope="col"><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Slim Balance · Сургут</small></th><th scope="col"><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Normal · Москва</small></th></tr></thead><tbody><tr><th scope="row">Блюд в день</th><td>7</td><td>5</td><td>6</td><td>5</td></tr><tr><th scope="row">Ккал в день</th><td>1 947</td><td>1 934</td><td>1 783</td><td>1 409</td></tr><tr><th scope="row">Белки, г</th><td>80</td><td>104,3</td><td>124,7</td><td>91,6</td></tr><tr><th scope="row">Жиры, г</th><td>121,6</td><td>75,3</td><td>74,7</td><td>59,4</td></tr><tr><th scope="row">Углеводы, г</th><td>132</td><td>209,9</td><td>152,9</td><td>126,9</td></tr><tr><th scope="row">Цена за неделю</th><td>9 929 ₽<small>По меню, без доставки</small></td><td>10 500 ₽</td><td>11 600 ₽</td><td>10 620 ₽</td></tr></tbody></table></div>
+      <p class="clienttake takeaway86"><strong>Что стоит доработать</strong><br>При сопоставимой калорийности в рационе Пироговой в среднем на 24 г меньше белка и на 46 г больше жиров в день, чем в ProFood Balance. Для линейки правильного питания стоит пересмотреть состав и пропорции блюд.</p>
+      <details class="fold menu86"><summary>Сравнить меню по блюдам <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
       <div class="inner"><div class="control-line">
         <div class="switch rivals-switch controls" data-choice="brand" role="group" aria-label="Сравнить с сервисом"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
         <div class="daypicker compact controls" data-choice="day" role="group" aria-label="День для сравнения рационов"><button type="button" data-value="0" aria-pressed="true"><span>Пн</span></button><button type="button" data-value="1" aria-pressed="false"><span>Вт</span></button><button type="button" data-value="2" aria-pressed="false"><span>Ср</span></button><button type="button" data-value="3" aria-pressed="false"><span>Чт</span></button><button type="button" data-value="4" aria-pressed="false"><span>Пт</span></button><button type="button" data-value="5" aria-pressed="false"><span>Сб</span></button><button type="button" data-value="6" aria-pressed="false"><span>Вс</span></button></div>
