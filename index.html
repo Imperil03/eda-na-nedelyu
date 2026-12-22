@@ -19,6 +19,13 @@
 .signals p,.refline{color:var(--muted);font-size:1rem;margin-top:10px}
 .refline{font-size:.9rem;margin-top:18px}
 .clienttake{border-left:3px solid var(--accent);padding-left:1.2em;margin:1.6em 0 0;max-width:86ch}
+.order-costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 32px}
+.order-costs>div{background:var(--wash);padding:clamp(16px,1.65vw,24px);border-radius:14px;break-inside:avoid}
+.order-costs b{font-size:1.1rem}
+.order-costs p{color:var(--muted);margin-top:5px}
+.finance-title{margin-bottom:16px}
+#service-costs{scroll-margin-top:calc(var(--top) + 22px)}
+@media(max-width:760px){.order-costs{grid-template-columns:1fr;gap:10px}}
 .finance .gain{color:#086741}.finance .loss{color:#ac3532}
 #week{border-top:1px solid var(--line)}
 #launch .fold{margin-top:26px}
@@ -67,18 +74,25 @@
     </div>
     <p class="clienttake"><strong>Что изменилось для покупателя</strong><br>В магазине у дома можно выбрать ужин на сегодня и купить одну порцию. Чтобы оплатить питание сразу на неделю, покупателю нужна понятная выгода — экономия на каждом блюде, меню под его предпочтения или доставка в удобное время.</p>
     <div class="chapter-heading">
-      <h2>Почему закрываются даже крупные сервисы</h2>
-      <p>В 2026 году остановили работу Level Kitchen, My Food и Performance Food. Все три бренда принадлежали одной группе. Участники рынка столкнулись с ростом цен на продукты и затрат на курьеров. У Level Kitchen к этому добавились <a href="https://www.kommersant.ru/doc/8957335">налоговый спор и ограничения по счетам</a>. Уход крупных брендов отчасти объясняет и падение аудитории.</p>
-      <p>Зарабатывать на такой модели можно. В 2025 году у BeFit с каждых 100 ₽ выручки оставалось около 7,5 ₽ чистой прибыли. У Grow Food при выручке свыше 5 млрд ₽ год закончился убытком.</p>
+      <h2 id="service-costs">Почему закрываются даже крупные сервисы</h2>
+      <p>С 2023 года число сервисов питания по подписке в России <a href="https://style.rbc.ru/invest/6b12c30026384ffbd7636772" target="_blank" rel="noopener">сокращается</a>. В 2026 году закрылись сразу три сервиса одной группы — Level Kitchen, Performance Food и My Food. Ранее с рынка ушли General Food, Athletic Food, Geel Food и Fresh Lab.</p>
     </div>
-    <div class="tablebox finance"><table><thead><tr><th scope="col">Сервис</th><th scope="col">Выручка</th><th scope="col">Чистая прибыль</th><th scope="col">Маржа</th></tr></thead><tbody>
-<tr><th scope="row"><a href="https://ruinn.ru/company/9703156047-ao-ishtar">BeFit</a></th><td data-label="Выручка">695,1 млн ₽</td><td data-label="Чистая прибыль">+52 млн ₽</td><td data-label="Маржа"><strong class="gain">+7,5%</strong></td></tr>
-<tr><th scope="row"><a href="https://saby.ru/profile/7719465858-770101001">JustFood</a></th><td data-label="Выручка">316,5 млн ₽</td><td data-label="Чистая прибыль">+11,6 млн ₽</td><td data-label="Маржа"><strong class="gain">+3,7%</strong></td></tr>
-<tr><th scope="row"><a href="https://xfirm.ru/company/7724457620">Level Kitchen</a></th><td data-label="Выручка">2,12 млрд ₽</td><td data-label="Чистая прибыль">−83,2 млн ₽</td><td data-label="Маржа"><strong class="loss">−3,9%</strong></td></tr>
-<tr><th scope="row"><a href="https://xfirm.ru/company/7811715411">Grow Food</a></th><td data-label="Выручка">5,82 млрд ₽</td><td data-label="Чистая прибыль">−442,2 млн ₽</td><td data-label="Маржа"><strong class="loss">−7,6%</strong></td></tr>
+    <h3>Что влияет на прибыльность</h3>
+    <div class="order-costs">
+      <div><b>Себестоимость блюд</b><p>Когда дорожают продукты, упаковка и работа кухни, с каждой порции остаётся меньше прибыли.</p></div>
+      <div><b>Доставка</b><p>На один недельный заказ приходится несколько поездок курьера. Чем больше адресов рядом, тем ниже затраты на одну доставку.</p></div>
+      <div><b>Конкуренция с магазинами</b><p>Поднять цену сложнее, если похожий обед можно купить дешевле в магазине у дома.</p></div>
+      <div><b>Повторные заказы</b><p>Если клиент оформил подписку всего на неделю, расходы на его привлечение нужно окупить с одного заказа.</p></div>
+    </div>
+    <h3 class="finance-title">Финансовые результаты сервисов за 2025 год</h3>
+    <div class="tablebox finance"><table><thead><tr><th scope="col">Сервис</th><th scope="col">Выручка</th><th scope="col">Чистая прибыль / убыток</th><th scope="col">Рентабельность</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://ruinn.ru/company/9703156047-ao-ishtar">BeFit</a></th><td data-label="Выручка">695,1 млн ₽</td><td data-label="Прибыль / убыток"><strong class="gain">+52 млн ₽</strong></td><td data-label="Рентабельность"><strong class="gain">+7,5%</strong></td></tr>
+<tr><th scope="row"><a href="https://saby.ru/profile/7719465858-770101001">JustFood</a></th><td data-label="Выручка">316,5 млн ₽</td><td data-label="Прибыль / убыток"><strong class="gain">+11,6 млн ₽</strong></td><td data-label="Рентабельность"><strong class="gain">+3,7%</strong></td></tr>
+<tr><th scope="row"><a href="https://xfirm.ru/company/7724457620">Level Kitchen</a></th><td data-label="Выручка">2,12 млрд ₽</td><td data-label="Прибыль / убыток"><strong class="loss">−83,2 млн ₽</strong></td><td data-label="Рентабельность"><strong class="loss">−3,9%</strong></td></tr>
+<tr><th scope="row"><a href="https://xfirm.ru/company/7811715411">Grow Food</a></th><td data-label="Выручка">5,82 млрд ₽</td><td data-label="Прибыль / убыток"><strong class="loss">−442,2 млн ₽</strong></td><td data-label="Рентабельность"><strong class="loss">−7,6%</strong></td></tr>
     </tbody></table></div>
-    <p class="refline">Отчётность за 2025 год по всем направлениям каждого юрлица. Ссылки на отчётность — в названиях сервисов.</p>
-    <p class="clienttake">В нашем примере на неделю приходится 49 порций и четыре поездки курьера. Если часть блюд придётся доставлять каждый день, затраты вырастут. Поэтому сначала стоит проверить, какие блюда сохраняют вкус и качество ко второму дню.</p>
+    <p class="refline">Данные бухгалтерской отчётности охватывают все направления работы каждой компании.</p>
+    <p class="clienttake"><strong>В чём преимущество Пироговой</strong><br>У Пироговой уже есть кухня, доставка и постоянные покупатели. Для пробного запуска можно собрать набор из блюд действующего меню и предложить его тем, кто уже заказывает готовую еду.</p>
   </section>
   <section class="wash" id="audience"><div class="wrap chapter">
     <div class="chapter-heading"><h2>Кому нужна готовая еда на неделю</h2>
