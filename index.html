@@ -31,6 +31,13 @@
 #launch .fold{margin-top:26px}
 @media(max-width:760px){.signals{grid-template-columns:1fr}.signals strong{font-size:2rem}.signals>div{padding-top:10px}}
 @media print{.signals strong{font-size:24pt}.signals p,.refline,.clienttake{font-size:9pt}.signals{grid-template-columns:repeat(3,1fr)}}
+#audience .customer-steps{margin:18px 0 clamp(30px,3vw,46px);gap:16px}
+#audience .customer-steps li{display:flex;flex-direction:column;background:var(--paper);padding:clamp(16px,1.6vw,24px);border:1px solid var(--line);border-radius:14px;break-inside:avoid}
+#audience .customer-steps b{color:var(--accent);margin-top:auto;padding-top:12px}
+.meal-share>p{margin:10px 0 20px;color:var(--muted)}
+@media screen and (min-width:701px) and (max-width:1000px){#audience .customer-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:700px){#audience .customer-steps{grid-template-columns:1fr;gap:12px}.meal-share .signals>div{display:flex;align-items:center;gap:16px}.meal-share .signals strong{margin:0;min-width:4.2rem}}
+@media print{#audience .customer-steps{break-inside:auto;gap:8pt}#audience .customer-steps li{padding:8pt}#audience .customer-steps b{font-size:9pt}.meal-share{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -91,19 +98,31 @@
 <tr><th scope="row"><a href="https://xfirm.ru/company/7724457620">Level Kitchen</a></th><td data-label="Выручка">2,12 млрд ₽</td><td data-label="Прибыль / убыток"><strong class="loss">−83,2 млн ₽</strong></td><td data-label="Рентабельность"><strong class="loss">−3,9%</strong></td></tr>
 <tr><th scope="row"><a href="https://xfirm.ru/company/7811715411">Grow Food</a></th><td data-label="Выручка">5,82 млрд ₽</td><td data-label="Прибыль / убыток"><strong class="loss">−442,2 млн ₽</strong></td><td data-label="Рентабельность"><strong class="loss">−7,6%</strong></td></tr>
     </tbody></table></div>
-    <p class="refline">Данные бухгалтерской отчётности охватывают все направления работы каждой компании.</p>
     <p class="clienttake"><strong>В чём преимущество Пироговой</strong><br>У Пироговой уже есть кухня, доставка и постоянные покупатели. Для пробного запуска можно собрать набор из блюд действующего меню и предложить его тем, кто уже заказывает готовую еду.</p>
   </section>
   <section class="wash" id="audience"><div class="wrap chapter">
     <div class="chapter-heading"><h2>Кому нужна готовая еда на неделю</h2>
-    <p>Начать стоит с тех, кто уже заказывает в «Пироговой» супы, салаты и горячее по будням. Они знают вкус блюд и размер порций. Им проще предложить выбрать еду сразу на несколько дней.</p>
-    <p>По <a href="https://rskrf.ru/news/gde-rossiyane-chashche-vsego-pokupayut-gotovye-blyuda/">опросу Роскачества</a>, <strong>58%</strong> участников интересует доставка к определённому времени и месту. На питание несколько раз в день подписались бы <strong>9%</strong>. А в <a href="https://www.retail.ru/rbc/pressreleases/gotovuyu-edu-pokupayut-chashche-no-89-pokupateley-prodolzhayut-gotovit-doma/">опросе YES Group</a> 63% покупателей готовой еды заменяли ею всего один приём пищи.</p></div>
-    <ol class="customer-steps">
-      <li><strong>Те, кто поздно приходит домой</strong><p>Вечером уже некогда готовить, а утром нужно взять обед на работу. Предложим пробный набор на два дня с вечерней доставкой. Если всё подошло, можно заказать пять будней.</p></li>
-      <li><strong>Пары и семьи</strong><p>Завтракают дома, днём едят на работе, а вечером хотят вместе поужинать. Для них стоит отдельно проверить спрос на два ужина для двоих с выбором гарнира.</p></li>
-      <li><strong>Сотрудники без столовой</strong><p>Каждый день приходится выбирать кафе и собирать заказы коллег. Им удобнее заранее выбрать обеды на неделю и получать их в одно время на общий адрес.</p></li>
-    </ol>
-    <p class="clienttake">В <a href="https://marketing.rbc.ru/articles/16414/">BeFit</a> подписку чаще выбирают клиенты 25–35 лет. Для первого предложения «Пироговой» полезнее история заказов. Покупка пирога к празднику говорит о повседневных привычках меньше, чем несколько обедов за месяц.</p>
+      <p>Готовые рационы помогают экономить время на готовке и следить за питанием. По данным <a href="https://marketing.rbc.ru/articles/16414/" target="_blank" rel="noopener">BeFit</a>, среди клиентов сервиса подписку чаще всего выбирают люди <strong>25–35 лет</strong>.</p>
+    </div>
+    <h3>Потенциальные покупатели</h3>
+    <ul class="customer-steps">
+      <li><strong>Занятые специалисты</strong><p>Хотят один раз выбрать меню на неделю и освободить время для других дел.</p><b>Рацион на 5–7 дней</b></li>
+      <li><strong>Те, кто следит за весом</strong><p>Хотят соблюдать дневную норму калорий без взвешивания продуктов и расчётов.</p><b>Меню с указанием калорий и БЖУ</b></li>
+      <li><strong>Люди, живущие одни</strong><p>Предпочитают брать разные блюда по одной порции, чтобы не готовить впрок.</p><b>Домашняя еда на 2–3 дня</b></li>
+      <li><strong>Пары и семьи</strong><p>Хотят поужинать вместе сразу после работы и освободить вечер от готовки.</p><b>Ужины на двоих и семейные наборы</b></li>
+      <li><strong>Офисные сотрудники</strong><p>Хотят заранее выбрать обеды на всю неделю и получать их в офис к перерыву.</p><b>Обеды на пять рабочих дней</b></li>
+      <li><strong>Любители спорта</strong><p>Следят за количеством белка в рационе и подбирают питание под тренировки.</p><b>Меню с повышенным содержанием белка</b></li>
+    </ul>
+    <div class="meal-share">
+      <h3>Какую часть рациона заменяют готовыми блюдами</h3>
+      <p>В <a href="https://www.retail.ru/rbc/pressreleases/gotovuyu-edu-pokupayut-chashche-no-89-pokupateley-prodolzhayut-gotovit-doma/" target="_blank" rel="noopener">опросе YES Group</a> участвовали 848 покупателей готовой еды в возрасте 18–45 лет.</p>
+      <div class="signals">
+        <div><strong>63%</strong><b>Один приём пищи</b></div>
+        <div><strong>31%</strong><b>Несколько приёмов пищи в день</b></div>
+        <div><strong>6%</strong><b>Практически весь рацион</b></div>
+      </div>
+    </div>
+    <p class="clienttake"><strong>Что предложить клиентам Пироговой</strong><br>Вместе с полным рационом на неделю стоит проверить спрос на обеды, ужины и наборы на 2–3 дня. Первыми их можно предложить тем, кто регулярно заказывает супы, салаты и горячие блюда.</p>
   </div></section>
   <section id="companies" class="wrap chapter">
     <div class="chapter-heading">
