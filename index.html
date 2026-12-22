@@ -204,6 +204,25 @@
 #launch .formats86{margin-bottom:0}
 #launch .clienttake{max-width:86ch}
 </style>
+<style>
+.mobile86{display:none}
+#samples .text86 li{background:#f1f6fb;border-radius:12px;padding:14px}
+#samples .text86 .plate-info{padding:0}
+#samples .text86 .dishstat{margin-top:auto;padding-top:10px}
+@media screen and (max-width:960px){
+#nav .wide86{display:none}
+#nav .mobile86{display:inline}
+#nav.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}
+#nav.expanded a{white-space:normal;line-height:1.25;align-content:center}
+}
+@media screen and (max-width:700px){
+main .chapter{padding-block:37px}
+#samples .text86{grid-template-columns:1fr;gap:8px}
+#samples .text86 .plate-info{display:grid;grid-template-columns:1fr auto;align-items:center}
+#samples .text86 .slot{grid-column:1/-1}
+#samples .text86 .dishstat{margin:0;padding:0}
+}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -220,7 +239,7 @@
   <div class="bar wrap">
     <a class="brand" href="#idea" aria-label="Пироговая компания. К началу"><img src="assets/logo.svg?v=b0a10c276ee4" alt="Пироговая компания" width="83" height="63"></a>
     <nav id="nav" aria-label="Разделы анализа">
-      <a href="#idea">Рынок</a><a href="#audience">Покупатели</a><a href="#companies">Конкуренты</a><a href="#week">Меню</a><a href="#menus">Сравнение</a><a href="#prospects">Перспективы</a><a href="#launch">Наборы</a><a href="#reach">Продвижение</a><a href="#summary">Стоимость</a>
+      <a href="#idea">Рынок</a><a href="#audience"><span class="wide86">Покупатели</span><span class="mobile86">Аудитория</span></a><a href="#companies">Конкуренты</a><a href="#week"><span class="wide86">Меню</span><span class="mobile86">Меню Пироговой</span></a><a href="#menus">Сравнение</a><a href="#prospects"><span class="wide86">Перспективы</span><span class="mobile86">Выводы</span></a><a href="#launch"><span class="wide86">Наборы</span><span class="mobile86">Варианты питания</span></a><a href="#reach">Продвижение</a><a href="#summary"><span class="wide86">Стоимость</span><span class="mobile86">Стоимость запуска</span></a>
     </nav>
     <div class="tools">
       <button class="print" type="button" aria-label="Печать" title="Распечатать обзор"><svg class="icon" aria-hidden="true"><use href="#printer"/></svg></button>
@@ -246,7 +265,7 @@
     </div>
     <p class="clienttake"><strong>Что изменилось для покупателя</strong><br>В магазине у дома можно выбрать ужин на сегодня и купить одну порцию. Чтобы оплатить питание сразу на неделю, покупателю нужна понятная выгода — экономия на каждом блюде, меню под его предпочтения или доставка в удобное время.</p>
     <div class="chapter-heading">
-      <h2 id="service-costs">Почему закрываются даже крупные сервисы</h2>
+      <h2 id="service-costs">Почему сервисам подписки сложно зарабатывать</h2>
       <p>С 2023 года число сервисов питания по подписке в России <a href="https://style.rbc.ru/invest/6b12c30026384ffbd7636772" target="_blank" rel="noopener">сокращается</a>. В 2026 году закрылись сразу три сервиса одной группы — Level Kitchen, Performance Food и My Food. Ранее с рынка ушли General Food, Athletic Food, Geel Food и Fresh Lab.</p>
     </div>
     <h3>Что влияет на прибыльность</h3>
@@ -287,13 +306,12 @@
         <div><strong>6%</strong><b>Практически весь рацион</b></div>
       </div>
     </div>
-    <p class="clienttake"><strong>Кому предложить пробный набор</strong><br>Рекомендую начать с покупателей, которые регулярно заказывают в Пироговой супы, салаты и горячие блюда. Они уже знакомы с меню и размером порций.</p>
   </div></section>
   <section id="companies" class="wrap chapter">
     <div class="chapter-heading">
       <h2>Что предлагают конкуренты</h2>
       <p data-panel="city" data-id="0">В Сургуте сервисы предлагают рационы для снижения веса, поддержания формы и набора массы. Для повседневного питания есть программы «Не хочу готовить» и Everyday.</p>
-      <p data-panel="city" data-id="1">У московских сервисов Пироговая может перенять идеи семейных наборов, конструктора меню и замены блюд.</p>
+      <p data-panel="city" data-id="1">В Москве можно заказать готовый рацион, собрать меню самостоятельно или выбрать семейный набор на несколько дней.</p>
     </div>
     <div class="tabs-head">
       <div class="switch controls" role="group" aria-label="Город" data-choice="city"><button type="button" data-value="0" aria-pressed="true">Сургут</button><button type="button" data-value="1" aria-pressed="false">Москва</button></div>
@@ -331,7 +349,8 @@
 <details class="company moscow" data-group="Обеды и розница"><summary><b><a href="https://vkusvill.ru/b2b/pitanie-v-ofis/" target="_blank" rel="noopener noreferrer">ВкусВилл Бизнес<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span class="tagprice">Питание для сотрудников</span><span>Объединить заказы коллег и привезти обеды к началу перерыва.</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><p>Организация выбирает блюда и перекусы по отдельности. Доставка бесплатная. Доступны предоплата и постоплата в течение пяти рабочих дней.</p></div></details>
 
 </div></div>
-<p class="clienttake"><strong>Чем Пироговая может отличаться</strong><br>У трёх рассмотренных сервисов в Сургуте основной продукт — питание на весь день. Предлагаю проверить спрос на более гибкий вариант — обеды или ужины на неделю.</p>
+<p class="clienttake" data-panel="city" data-id="0"><strong>Чем Пироговая может отличаться</strong><br>У трёх рассмотренных сервисов основной продукт — питание на весь день. Предлагаю проверить спрос на отдельные обеды и ужины с доставкой на неделю.</p>
+<p class="clienttake" data-panel="city" data-id="1"><strong>Что можно перенять у московских сервисов</strong><br>Предлагаю дать покупателю возможность самостоятельно собрать рацион, выбрать приёмы пищи и заменить отдельные блюда.</p>
     <div class="chapter-heading subchapter">
       <h2>Примеры рационов конкурентов</h2>
       
@@ -702,36 +721,36 @@
              <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
-           <ul class="plates" style="--cols:5"><li>
-              <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-0.webp" loading="lazy" decoding="async"></div>
+           <ul class="plates text86" style="--cols:5"><li>
+              
               <div class="plate-info">
                 <span class="slot">Завтрак · 180 г</span>
                 <strong>Скрембл с сыром и копчёной курицей</strong>
                 <div class="dishstat"><span class="energy">323 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-1.webp" loading="lazy" decoding="async"></div>
+              
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 170 г</span>
                 <strong>Вишнёвая запеканка с семечками</strong>
                 <div class="dishstat"><span class="energy">337 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-2.webp" loading="lazy" decoding="async"></div>
+              
               <div class="plate-info">
                 <span class="slot">Обед · 250 г</span>
                 <strong>Гречка с индейкой, томатом и моцареллой</strong>
                 <div class="dishstat"><span class="energy">344 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><span class="no-photo">Без фото</span></div>
+              
               <div class="plate-info">
                 <span class="slot">Полдник · 150 г</span>
                 <strong>Капуста с тунцом и соусом тоннато</strong>
                 <div class="dishstat"><span class="energy">94 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-4.webp" loading="lazy" decoding="async"></div>
+              
               <div class="plate-info">
                 <span class="slot">Ужин · 200 г</span>
                 <strong>Оладьи из курицы, овощи на пару</strong>
@@ -968,36 +987,36 @@
              <div><h3><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener noreferrer">Normal<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> <span>· 1 409 ккал в среднем</span></h3></div>
              <div class="sample-price"><strong>1 517 ₽ в день</strong><span>10 620 ₽ за неделю</span></div>
            </div>
-           <ul class="plates" style="--cols:5"><li>
-              <div class="plate"><span class="no-photo">Без фото</span></div>
+           <ul class="plates text86" style="--cols:5"><li>
+              
               <div class="plate-info">
                 <span class="slot">Завтрак · 150 г</span>
                 <strong>Омлет с укропом и тунцом</strong>
                 <div class="dishstat"><span class="energy">243 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-4-1.webp" loading="lazy" decoding="async"></div>
+              
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 220 г</span>
                 <strong>Суфле из творога с яблоком</strong>
                 <div class="dishstat"><span class="energy">288 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-4-2.webp" loading="lazy" decoding="async"></div>
+              
               <div class="plate-info">
                 <span class="slot">Обед · 270 г</span>
                 <strong>Фузилли с индейкой в горчично-сливочном соусе</strong>
                 <div class="dishstat"><span class="energy">517 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><span class="no-photo">Без фото</span></div>
+              
               <div class="plate-info">
                 <span class="slot">Полдник · 150 г</span>
                 <strong>Салат с курицей и манго</strong>
                 <div class="dishstat"><span class="energy">139 ккал</span></div>
               </div>
             </li><li>
-              <div class="plate"><span class="no-photo">Без фото</span></div>
+              
               <div class="plate-info">
                 <span class="slot">Ужин · 230 г</span>
                 <strong>Соте из овощей с рыбными котлетами</strong>
@@ -1703,7 +1722,7 @@
       </div>
       <div class="switch controls narrow86 rivals-switch choose86" role="group" aria-label="Конкурент для сравнения" data-choice="brand"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
       <div class="nutrition86" role="region" aria-label="Сравнение четырёх меню за неделю"><table><thead><tr><th scope="col">В среднем за день</th><th scope="col"><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">Пироговая<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Сургут</small></th><th scope="col"><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener">ProFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Balance · Сургут</small></th><th scope="col"><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener">Perfect Balance<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Slim Balance · Сургут</small></th><th scope="col"><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener">BeFit<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Normal · Москва</small></th></tr></thead><tbody><tr><th scope="row">Блюд в день</th><td>7</td><td>5</td><td>6</td><td>5</td></tr><tr><th scope="row">Ккал в день</th><td>1 947</td><td>1 934</td><td>1 783</td><td>1 409</td></tr><tr><th scope="row">Белки, г</th><td>80</td><td>104,3</td><td>124,7</td><td>91,6</td></tr><tr><th scope="row">Жиры, г</th><td>121,6</td><td>75,3</td><td>74,7</td><td>59,4</td></tr><tr><th scope="row">Углеводы, г</th><td>132</td><td>209,9</td><td>152,9</td><td>126,9</td></tr><tr><th scope="row">Цена за неделю</th><td>9 929 ₽<small>По меню, без доставки</small></td><td>10 500 ₽</td><td>11 600 ₽</td><td>10 620 ₽</td></tr></tbody></table></div>
-      <p class="clienttake takeaway86"><strong>Что стоит доработать</strong><br>При сопоставимой калорийности в рационе Пироговой в среднем на 24 г меньше белка и на 46 г больше жиров в день, чем в ProFood Balance. Если Пироговая решит запустить линейку правильного питания, рекомендую пересмотреть состав и пропорции блюд.</p>
+      <p class="clienttake takeaway86"><strong>Что стоит доработать</strong><br>Если Пироговая планирует позиционировать рационы как правильное питание, рекомендую увеличить содержание белка и снизить долю жиров. Для этого стоит пересмотреть состав блюд и размеры порций.</p>
       <details class="fold menu86"><summary>Сравнить меню по блюдам <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
       <div class="inner"><div class="control-line">
         <div class="switch rivals-switch controls" data-choice="brand" role="group" aria-label="Сравнить с сервисом"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
@@ -1944,13 +1963,13 @@
               <div><i style="--bar:71.577%"></i><b>94,7</b></div>
             </div></div>
           <div class="duel-days"><section class="duel-period"><h4>Завтрак</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/0.webp" alt="" width="96" height="72" loading="lazy"><div><b>Скрембл</b><span>200 г · 386 ккал</span></div></div><div class="duel-food"><img src="assets/food/36.webp" alt="" width="96" height="72" loading="lazy"><div><b>Блинчики с творогом</b><span>2 шт. · 100 г · 203 ккал</span></div></div></div><div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-2-0.webp" loading="lazy" decoding="async"><div><b>Скрембл с сыром и копчёной курицей</b><span>Завтрак · 323 ккал</span></div></div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-2-1.webp" loading="lazy" decoding="async"><div><b>Вишнёвая запеканка с семечками</b><span>Второй завтрак · 337 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Скрембл</b><span>200 г · 386 ккал</span></div></div><div class="duel-food"><div><b>Блинчики с творогом</b><span>2 шт. · 100 г · 203 ккал</span></div></div></div><div><div class="duel-food"><div><b>Скрембл с сыром и копчёной курицей</b><span>Завтрак · 323 ккал</span></div></div><div class="duel-food"><div><b>Вишнёвая запеканка с семечками</b><span>Второй завтрак · 337 ккал</span></div></div></div></div>
             </section><section class="duel-period"><h4>Обед</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/16.webp" alt="" width="96" height="72" loading="lazy"><div><b>Суп с фрикадельками</b><span>280 г · 148 ккал</span></div></div><div class="duel-food"><img src="assets/food/26.webp" alt="" width="96" height="72" loading="lazy"><div><b>Плов с курицей</b><span>200 г · 356 ккал</span></div></div></div><div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-2-2.webp" loading="lazy" decoding="async"><div><b>Гречка с индейкой, томатом и моцареллой</b><span>Обед · 344 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Суп с фрикадельками</b><span>280 г · 148 ккал</span></div></div><div class="duel-food"><div><b>Плов с курицей</b><span>200 г · 356 ккал</span></div></div></div><div><div class="duel-food"><div><b>Гречка с индейкой, томатом и моцареллой</b><span>Обед · 344 ккал</span></div></div></div></div>
             </section><section class="duel-period"><h4>Перекусы</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/34.webp" alt="" width="96" height="72" loading="lazy"><div><b>Сырники</b><span>140 г · 346 ккал</span></div></div></div><div><div class="duel-food"><span class="no-photo">Без фото</span><div><b>Капуста с тунцом и соусом тоннато</b><span>Полдник · 94 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Сырники</b><span>140 г · 346 ккал</span></div></div></div><div><div class="duel-food"><div><b>Капуста с тунцом и соусом тоннато</b><span>Полдник · 94 ккал</span></div></div></div></div>
             </section><section class="duel-period"><h4>Ужин</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/25.webp" alt="" width="96" height="72" loading="lazy"><div><b>Горбуша с томатом и пюре</b><span>250 г · 421 ккал</span></div></div><div class="duel-food"><img src="assets/food/10.webp" alt="" width="96" height="72" loading="lazy"><div><b>Салат «Весенний»</b><span>100 г · 99 ккал</span></div></div></div><div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-2-4.webp" loading="lazy" decoding="async"><div><b>Оладьи из курицы, овощи на пару</b><span>Ужин · 207 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Горбуша с томатом и пюре</b><span>250 г · 421 ккал</span></div></div><div class="duel-food"><div><b>Салат «Весенний»</b><span>100 г · 99 ккал</span></div></div></div><div><div class="duel-food"><div><b>Оладьи из курицы, овощи на пару</b><span>Ужин · 207 ккал</span></div></div></div></div>
             </section></div>
         </article></div><div data-panel="day" data-id="3" class="paired"><h3 class="forprint">Четверг</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
@@ -2106,13 +2125,13 @@
               <div><i style="--bar:100.000%"></i><b>120,3</b></div>
             </div></div>
           <div class="duel-days"><section class="duel-period"><h4>Завтрак</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/1.webp" alt="" width="96" height="72" loading="lazy"><div><b>Яичница из двух яиц</b><span>90 г · 222 ккал</span></div></div><div class="duel-food"><img src="assets/food/36.webp" alt="" width="96" height="72" loading="lazy"><div><b>Блинчики с творогом</b><span>2 шт. · 100 г · 203 ккал</span></div></div></div><div><div class="duel-food"><span class="no-photo">Без фото</span><div><b>Омлет с укропом и тунцом</b><span>Завтрак · 243 ккал</span></div></div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-4-1.webp" loading="lazy" decoding="async"><div><b>Суфле из творога с яблоком</b><span>Второй завтрак · 288 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Яичница из двух яиц</b><span>90 г · 222 ккал</span></div></div><div class="duel-food"><div><b>Блинчики с творогом</b><span>2 шт. · 100 г · 203 ккал</span></div></div></div><div><div class="duel-food"><div><b>Омлет с укропом и тунцом</b><span>Завтрак · 243 ккал</span></div></div><div class="duel-food"><div><b>Суфле из творога с яблоком</b><span>Второй завтрак · 288 ккал</span></div></div></div></div>
             </section><section class="duel-period"><h4>Обед</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/15.webp" alt="" width="96" height="72" loading="lazy"><div><b>Борщ с говядиной</b><span>260 г · 137 ккал</span></div></div><div class="duel-food"><img src="assets/food/24.webp" alt="" width="96" height="72" loading="lazy"><div><b>Макароны по-флотски</b><span>200 г · 342 ккал</span></div></div></div><div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-4-2.webp" loading="lazy" decoding="async"><div><b>Фузилли с индейкой в горчично-сливочном соусе</b><span>Обед · 517 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Борщ с говядиной</b><span>260 г · 137 ккал</span></div></div><div class="duel-food"><div><b>Макароны по-флотски</b><span>200 г · 342 ккал</span></div></div></div><div><div class="duel-food"><div><b>Фузилли с индейкой в горчично-сливочном соусе</b><span>Обед · 517 ккал</span></div></div></div></div>
             </section><section class="duel-period"><h4>Перекусы</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/34.webp" alt="" width="96" height="72" loading="lazy"><div><b>Сырники</b><span>140 г · 346 ккал</span></div></div></div><div><div class="duel-food"><span class="no-photo">Без фото</span><div><b>Салат с курицей и манго</b><span>Полдник · 139 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Сырники</b><span>140 г · 346 ккал</span></div></div></div><div><div class="duel-food"><div><b>Салат с курицей и манго</b><span>Полдник · 139 ккал</span></div></div></div></div>
             </section><section class="duel-period"><h4>Ужин</h4>
-                <div class="both"><div><div class="duel-food"><img src="assets/food/20.webp" alt="" width="96" height="72" loading="lazy"><div><b>Горбуша с томатом и рисом</b><span>250 г · 502 ккал</span></div></div><div class="duel-food"><img src="assets/food/9.webp" alt="" width="96" height="72" loading="lazy"><div><b>Цезарь с курицей</b><span>150 г · 232 ккал</span></div></div></div><div><div class="duel-food"><span class="no-photo">Без фото</span><div><b>Соте из овощей с рыбными котлетами</b><span>Ужин · 169 ккал</span></div></div></div></div>
+                <div class="both"><div><div class="duel-food"><div><b>Горбуша с томатом и рисом</b><span>250 г · 502 ккал</span></div></div><div class="duel-food"><div><b>Цезарь с курицей</b><span>150 г · 232 ккал</span></div></div></div><div><div class="duel-food"><div><b>Соте из овощей с рыбными котлетами</b><span>Ужин · 169 ккал</span></div></div></div></div>
             </section></div>
         </article></div><div data-panel="day" data-id="5" class="paired"><h3 class="forprint">Суббота</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
@@ -2284,11 +2303,12 @@
   <section id="prospects" class="wrap chapter plan86">
   <div class="chapter-heading">
     <h2>Стоит ли запускать доставку рационов?</h2>
-    <p>У Пироговой уже есть кухня, доставка и постоянные покупатели. За первый месяц можно оценить, как часто клиенты заказывают повторно и сколько прибыли приносит каждый заказ.</p>
+    <p><strong>Считаю, что направление стоит протестировать.</strong> Пироговая может предложить покупателям как полноценное питание на неделю, так и отдельные обеды и ужины.</p>
+    <p>В первый месяц рекомендую оценить количество повторных заказов, прибыль с каждого набора и дополнительную нагрузку на кухню.</p>
   </div>
   <div class="volume86">
     <div><h3>Выручка и нагрузка на кухню</h3>
-    <p>Для расчёта я взял полный рацион за <b>8 990 ₽ в неделю</b>. Каждый покупатель получает семь блюд в день и оплачивает четыре недели подряд.</p></div>
+    <p>Для расчёта я взял ориентировочную стоимость полного рациона — <b>8 990 ₽ в неделю</b>. Это примерно на 10% дешевле, чем заказать те же блюда по отдельности. Каждый покупатель получает семь блюд в день и оплачивает четыре недели подряд.</p></div>
     <table aria-label="Выручка за четыре недели и объём производства"><thead><tr><th scope="col">Покупатели</th><th scope="col">Порций в день</th><th scope="col">Выручка за 4 недели</th></tr></thead><tbody>
     <tr><th scope="row">10</th><td>70</td><td><span style="--share:20%">359 600 ₽</span></td></tr>
 <tr><th scope="row">20</th><td>140</td><td><span style="--share:40%">719 200 ₽</span></td></tr>
@@ -2305,7 +2325,7 @@
     <article><span>02</span><h3>Обеды в офис</h3><p>Только обеды с понедельника по пятницу. Коллеги могут объединить заказы и получить их к началу обеденного перерыва.</p></article>
     <article><span>03</span><h3>Ужины домой</h3><p>Только ужины на будние вечера. Можно заказать порции на одного или выбрать набор на двоих.</p></article>
   </div>
-  <p class="clienttake"><strong>Первый заказ</strong><br>Предлагаю начать с пробного набора на два дня со скидкой. Покупатель сможет оценить вкус и размер порций, прежде чем оплачивать целую неделю.</p>
+  <p class="clienttake"><strong>Первый заказ</strong><br>Предлагаю начать с пробного набора на два дня со скидкой. Покупатель оформляет заказ на выбранный срок и при желании продлевает его сам. Автоматического продления нет.</p>
 </div></section>
 <section id="reach" class="wrap chapter plan86">
   <div class="chapter-heading"><h2>Как привлекать покупателей</h2></div>
@@ -2321,7 +2341,7 @@
   <div class="offers86">
     <article><h3>Тестовый запуск</h3><strong>30 000 ₽</strong>
     <p>Создам отдельный раздел на pirogi86.ru для первых продаж среди клиентов Пироговой.</p>
-    <ul><li>Покажу состав наборов, меню по дням, цены и условия доставки.</li><li>Добавлю форму обратного звонка и настрою отслеживание заявок.</li><li>Подготовлю баннер для сайта и макет вкладыша с QR-кодом.</li></ul>
+    <ul><li>Покажу состав наборов, меню по дням, цены и условия доставки.</li><li>Добавлю форму обратного звонка и настрою отслеживание заявок.</li></ul>
     <p class="flow86"><b>Как покупатель оформит заказ</b>Покупатель оставляет номер телефона. Оператор Пироговой перезванивает, уточняет набор, срок и адрес доставки. Корзина сайта не используется.</p>
     <footer>30 000 ₽ за работу · без платной рекламы</footer></article>
     <article><h3>Отдельный проект</h3><strong>150 000 ₽</strong>
