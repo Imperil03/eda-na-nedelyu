@@ -63,6 +63,41 @@
 #profiles .city-row .statcell:nth-child(4){grid-row:3;grid-column:1;font-size:.95rem}
 #profiles .moscow summary>span{grid-column:1/-1}
 }
+.week-facts,.findings86{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;color:var(--muted);margin:26px 0 32px}
+.week-facts strong,.findings86 strong{display:block;color:var(--ink);line-height:1.25;margin-bottom:6px}
+.week-facts strong{font-size:clamp(1.45rem,2.6vw,2.25rem);color:var(--accent)}
+.findings86{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.findings86 strong{font-size:1.15rem}
+.nutrition86{background:white;border-radius:14px;overflow:auto}
+.nutrition86 table{font-variant-numeric:tabular-nums;min-width:650px}
+.nutrition86 :is(th,td){padding:14px;text-align:right;vertical-align:middle}
+.nutrition86 tr>:first-child{text-align:left}
+.nutrition86 tr>:nth-child(2),#discounts86 .example86{background:#dcecff;color:#093c96;font-weight:650}
+.nutrition86 small{display:block;color:var(--muted);font-size:.84em;font-weight:450;margin-top:4px}
+.nutrition86 tr:last-child td{font-weight:650}
+.menu86 .control-line{margin-top:12px}
+#discounts86{scroll-margin-top:95px;border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
+#discounts86 h3+p{margin-top:14px;max-width:82ch}
+#discounts86 table{font-variant-numeric:tabular-nums}
+#discounts86 .example86 td{font-weight:650}
+.quick86{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.quick86 button{border:1px solid #95b9e2;border-radius:24px;color:white;background:transparent;padding:7px 13px;font-size:.94rem;cursor:pointer}
+.quick86 button:is(:hover,[aria-pressed=true]){color:#112741;background:#dcecff}
+.prep86{margin-top:28px}.prep86 ul{padding-left:22px}.prep86 li+li{margin-top:8px}
+#office{scroll-margin-top:90px}.office-pair article{background:var(--wash)}
+@media(min-width:781px){#discounts86 tr>:not(:first-child){text-align:right}}
+@media(max-width:780px){
+.week-facts{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.93rem}
+.findings86{grid-template-columns:1fr;gap:16px}
+.nutrition86 table{min-width:580px;font-size:.88rem}
+.nutrition86 :is(th,td){padding:10px 7px}
+.nutrition86 tr>:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 0 var(--line)}
+#discounts86 .tablebox tr{padding:12px}
+#discounts86 .tablebox td:before{white-space:normal}
+#discounts86 .tablebox td{white-space:nowrap}
+.quick86 button{padding:6px 10px;font-size:.87rem}
+}
+@media print{.nutrition86 table{min-width:0}.nutrition86 :is(th,td){padding:5pt}.nutrition86{overflow:visible}.quick86{display:none}}
 </style>
 </head>
 <body>
@@ -193,8 +228,8 @@
 </div></div>
 <p class="clienttake"><strong>Что стоит попробовать Пироговой</strong><br>Основные конкуренты в Сургуте специализируются на полноценных дневных рационах. Пироговая может дополнительно предложить покупателям более гибкие варианты питания — только обеды, только ужины или их комбинацию на несколько дней.<br><br>Такие наборы можно сформировать из уже существующего меню.</p>
     <div class="chapter-heading subchapter">
-      <h2>Один день из меню конкурентов</h2>
-      <p>Perfect Balance предлагает поздний ужин, ProFood выделяет десерт, а BeFit делит завтрак на два приёма. У каждого сервиса своя порция и состав блюд.</p>
+      <h2>Примеры рационов конкурентов</h2>
+      <p>В трёх программах из Сургута и Москвы на день приходится пять или шесть блюд. В ProFood есть отдельный десерт, в Perfect Balance — поздний ужин, а в BeFit — второй завтрак.</p>
     </div>
     <div class="control-line">
       <div class="switch controls rivals-switch" data-choice="brand" role="group" aria-label="Меню сервиса"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
@@ -211,42 +246,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Сырники с абрикосовым джемом</strong>
-                <div class="dishstat"><span class="energy">353 ккал</span><span class="macros" aria-label="Белки 23 г, жиры 9 г, углеводы 45 г">Б 23 · Ж 9 · У 45</span></div>
+                <div class="dishstat"><span class="energy">353 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-0-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Сливочный суп</strong>
-                <div class="dishstat"><span class="energy">195 ккал</span><span class="macros" aria-label="Белки 15 г, жиры 11 г, углеводы 9 г">Б 15 · Ж 11 · У 9</span></div>
+                <div class="dishstat"><span class="energy">195 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-0-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Рис и цыплёнок в кисло-сладком соусе</strong>
-                <div class="dishstat"><span class="energy">345 ккал</span><span class="macros" aria-label="Белки 32 г, жиры 9 г, углеводы 34 г">Б 32 · Ж 9 · У 34</span></div>
+                <div class="dishstat"><span class="energy">345 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-0-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Салат с телятиной</strong>
-                <div class="dishstat"><span class="energy">187 ккал</span><span class="macros" aria-label="Белки 16 г, жиры 11 г, углеводы 6 г">Б 16 · Ж 11 · У 6</span></div>
+                <div class="dishstat"><span class="energy">187 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-0-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Наггетсы с томатами и брокколи</strong>
-                <div class="dishstat"><span class="energy">250 ккал</span><span class="macros" aria-label="Белки 31 г, жиры 6 г, углеводы 18 г">Б 31 · Ж 6 · У 18</span></div>
+                <div class="dishstat"><span class="energy">250 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-0-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Злаковые блины с индейкой и сыром</strong>
-                <div class="dishstat"><span class="energy">425 ккал</span><span class="macros" aria-label="Белки 42 г, жиры 17 г, углеводы 26 г">Б 42 · Ж 17 · У 26</span></div>
+                <div class="dishstat"><span class="energy">425 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 755 ккал</span><span>Б 159 г</span><span>Ж 63 г</span><span>У 138 г</span></div>
@@ -261,35 +296,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 265 г</span>
                 <strong>Скрембл со сливками</strong>
-                <div class="dishstat"><span class="energy">388 ккал</span><span class="macros" aria-label="Белки 24 г, жиры 28 г, углеводы 10,1 г">Б 24 · Ж 28 · У 10,1</span></div>
+                <div class="dishstat"><span class="energy">388 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-0-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 220 г</span>
                 <strong>Творожное суфле с облепихой</strong>
-                <div class="dishstat"><span class="energy">379 ккал</span><span class="macros" aria-label="Белки 17,3 г, жиры 17,3 г, углеводы 38,4 г">Б 17,3 · Ж 17,3 · У 38,4</span></div>
+                <div class="dishstat"><span class="energy">379 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-0-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 290 г</span>
                 <strong>Джемелли с говядиной в сливочном соусе</strong>
-                <div class="dishstat"><span class="energy">481 ккал</span><span class="macros" aria-label="Белки 29 г, жиры 13 г, углеводы 62 г">Б 29 · Ж 13 · У 62</span></div>
+                <div class="dishstat"><span class="energy">481 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-0-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 250 г</span>
                 <strong>Грибной суп с картофелем</strong>
-                <div class="dishstat"><span class="energy">213 ккал</span><span class="macros" aria-label="Белки 8,2 г, жиры 14,4 г, углеводы 12,7 г">Б 8,2 · Ж 14,4 · У 12,7</span></div>
+                <div class="dishstat"><span class="energy">213 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-0-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 270 г</span>
                 <strong>Куриный рулет с киноа и овощами</strong>
-                <div class="dishstat"><span class="energy">449 ккал</span><span class="macros" aria-label="Белки 32 г, жиры 13,9 г, углеводы 49 г">Б 32 · Ж 13,9 · У 49</span></div>
+                <div class="dishstat"><span class="energy">449 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 910 ккал</span><span>Б 110,5 г</span><span>Ж 86,6 г</span><span>У 172,2 г</span></div>
@@ -304,35 +339,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 150 г</span>
                 <strong>Омлет с фаршем болоньезе</strong>
-                <div class="dishstat"><span class="energy">291 ккал</span><span class="macros" aria-label="Белки 18,4 г, жиры 20,6 г, углеводы 7,9 г">Б 18,4 · Ж 20,6 · У 7,9</span></div>
+                <div class="dishstat"><span class="energy">291 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-0-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 180 г</span>
                 <strong>Творог с грушей</strong>
-                <div class="dishstat"><span class="energy">312 ккал</span><span class="macros" aria-label="Белки 20,9 г, жиры 7,3 г, углеводы 40,6 г">Б 20,9 · Ж 7,3 · У 40,6</span></div>
+                <div class="dishstat"><span class="energy">312 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-0-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 270 г</span>
                 <strong>Котлета из индейки, брокколи и рис</strong>
-                <div class="dishstat"><span class="energy">408 ккал</span><span class="macros" aria-label="Белки 29,4 г, жиры 12,8 г, углеводы 43,7 г">Б 29,4 · Ж 12,8 · У 43,7</span></div>
+                <div class="dishstat"><span class="energy">408 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-0-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 150 г</span>
                 <strong>Салат с брынзой</strong>
-                <div class="dishstat"><span class="energy">272 ккал</span><span class="macros" aria-label="Белки 16,2 г, жиры 17,7 г, углеводы 11,9 г">Б 16,2 · Ж 17,7 · У 11,9</span></div>
+                <div class="dishstat"><span class="energy">272 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-0-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 230 г</span>
                 <strong>Фунчоза с индейкой терияки</strong>
-                <div class="dishstat"><span class="energy">200 ккал</span><span class="macros" aria-label="Белки 12,5 г, жиры 3,6 г, углеводы 29,5 г">Б 12,5 · Ж 3,6 · У 29,5</span></div>
+                <div class="dishstat"><span class="energy">200 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 483 ккал</span><span>Б 97,4 г</span><span>Ж 62 г</span><span>У 133,6 г</span></div>
@@ -347,42 +382,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Блины с вишней и сметаной</strong>
-                <div class="dishstat"><span class="energy">355 ккал</span><span class="macros" aria-label="Белки 14 г, жиры 11 г, углеводы 50 г">Б 14 · Ж 11 · У 50</span></div>
+                <div class="dishstat"><span class="energy">355 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-1-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Тыквенный суп с креветками</strong>
-                <div class="dishstat"><span class="energy">199 ккал</span><span class="macros" aria-label="Белки 13 г, жиры 11 г, углеводы 12 г">Б 13 · Ж 11 · У 12</span></div>
+                <div class="dishstat"><span class="energy">199 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-1-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Рыба с миндалём, бурым рисом и грибным соусом</strong>
-                <div class="dishstat"><span class="energy">376 ккал</span><span class="macros" aria-label="Белки 27 г, жиры 16 г, углеводы 31 г">Б 27 · Ж 16 · У 31</span></div>
+                <div class="dishstat"><span class="energy">376 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-1-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Картофельный салат с груздями</strong>
-                <div class="dishstat"><span class="energy">185 ккал</span><span class="macros" aria-label="Белки 15 г, жиры 9 г, углеводы 11 г">Б 15 · Ж 9 · У 11</span></div>
+                <div class="dishstat"><span class="energy">185 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-1-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Соте с капустой и кедровыми орехами</strong>
-                <div class="dishstat"><span class="energy">242 ккал</span><span class="macros" aria-label="Белки 27 г, жиры 10 г, углеводы 11 г">Б 27 · Ж 10 · У 11</span></div>
+                <div class="dishstat"><span class="energy">242 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-1-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Паста с курицей и ананасом</strong>
-                <div class="dishstat"><span class="energy">406 ккал</span><span class="macros" aria-label="Белки 34 г, жиры 14 г, углеводы 36 г">Б 34 · Ж 14 · У 36</span></div>
+                <div class="dishstat"><span class="energy">406 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 763 ккал</span><span>Б 130 г</span><span>Ж 71 г</span><span>У 151 г</span></div>
@@ -397,35 +432,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 350 г</span>
                 <strong>Мультизлаковая каша</strong>
-                <div class="dishstat"><span class="energy">412 ккал</span><span class="macros" aria-label="Белки 9,4 г, жиры 12 г, углеводы 66,7 г">Б 9,4 · Ж 12 · У 66,7</span></div>
+                <div class="dishstat"><span class="energy">412 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-1-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 160 г</span>
                 <strong>Творожный бейгл</strong>
-                <div class="dishstat"><span class="energy">311 ккал</span><span class="macros" aria-label="Белки 17,4 г, жиры 12,5 г, углеводы 32,3 г">Б 17,4 · Ж 12,5 · У 32,3</span></div>
+                <div class="dishstat"><span class="energy">311 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-1-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 290 г</span>
                 <strong>Рис с курицей в азиатском соусе</strong>
-                <div class="dishstat"><span class="energy">499 ккал</span><span class="macros" aria-label="Белки 29,7 г, жиры 16,2 г, углеводы 58,7 г">Б 29,7 · Ж 16,2 · У 58,7</span></div>
+                <div class="dishstat"><span class="energy">499 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-1-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 150 г</span>
                 <strong>Цыплёнок с опятами в салате</strong>
-                <div class="dishstat"><span class="energy">217 ккал</span><span class="macros" aria-label="Белки 8,4 г, жиры 16,4 г, углеводы 9 г">Б 8,4 · Ж 16,4 · У 9</span></div>
+                <div class="dishstat"><span class="energy">217 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-1-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 270 г</span>
                 <strong>Куриное филе с сыром, кускусом и овощами</strong>
-                <div class="dishstat"><span class="energy">468 ккал</span><span class="macros" aria-label="Белки 34,4 г, жиры 18 г, углеводы 42 г">Б 34,4 · Ж 18 · У 42</span></div>
+                <div class="dishstat"><span class="energy">468 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 908 ккал</span><span>Б 99,3 г</span><span>Ж 75,1 г</span><span>У 208,7 г</span></div>
@@ -440,35 +475,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 150 г</span>
                 <strong>Омлет с сыром</strong>
-                <div class="dishstat"><span class="energy">283 ккал</span><span class="macros" aria-label="Белки 17,4 г, жиры 20,6 г, углеводы 6,9 г">Б 17,4 · Ж 20,6 · У 6,9</span></div>
+                <div class="dishstat"><span class="energy">283 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-1-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 160 г</span>
                 <strong>Шоколадные блинчики с творогом и вишней</strong>
-                <div class="dishstat"><span class="energy">267 ккал</span><span class="macros" aria-label="Белки 17,2 г, жиры 6,8 г, углеводы 34,3 г">Б 17,2 · Ж 6,8 · У 34,3</span></div>
+                <div class="dishstat"><span class="energy">267 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-1-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 230 г</span>
                 <strong>Болоньезе с курицей и спагетти</strong>
-                <div class="dishstat"><span class="energy">443 ккал</span><span class="macros" aria-label="Белки 21,8 г, жиры 20,4 г, углеводы 43,1 г">Б 21,8 · Ж 20,4 · У 43,1</span></div>
+                <div class="dishstat"><span class="energy">443 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-1-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 170 г</span>
                 <strong>Капустный салат с фасолью и гренками</strong>
-                <div class="dishstat"><span class="energy">287 ккал</span><span class="macros" aria-label="Белки 10,3 г, жиры 17,8 г, углеводы 21,4 г">Б 10,3 · Ж 17,8 · У 21,4</span></div>
+                <div class="dishstat"><span class="energy">287 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-1-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 200 г</span>
                 <strong>Куриная котлета с рагу</strong>
-                <div class="dishstat"><span class="energy">152 ккал</span><span class="macros" aria-label="Белки 16,6 г, жиры 2,6 г, углеводы 15,6 г">Б 16,6 · Ж 2,6 · У 15,6</span></div>
+                <div class="dishstat"><span class="energy">152 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 432 ккал</span><span>Б 83,3 г</span><span>Ж 68,2 г</span><span>У 121,3 г</span></div>
@@ -483,42 +518,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Овсянка с киноа и пармезаном</strong>
-                <div class="dishstat"><span class="energy">367 ккал</span><span class="macros" aria-label="Белки 15 г, жиры 19 г, углеводы 34 г">Б 15 · Ж 19 · У 34</span></div>
+                <div class="dishstat"><span class="energy">367 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-2-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Фриттата с овощами</strong>
-                <div class="dishstat"><span class="energy">196 ккал</span><span class="macros" aria-label="Белки 15 г, жиры 12 г, углеводы 7 г">Б 15 · Ж 12 · У 7</span></div>
+                <div class="dishstat"><span class="energy">196 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-2-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Гречка и фрикадельки из индейки</strong>
-                <div class="dishstat"><span class="energy">377 ккал</span><span class="macros" aria-label="Белки 23 г, жиры 17 г, углеводы 33 г">Б 23 · Ж 17 · У 33</span></div>
+                <div class="dishstat"><span class="energy">377 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-2-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Салат «Баварский»</strong>
-                <div class="dishstat"><span class="energy">219 ккал</span><span class="macros" aria-label="Белки 20 г, жиры 11 г, углеводы 10 г">Б 20 · Ж 11 · У 10</span></div>
+                <div class="dishstat"><span class="energy">219 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-2-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Рагу по-турецки</strong>
-                <div class="dishstat"><span class="energy">243 ккал</span><span class="macros" aria-label="Белки 18 г, жиры 11 г, углеводы 18 г">Б 18 · Ж 11 · У 18</span></div>
+                <div class="dishstat"><span class="energy">243 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-2-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Бризоль с чечевицей и яйцом</strong>
-                <div class="dishstat"><span class="energy">388 ккал</span><span class="macros" aria-label="Белки 41 г, жиры 12 г, углеводы 29 г">Б 41 · Ж 12 · У 29</span></div>
+                <div class="dishstat"><span class="energy">388 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 790 ккал</span><span>Б 132 г</span><span>Ж 82 г</span><span>У 131 г</span></div>
@@ -533,35 +568,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 160 г</span>
                 <strong>Трубочка «Нисуаз»</strong>
-                <div class="dishstat"><span class="energy">239 ккал</span><span class="macros" aria-label="Белки 15,7 г, жиры 12 г, углеводы 17 г">Б 15,7 · Ж 12 · У 17</span></div>
+                <div class="dishstat"><span class="energy">239 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-2-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 150 г</span>
                 <strong>Сметанник</strong>
-                <div class="dishstat"><span class="energy">434 ккал</span><span class="macros" aria-label="Белки 13,5 г, жиры 16 г, углеводы 59 г">Б 13,5 · Ж 16 · У 59</span></div>
+                <div class="dishstat"><span class="energy">434 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-2-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 310 г</span>
                 <strong>Куриная зраза с грибами и гречкой</strong>
-                <div class="dishstat"><span class="energy">560 ккал</span><span class="macros" aria-label="Белки 30,5 г, жиры 20,2 г, углеводы 64 г">Б 30,5 · Ж 20,2 · У 64</span></div>
+                <div class="dishstat"><span class="energy">560 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-2-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 245 г</span>
                 <strong>Гаспачо из овощей гриль</strong>
-                <div class="dishstat"><span class="energy">166 ккал</span><span class="macros" aria-label="Белки 5,9 г, жиры 6,5 г, углеводы 21 г">Б 5,9 · Ж 6,5 · У 21</span></div>
+                <div class="dishstat"><span class="energy">166 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-2-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 270 г</span>
                 <strong>Филе бедра с аджикой и перловкой</strong>
-                <div class="dishstat"><span class="energy">549 ккал</span><span class="macros" aria-label="Белки 32 г, жиры 25 г, углеводы 49 г">Б 32 · Ж 25 · У 49</span></div>
+                <div class="dishstat"><span class="energy">549 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 948 ккал</span><span>Б 97,6 г</span><span>Ж 79,7 г</span><span>У 210 г</span></div>
@@ -576,35 +611,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 180 г</span>
                 <strong>Скрембл с сыром и копчёной курицей</strong>
-                <div class="dishstat"><span class="energy">323 ккал</span><span class="macros" aria-label="Белки 23,5 г, жиры 21,5 г, углеводы 8,8 г">Б 23,5 · Ж 21,5 · У 8,8</span></div>
+                <div class="dishstat"><span class="energy">323 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 170 г</span>
                 <strong>Вишнёвая запеканка с семечками</strong>
-                <div class="dishstat"><span class="energy">337 ккал</span><span class="macros" aria-label="Белки 21,5 г, жиры 14,9 г, углеводы 29,3 г">Б 21,5 · Ж 14,9 · У 29,3</span></div>
+                <div class="dishstat"><span class="energy">337 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 250 г</span>
                 <strong>Гречка с индейкой, томатом и моцареллой</strong>
-                <div class="dishstat"><span class="energy">344 ккал</span><span class="macros" aria-label="Белки 27 г, жиры 9,2 г, углеводы 38,3 г">Б 27 · Ж 9,2 · У 38,3</span></div>
+                <div class="dishstat"><span class="energy">344 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><span class="no-photo">Без фото</span></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 150 г</span>
                 <strong>Капуста с тунцом и соусом тоннато</strong>
-                <div class="dishstat"><span class="energy">94 ккал</span><span class="macros" aria-label="Белки 8,4 г, жиры 4 г, углеводы 6 г">Б 8,4 · Ж 4 · У 6</span></div>
+                <div class="dishstat"><span class="energy">94 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-2-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 200 г</span>
                 <strong>Оладьи из курицы, овощи на пару</strong>
-                <div class="dishstat"><span class="energy">207 ккал</span><span class="macros" aria-label="Белки 23,6 г, жиры 7 г, углеводы 12,3 г">Б 23,6 · Ж 7 · У 12,3</span></div>
+                <div class="dishstat"><span class="energy">207 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 305 ккал</span><span>Б 104 г</span><span>Ж 56,6 г</span><span>У 94,7 г</span></div>
@@ -619,42 +654,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Шакшука</strong>
-                <div class="dishstat"><span class="energy">251 ккал</span><span class="macros" aria-label="Белки 16 г, жиры 11 г, углеводы 22 г">Б 16 · Ж 11 · У 22</span></div>
+                <div class="dishstat"><span class="energy">251 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-3-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Блины с ванилью</strong>
-                <div class="dishstat"><span class="energy">337 ккал</span><span class="macros" aria-label="Белки 14 г, жиры 13 г, углеводы 41 г">Б 14 · Ж 13 · У 41</span></div>
+                <div class="dishstat"><span class="energy">337 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-3-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Филе с паприкой и булгуром</strong>
-                <div class="dishstat"><span class="energy">349 ккал</span><span class="macros" aria-label="Белки 31 г, жиры 9 г, углеводы 36 г">Б 31 · Ж 9 · У 36</span></div>
+                <div class="dishstat"><span class="energy">349 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-3-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Оливье с огурцом</strong>
-                <div class="dishstat"><span class="energy">233 ккал</span><span class="macros" aria-label="Белки 16 г, жиры 13 г, углеводы 13 г">Б 16 · Ж 13 · У 13</span></div>
+                <div class="dishstat"><span class="energy">233 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-3-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Фрикадельки с рикоттой и овощами</strong>
-                <div class="dishstat"><span class="energy">243 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 11 г, углеводы 11 г">Б 25 · Ж 11 · У 11</span></div>
+                <div class="dishstat"><span class="energy">243 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-3-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Морковный кекс с изюмом и орехами</strong>
-                <div class="dishstat"><span class="energy">410 ккал</span><span class="macros" aria-label="Белки 13 г, жиры 18 г, углеводы 49 г">Б 13 · Ж 18 · У 49</span></div>
+                <div class="dishstat"><span class="energy">410 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 823 ккал</span><span>Б 115 г</span><span>Ж 75 г</span><span>У 172 г</span></div>
@@ -669,35 +704,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 230 г</span>
                 <strong>Оладьи с соусом из тыквы</strong>
-                <div class="dishstat"><span class="energy">431 ккал</span><span class="macros" aria-label="Белки 11,2 г, жиры 11 г, углеводы 71,7 г">Б 11,2 · Ж 11 · У 71,7</span></div>
+                <div class="dishstat"><span class="energy">431 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-3-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 170 г</span>
                 <strong>Шоколадный торт</strong>
-                <div class="dishstat"><span class="energy">373 ккал</span><span class="macros" aria-label="Белки 7,6 г, жиры 15 г, углеводы 52 г">Б 7,6 · Ж 15 · У 52</span></div>
+                <div class="dishstat"><span class="energy">373 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-3-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 270 г</span>
                 <strong>Котлета с грибами и булгуром</strong>
-                <div class="dishstat"><span class="energy">494 ккал</span><span class="macros" aria-label="Белки 35 г, жиры 17,6 г, углеводы 49 г">Б 35 · Ж 17,6 · У 49</span></div>
+                <div class="dishstat"><span class="energy">494 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-3-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 150 г</span>
                 <strong>Салат «Фламинго»</strong>
-                <div class="dishstat"><span class="energy">205 ккал</span><span class="macros" aria-label="Белки 16,2 г, жиры 8,7 г, углеводы 15,5 г">Б 16,2 · Ж 8,7 · У 15,5</span></div>
+                <div class="dishstat"><span class="energy">205 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-3-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 280 г</span>
                 <strong>Курица терияки с картофелем и брокколи</strong>
-                <div class="dishstat"><span class="energy">428 ккал</span><span class="macros" aria-label="Белки 37,8 г, жиры 14,3 г, углеводы 37 г">Б 37,8 · Ж 14,3 · У 37</span></div>
+                <div class="dishstat"><span class="energy">428 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 931 ккал</span><span>Б 107,8 г</span><span>Ж 66,6 г</span><span>У 225,2 г</span></div>
@@ -712,35 +747,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 160 г</span>
                 <strong>Блины с сыром и ветчиной</strong>
-                <div class="dishstat"><span class="energy">306 ккал</span><span class="macros" aria-label="Белки 17,2 г, жиры 15,2 г, углеводы 25 г">Б 17,2 · Ж 15,2 · У 25</span></div>
+                <div class="dishstat"><span class="energy">306 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-3-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 150 г</span>
                 <strong>Шоколадные сырники с кокосом</strong>
-                <div class="dishstat"><span class="energy">398 ккал</span><span class="macros" aria-label="Белки 23,4 г, жиры 17,8 г, углеводы 36 г">Б 23,4 · Ж 17,8 · У 36</span></div>
+                <div class="dishstat"><span class="energy">398 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-3-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 230 г</span>
                 <strong>Рис с курицей карри</strong>
-                <div class="dishstat"><span class="energy">298 ккал</span><span class="macros" aria-label="Белки 17,7 г, жиры 9,1 г, углеводы 36,4 г">Б 17,7 · Ж 9,1 · У 36,4</span></div>
+                <div class="dishstat"><span class="energy">298 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-3-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 150 г</span>
                 <strong>Редис с яйцом в салате</strong>
-                <div class="dishstat"><span class="energy">170 ккал</span><span class="macros" aria-label="Белки 4,2 г, жиры 15,6 г, углеводы 3,2 г">Б 4,2 · Ж 15,6 · У 3,2</span></div>
+                <div class="dishstat"><span class="energy">170 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-3-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 250 г</span>
                 <strong>Котлета из курицы с брокколи и перцем</strong>
-                <div class="dishstat"><span class="energy">207 ккал</span><span class="macros" aria-label="Белки 22,7 г, жиры 7,5 г, углеводы 12,2 г">Б 22,7 · Ж 7,5 · У 12,2</span></div>
+                <div class="dishstat"><span class="energy">207 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 379 ккал</span><span>Б 85,2 г</span><span>Ж 65,2 г</span><span>У 112,8 г</span></div>
@@ -755,42 +790,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Творожник со смородиной</strong>
-                <div class="dishstat"><span class="energy">380 ккал</span><span class="macros" aria-label="Белки 24 г, жиры 12 г, углеводы 44 г">Б 24 · Ж 12 · У 44</span></div>
+                <div class="dishstat"><span class="energy">380 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-4-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Харчо с курицей</strong>
-                <div class="dishstat"><span class="energy">193 ккал</span><span class="macros" aria-label="Белки 15 г, жиры 9 г, углеводы 13 г">Б 15 · Ж 9 · У 13</span></div>
+                <div class="dishstat"><span class="energy">193 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-4-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Бризоль из телятины с гречкой</strong>
-                <div class="dishstat"><span class="energy">369 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 13 г, углеводы 38 г">Б 25 · Ж 13 · У 38</span></div>
+                <div class="dishstat"><span class="energy">369 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-4-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Овощной салат</strong>
-                <div class="dishstat"><span class="energy">123 ккал</span><span class="macros" aria-label="Белки 5 г, жиры 7 г, углеводы 10 г">Б 5 · Ж 7 · У 10</span></div>
+                <div class="dishstat"><span class="energy">123 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-4-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Шницель с кунжутом, морковью и кукурузой</strong>
-                <div class="dishstat"><span class="energy">234 ккал</span><span class="macros" aria-label="Белки 27 г, жиры 6 г, углеводы 18 г">Б 27 · Ж 6 · У 18</span></div>
+                <div class="dishstat"><span class="energy">234 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-4-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Маффины с фундуком</strong>
-                <div class="dishstat"><span class="energy">416 ккал</span><span class="macros" aria-label="Белки 13 г, жиры 20 г, углеводы 46 г">Б 13 · Ж 20 · У 46</span></div>
+                <div class="dishstat"><span class="energy">416 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 715 ккал</span><span>Б 109 г</span><span>Ж 67 г</span><span>У 169 г</span></div>
@@ -805,35 +840,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 190 г</span>
                 <strong>Маффины из яиц с томатным соусом</strong>
-                <div class="dishstat"><span class="energy">230 ккал</span><span class="macros" aria-label="Белки 15,2 г, жиры 15 г, углеводы 8,5 г">Б 15,2 · Ж 15 · У 8,5</span></div>
+                <div class="dishstat"><span class="energy">230 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-4-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 150 г</span>
                 <strong>Бельгийская вафля</strong>
-                <div class="dishstat"><span class="energy">375 ккал</span><span class="macros" aria-label="Белки 10,1 г, жиры 16,7 г, углеводы 46 г">Б 10,1 · Ж 16,7 · У 46</span></div>
+                <div class="dishstat"><span class="energy">375 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-4-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 270 г</span>
                 <strong>Рыбное суфле с фасолью и картофелем</strong>
-                <div class="dishstat"><span class="energy">484 ккал</span><span class="macros" aria-label="Белки 32,7 г, жиры 16,1 г, углеводы 52 г">Б 32,7 · Ж 16,1 · У 52</span></div>
+                <div class="dishstat"><span class="energy">484 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-4-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 260 г</span>
                 <strong>Морковный суп с гренками</strong>
-                <div class="dishstat"><span class="energy">196 ккал</span><span class="macros" aria-label="Белки 7 г, жиры 6,2 г, углеводы 28 г">Б 7 · Ж 6,2 · У 28</span></div>
+                <div class="dishstat"><span class="energy">196 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-4-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 250 г</span>
                 <strong>Лазанья</strong>
-                <div class="dishstat"><span class="energy">626 ккал</span><span class="macros" aria-label="Белки 33 г, жиры 22 г, углеводы 74 г">Б 33 · Ж 22 · У 74</span></div>
+                <div class="dishstat"><span class="energy">626 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 910 ккал</span><span>Б 98 г</span><span>Ж 76 г</span><span>У 208,5 г</span></div>
@@ -848,35 +883,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 150 г</span>
                 <strong>Омлет с укропом и тунцом</strong>
-                <div class="dishstat"><span class="energy">243 ккал</span><span class="macros" aria-label="Белки 18,3 г, жиры 17,1 г, углеводы 3,9 г">Б 18,3 · Ж 17,1 · У 3,9</span></div>
+                <div class="dishstat"><span class="energy">243 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-4-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 220 г</span>
                 <strong>Суфле из творога с яблоком</strong>
-                <div class="dishstat"><span class="energy">288 ккал</span><span class="macros" aria-label="Белки 26,9 г, жиры 7,2 г, углеводы 28,8 г">Б 26,9 · Ж 7,2 · У 28,8</span></div>
+                <div class="dishstat"><span class="energy">288 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-4-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 270 г</span>
                 <strong>Фузилли с индейкой в горчично-сливочном соусе</strong>
-                <div class="dishstat"><span class="energy">517 ккал</span><span class="macros" aria-label="Белки 25,1 г, жиры 22,1 г, углеводы 54,4 г">Б 25,1 · Ж 22,1 · У 54,4</span></div>
+                <div class="dishstat"><span class="energy">517 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><span class="no-photo">Без фото</span></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 150 г</span>
                 <strong>Салат с курицей и манго</strong>
-                <div class="dishstat"><span class="energy">139 ккал</span><span class="macros" aria-label="Белки 9 г, жиры 3 г, углеводы 18,9 г">Б 9 · Ж 3 · У 18,9</span></div>
+                <div class="dishstat"><span class="energy">139 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><span class="no-photo">Без фото</span></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 230 г</span>
                 <strong>Соте из овощей с рыбными котлетами</strong>
-                <div class="dishstat"><span class="energy">169 ккал</span><span class="macros" aria-label="Белки 15,4 г, жиры 5,6 г, углеводы 14,3 г">Б 15,4 · Ж 5,6 · У 14,3</span></div>
+                <div class="dishstat"><span class="energy">169 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 356 ккал</span><span>Б 94,7 г</span><span>Ж 55 г</span><span>У 120,3 г</span></div>
@@ -891,42 +926,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Каша «Яблочный штрудель»</strong>
-                <div class="dishstat"><span class="energy">352 ккал</span><span class="macros" aria-label="Белки 11 г, жиры 12 г, углеводы 50 г">Б 11 · Ж 12 · У 50</span></div>
+                <div class="dishstat"><span class="energy">352 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-5-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Драники со сметаной</strong>
-                <div class="dishstat"><span class="energy">211 ккал</span><span class="macros" aria-label="Белки 7 г, жиры 7 г, углеводы 30 г">Б 7 · Ж 7 · У 30</span></div>
+                <div class="dishstat"><span class="energy">211 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-5-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Рыба с перцем и рисом</strong>
-                <div class="dishstat"><span class="energy">355 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 15 г, углеводы 30 г">Б 25 · Ж 15 · У 30</span></div>
+                <div class="dishstat"><span class="energy">355 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-5-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Салат «Зимний лес»</strong>
-                <div class="dishstat"><span class="energy">228 ккал</span><span class="macros" aria-label="Белки 16 г, жиры 12 г, углеводы 14 г">Б 16 · Ж 12 · У 14</span></div>
+                <div class="dishstat"><span class="energy">228 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-5-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Овощная пепероната</strong>
-                <div class="dishstat"><span class="energy">239 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 11 г, углеводы 10 г">Б 25 · Ж 11 · У 10</span></div>
+                <div class="dishstat"><span class="energy">239 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-5-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Гречка по-купечески</strong>
-                <div class="dishstat"><span class="energy">405 ккал</span><span class="macros" aria-label="Белки 34 г, жиры 13 г, углеводы 38 г">Б 34 · Ж 13 · У 38</span></div>
+                <div class="dishstat"><span class="energy">405 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 790 ккал</span><span>Б 118 г</span><span>Ж 70 г</span><span>У 172 г</span></div>
@@ -941,35 +976,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 350 г</span>
                 <strong>Рисовая каша с фруктовым пюре</strong>
-                <div class="dishstat"><span class="energy">347 ккал</span><span class="macros" aria-label="Белки 9,1 г, жиры 6 г, углеводы 64 г">Б 9,1 · Ж 6 · У 64</span></div>
+                <div class="dishstat"><span class="energy">347 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-5-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 170 г</span>
                 <strong>Блины с курицей</strong>
-                <div class="dishstat"><span class="energy">341 ккал</span><span class="macros" aria-label="Белки 16 г, жиры 7 г, углеводы 53,4 г">Б 16 · Ж 7 · У 53,4</span></div>
+                <div class="dishstat"><span class="energy">341 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-5-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 310 г</span>
                 <strong>Яичная лапша с тефтелями в сметане</strong>
-                <div class="dishstat"><span class="energy">492 ккал</span><span class="macros" aria-label="Белки 32,5 г, жиры 14,9 г, углеводы 57 г">Б 32,5 · Ж 14,9 · У 57</span></div>
+                <div class="dishstat"><span class="energy">492 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-5-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 150 г</span>
                 <strong>Салат из печёной свёклы</strong>
-                <div class="dishstat"><span class="energy">247 ккал</span><span class="macros" aria-label="Белки 6,2 г, жиры 16,4 г, углеводы 18,7 г">Б 6,2 · Ж 16,4 · У 18,7</span></div>
+                <div class="dishstat"><span class="energy">247 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-5-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 270 г</span>
                 <strong>Шашлык из курицы с полбой и овощами</strong>
-                <div class="dishstat"><span class="energy">495 ккал</span><span class="macros" aria-label="Белки 31,7 г, жиры 16,7 г, углеводы 54,4 г">Б 31,7 · Ж 16,7 · У 54,4</span></div>
+                <div class="dishstat"><span class="energy">495 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 921 ккал</span><span>Б 95,5 г</span><span>Ж 61 г</span><span>У 247,5 г</span></div>
@@ -984,35 +1019,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 200 г</span>
                 <strong>Овсянка с черносливом</strong>
-                <div class="dishstat"><span class="energy">280 ккал</span><span class="macros" aria-label="Белки 3,9 г, жиры 12,9 г, углеводы 37,1 г">Б 3,9 · Ж 12,9 · У 37,1</span></div>
+                <div class="dishstat"><span class="energy">280 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-5-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 210 г</span>
                 <strong>Яблочный смузи-боул с гранолой</strong>
-                <div class="dishstat"><span class="energy">352 ккал</span><span class="macros" aria-label="Белки 27,7 г, жиры 11,7 г, углеводы 34 г">Б 27,7 · Ж 11,7 · У 34</span></div>
+                <div class="dishstat"><span class="energy">352 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-5-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 250 г</span>
                 <strong>Гречка с митболами в томатном соусе</strong>
-                <div class="dishstat"><span class="energy">353 ккал</span><span class="macros" aria-label="Белки 28,2 г, жиры 8,7 г, углеводы 40,4 г">Б 28,2 · Ж 8,7 · У 40,4</span></div>
+                <div class="dishstat"><span class="energy">353 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-5-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 200 г</span>
                 <strong>Суп-пюре из шампиньонов</strong>
-                <div class="dishstat"><span class="energy">345 ккал</span><span class="macros" aria-label="Белки 8,3 г, жиры 22,6 г, углеводы 27,2 г">Б 8,3 · Ж 22,6 · У 27,2</span></div>
+                <div class="dishstat"><span class="energy">345 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-5-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 200 г</span>
                 <strong>Куриная котлета со шпинатом и рагу</strong>
-                <div class="dishstat"><span class="energy">145 ккал</span><span class="macros" aria-label="Белки 20,1 г, жиры 2,2 г, углеводы 11,2 г">Б 20,1 · Ж 2,2 · У 11,2</span></div>
+                <div class="dishstat"><span class="energy">145 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 475 ккал</span><span>Б 88,2 г</span><span>Ж 58,1 г</span><span>У 149,9 г</span></div>
@@ -1027,42 +1062,42 @@
               <div class="plate-info">
                 <span class="slot">Завтрак</span>
                 <strong>Запеканка с персиком</strong>
-                <div class="dishstat"><span class="energy">365 ккал</span><span class="macros" aria-label="Белки 26 г, жиры 13 г, углеводы 36 г">Б 26 · Ж 13 · У 36</span></div>
+                <div class="dishstat"><span class="energy">365 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-6-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ланч</span>
                 <strong>Крем-суп из овощей</strong>
-                <div class="dishstat"><span class="energy">196 ккал</span><span class="macros" aria-label="Белки 6 г, жиры 12 г, углеводы 16 г">Б 6 · Ж 12 · У 16</span></div>
+                <div class="dishstat"><span class="energy">196 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-6-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед</span>
                 <strong>Кордон блю и пенне с сыром</strong>
-                <div class="dishstat"><span class="energy">378 ккал</span><span class="macros" aria-label="Белки 34 г, жиры 10 г, углеводы 38 г">Б 34 · Ж 10 · У 38</span></div>
+                <div class="dishstat"><span class="energy">378 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-6-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник</span>
                 <strong>Груша и бри в салате</strong>
-                <div class="dishstat"><span class="energy">210 ккал</span><span class="macros" aria-label="Белки 7 г, жиры 14 г, углеводы 14 г">Б 7 · Ж 14 · У 14</span></div>
+                <div class="dishstat"><span class="energy">210 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-6-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин</span>
                 <strong>Оладьи с кукурузой и йогуртом</strong>
-                <div class="dishstat"><span class="energy">255 ккал</span><span class="macros" aria-label="Белки 29 г, жиры 11 г, углеводы 10 г">Б 29 · Ж 11 · У 10</span></div>
+                <div class="dishstat"><span class="energy">255 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/0-6-5.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Поздний ужин</span>
                 <strong>Кокосовые конфеты</strong>
-                <div class="dishstat"><span class="energy">439 ккал</span><span class="macros" aria-label="Белки 8 г, жиры 35 г, углеводы 23 г">Б 8 · Ж 35 · У 23</span></div>
+                <div class="dishstat"><span class="energy">439 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 843 ккал</span><span>Б 110 г</span><span>Ж 95 г</span><span>У 137 г</span></div>
@@ -1077,35 +1112,35 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 280 г</span>
                 <strong>Скрембл с овощами и сырным соусом</strong>
-                <div class="dishstat"><span class="energy">472 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 32 г, углеводы 21 г">Б 25 · Ж 32 · У 21</span></div>
+                <div class="dishstat"><span class="energy">472 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-6-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Десерт · 230 г</span>
                 <strong>Сырники на пару с вареньем</strong>
-                <div class="dishstat"><span class="energy">368 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 14,7 г, углеводы 34 г">Б 25 · Ж 14,7 · У 34</span></div>
+                <div class="dishstat"><span class="energy">368 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-6-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 280 г</span>
                 <strong>Фунчоза с митболами</strong>
-                <div class="dishstat"><span class="energy">496 ккал</span><span class="macros" aria-label="Белки 36 г, жиры 12,9 г, углеводы 59 г">Б 36 · Ж 12,9 · У 59</span></div>
+                <div class="dishstat"><span class="energy">496 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-6-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Перекус · 290 г</span>
                 <strong>Фруктовый смузи</strong>
-                <div class="dishstat"><span class="energy">239 ккал</span><span class="macros" aria-label="Белки 6 г, жиры 7,4 г, углеводы 37 г">Б 6 · Ж 7,4 · У 37</span></div>
+                <div class="dishstat"><span class="energy">239 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/1-6-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 320 г</span>
                 <strong>Картофельное пюре с ленивыми голубцами</strong>
-                <div class="dishstat"><span class="energy">436 ккал</span><span class="macros" aria-label="Белки 29,4 г, жиры 14,9 г, углеводы 46 г">Б 29,4 · Ж 14,9 · У 46</span></div>
+                <div class="dishstat"><span class="energy">436 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>2 011 ккал</span><span>Б 121,4 г</span><span>Ж 81,9 г</span><span>У 197 г</span></div>
@@ -1120,46 +1155,47 @@
               <div class="plate-info">
                 <span class="slot">Завтрак · 200 г</span>
                 <strong>Блины с курицей и грибами</strong>
-                <div class="dishstat"><span class="energy">314 ккал</span><span class="macros" aria-label="Белки 19,9 г, жиры 11,7 г, углеводы 32,3 г">Б 19,9 · Ж 11,7 · У 32,3</span></div>
+                <div class="dishstat"><span class="energy">314 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-6-1.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Второй завтрак · 150 г</span>
                 <strong>Фриттата с курагой и грушей</strong>
-                <div class="dishstat"><span class="energy">296 ккал</span><span class="macros" aria-label="Белки 22,1 г, жиры 7,2 г, углеводы 35,7 г">Б 22,1 · Ж 7,2 · У 35,7</span></div>
+                <div class="dishstat"><span class="energy">296 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-6-2.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Обед · 250 г</span>
                 <strong>Плов с индейкой</strong>
-                <div class="dishstat"><span class="energy">404 ккал</span><span class="macros" aria-label="Белки 19,3 г, жиры 16,3 г, углеводы 45,1 г">Б 19,3 · Ж 16,3 · У 45,1</span></div>
+                <div class="dishstat"><span class="energy">404 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-6-3.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Полдник · 210 г</span>
                 <strong>Винегрет с капустой</strong>
-                <div class="dishstat"><span class="energy">151 ккал</span><span class="macros" aria-label="Белки 3,8 г, жиры 9,7 г, углеводы 12,2 г">Б 3,8 · Ж 9,7 · У 12,2</span></div>
+                <div class="dishstat"><span class="energy">151 ккал</span></div>
               </div>
             </li><li>
               <div class="plate"><img width="300" height="205" alt="" src="assets/market/2-6-4.webp" loading="lazy" decoding="async"></div>
               <div class="plate-info">
                 <span class="slot">Ужин · 250 г</span>
                 <strong>Булгур с куриной фриттатой и овощами</strong>
-                <div class="dishstat"><span class="energy">266 ккал</span><span class="macros" aria-label="Белки 23 г, жиры 5,9 г, углеводы 30,2 г">Б 23 · Ж 5,9 · У 30,2</span></div>
+                <div class="dishstat"><span class="energy">266 ккал</span></div>
               </div>
             </li></ul>
            <div class="sample-total"><strong>За день</strong><span>1 431 ккал</span><span>Б 88,1 г</span><span>Ж 50,8 г</span><span>У 155,5 г</span></div>
         </article></div></div>
-    <a class="plain see-compare" href="#menus">Сравнить с «Пироговой» <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    
   </section>
   <section class="wrap chapter" id="week">
     <div class="chapter-heading">
-      <h2>Неделя из меню «Пироговой»</h2>
-      <p>Из действующего меню собрали пример на одного человека. Каждый день — завтрак, обед, полдник и ужин. Всего семь блюд, в среднем <strong>1 947 ккал в день</strong>. Вкладки показывают, сколько стоят эти блюда по отдельности.</p>
+      <h2>Пример недельного рациона Пироговой</h2>
+      <p>Из блюд раздела <a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">«Полезная еда»</a> составили меню на одного человека. На каждый день подобрали завтрак, обед, полдник и ужин.</p>
     </div>
+    <div class="week-facts"><div><strong>7 дней</strong>Продолжительность</div><div><strong>4</strong>Приёма пищи в день</div><div><strong>49</strong>Порций за неделю</div><div><strong>1 947 ккал</strong>В среднем за день</div></div>
     <div class="daypicker controls" role="group" aria-label="День меню Пироговой" data-choice="day"><button type="button" data-value="0" aria-pressed="true"><span>Пн</span><small>1 673 ₽</small></button><button type="button" data-value="1" aria-pressed="false"><span>Вт</span><small>1 383 ₽</small></button><button type="button" data-value="2" aria-pressed="false"><span>Ср</span><small>1 393 ₽</small></button><button type="button" data-value="3" aria-pressed="false"><span>Чт</span><small>1 272 ₽</small></button><button type="button" data-value="4" aria-pressed="false"><span>Пт</span><small>1 588 ₽</small></button><button type="button" data-value="5" aria-pressed="false"><span>Сб</span><small>1 245 ₽</small></button><button type="button" data-value="6" aria-pressed="false"><span>Вс</span><small>1 375 ₽</small></button></div>
     <div id="daypanels" aria-live="polite"><div class="menuday" data-panel="day" data-id="0"><h3 class="forprint">Понедельник</h3>
     <div class="meals"><section class="serving">
@@ -1169,14 +1205,14 @@
         <div class="dishinfo">
           <strong>Каша «5 злаков» с черникой и семечками</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">270 ккал</span><span class="macros" aria-label="Белки 9,1 г, жиры 11,9 г, углеводы 31,5 г">Б 9,1 · Ж 11,9 · У 31,5</span></div>
+          <div class="meal-facts"><span class="energy">270 ккал</span></div>
           <b>179 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/sirniki-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
           <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span><span class="macros" aria-label="Белки 15,3 г, жиры 18,6 г, углеводы 29,4 г">Б 15,3 · Ж 18,6 · У 29,4</span></div>
+          <div class="meal-facts"><span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1186,14 +1222,14 @@
         <div class="dishinfo">
           <strong>Солянка по-домашнему</strong>
           <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">177 ккал</span><span class="macros" aria-label="Белки 5,7 г, жиры 13,2 г, углеводы 8,8 г">Б 5,7 · Ж 13,2 · У 8,8</span></div>
+          <div class="meal-facts"><span class="energy">177 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/gulyash-iz-govyadini-s-kartofelnim-pure" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/22.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Гуляш из говядины с пюре</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">333 ккал</span><span class="macros" aria-label="Белки 14,6 г, жиры 19,3 г, углеводы 25,2 г">Б 14,6 · Ж 19,3 · У 25,2</span></div>
+          <div class="meal-facts"><span class="energy">333 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1203,7 +1239,7 @@
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
           <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span><span class="macros" aria-label="Белки 4,7 г, жиры 11,9 г, углеводы 19,6 г">Б 4,7 · Ж 11,9 · У 19,6</span></div>
+          <div class="meal-facts"><span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1213,14 +1249,14 @@
         <div class="dishinfo">
           <strong>Горбуша с томатом, рисом и брокколи</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">446 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 25,5 г, углеводы 27,5 г">Б 25 · Ж 25,5 · У 27,5</span></div>
+          <div class="meal-facts"><span class="energy">446 ккал</span></div>
           <b>431 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-svejest" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/4.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Свежесть»</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">96 ккал</span><span class="macros" aria-label="Белки 1,4 г, жиры 8,2 г, углеводы 3,9 г">Б 1,4 · Ж 8,2 · У 3,9</span></div>
+          <div class="meal-facts"><span class="energy">96 ккал</span></div>
           <b>105 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1232,14 +1268,14 @@
         <div class="dishinfo">
           <strong>Яичница из двух яиц</strong>
           <div class="portion">90 г</div>
-          <div class="meal-facts"><span class="energy">222 ккал</span><span class="macros" aria-label="Белки 13,8 г, жиры 18,2 г, углеводы 0,8 г">Б 13,8 · Ж 18,2 · У 0,8</span></div>
+          <div class="meal-facts"><span class="energy">222 ккал</span></div>
           <b>95 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/zapekanka-tvorojnaya" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/35.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Творожная запеканка</strong>
           <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">436 ккал</span><span class="macros" aria-label="Белки 7,2 г, жиры 35 г, углеводы 23,1 г">Б 7,2 · Ж 35 · У 23,1</span></div>
+          <div class="meal-facts"><span class="energy">436 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1249,14 +1285,14 @@
         <div class="dishinfo">
           <strong>Борщ с говядиной</strong>
           <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">137 ккал</span><span class="macros" aria-label="Белки 3,4 г, жиры 8,8 г, углеводы 11 г">Б 3,4 · Ж 8,8 · У 11</span></div>
+          <div class="meal-facts"><span class="energy">137 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/oladi-kurinie-s-grechkoy-otvarnoy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/27.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриные оладьи с гречкой</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">545 ккал</span><span class="macros" aria-label="Белки 31,9 г, жиры 23,5 г, углеводы 51,4 г">Б 31,9 · Ж 23,5 · У 51,4</span></div>
+          <div class="meal-facts"><span class="energy">545 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1266,7 +1302,7 @@
         <div class="dishinfo">
           <strong>Греческий салат</strong>
           <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">162 ккал</span><span class="macros" aria-label="Белки 4,2 г, жиры 13,5 г, углеводы 5,9 г">Б 4,2 · Ж 13,5 · У 5,9</span></div>
+          <div class="meal-facts"><span class="energy">162 ккал</span></div>
           <b>205 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1276,14 +1312,14 @@
         <div class="dishinfo">
           <strong>Тушёная капуста с курицей</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">155 ккал</span><span class="macros" aria-label="Белки 11,6 г, жиры 10,4 г, углеводы 3,6 г">Б 11,6 · Ж 10,4 · У 3,6</span></div>
+          <div class="meal-facts"><span class="energy">155 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-vetchinoy-i-sirom-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/37.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с ветчиной и сыром</strong>
           <div class="portion">2 шт. · 140 г</div>
-          <div class="meal-facts"><span class="energy">277 ккал</span><span class="macros" aria-label="Белки 11,6 г, жиры 16,6 г, углеводы 20,4 г">Б 11,6 · Ж 16,6 · У 20,4</span></div>
+          <div class="meal-facts"><span class="energy">277 ккал</span></div>
           <b>162 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1295,14 +1331,14 @@
         <div class="dishinfo">
           <strong>Скрембл</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">386 ккал</span><span class="macros" aria-label="Белки 20,7 г, жиры 32,1 г, углеводы 3,7 г">Б 20,7 · Ж 32,1 · У 3,7</span></div>
+          <div class="meal-facts"><span class="energy">386 ккал</span></div>
           <b>193 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-tvorogom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
           <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span><span class="macros" aria-label="Белки 4,7 г, жиры 11,9 г, углеводы 19,6 г">Б 4,7 · Ж 11,9 · У 19,6</span></div>
+          <div class="meal-facts"><span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1312,14 +1348,14 @@
         <div class="dishinfo">
           <strong>Суп с фрикадельками</strong>
           <div class="portion">280 г</div>
-          <div class="meal-facts"><span class="energy">148 ккал</span><span class="macros" aria-label="Белки 5,9 г, жиры 5,7 г, углеводы 18,1 г">Б 5,9 · Ж 5,7 · У 18,1</span></div>
+          <div class="meal-facts"><span class="energy">148 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/plov-s-kurinim-file" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/26.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Плов с курицей</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">356 ккал</span><span class="macros" aria-label="Белки 24,4 г, жиры 12,2 г, углеводы 37,2 г">Б 24,4 · Ж 12,2 · У 37,2</span></div>
+          <div class="meal-facts"><span class="energy">356 ккал</span></div>
           <b>227 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1329,7 +1365,7 @@
         <div class="dishinfo">
           <strong>Сырники</strong>
           <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span><span class="macros" aria-label="Белки 15,3 г, жиры 18,6 г, углеводы 29,4 г">Б 15,3 · Ж 18,6 · У 29,4</span></div>
+          <div class="meal-facts"><span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1339,14 +1375,14 @@
         <div class="dishinfo">
           <strong>Горбуша с томатом и пюре</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">421 ккал</span><span class="macros" aria-label="Белки 23,9 г, жиры 26,1 г, углеводы 22,6 г">Б 23,9 · Ж 26,1 · У 22,6</span></div>
+          <div class="meal-facts"><span class="energy">421 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-vesenniy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/10.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Весенний»</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">99 ккал</span><span class="macros" aria-label="Белки 0,3 г, жиры 10,1 г, углеводы 1,7 г">Б 0,3 · Ж 10,1 · У 1,7</span></div>
+          <div class="meal-facts"><span class="energy">99 ккал</span></div>
           <b>94 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1358,14 +1394,14 @@
         <div class="dishinfo">
           <strong>Рисовая каша с черникой</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">256 ккал</span><span class="macros" aria-label="Белки 6,5 г, жиры 7,8 г, углеводы 38,5 г">Б 6,5 · Ж 7,8 · У 38,5</span></div>
+          <div class="meal-facts"><span class="energy">256 ккал</span></div>
           <b>195 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/sirniki-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
           <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span><span class="macros" aria-label="Белки 15,3 г, жиры 18,6 г, углеводы 29,4 г">Б 15,3 · Ж 18,6 · У 29,4</span></div>
+          <div class="meal-facts"><span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1375,14 +1411,14 @@
         <div class="dishinfo">
           <strong>Домашняя лапша с курицей</strong>
           <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">88 ккал</span><span class="macros" aria-label="Белки 4,1 г, жиры 5,5 г, углеводы 5,4 г">Б 4,1 · Ж 5,5 · У 5,4</span></div>
+          <div class="meal-facts"><span class="energy">88 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/file-kurinoe-zapech-s-pomidorom-pod-sirom-s-otvarnim-risom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/32.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриное филе под сыром с томатом и рисом</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">488 ккал</span><span class="macros" aria-label="Белки 25 г, жиры 25,2 г, углеводы 38,5 г">Б 25 · Ж 25,2 · У 38,5</span></div>
+          <div class="meal-facts"><span class="energy">488 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1392,7 +1428,7 @@
         <div class="dishinfo">
           <strong>Салат «Столичный»</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">199 ккал</span><span class="macros" aria-label="Белки 5,5 г, жиры 16,6 г, углеводы 6,9 г">Б 5,5 · Ж 16,6 · У 6,9</span></div>
+          <div class="meal-facts"><span class="energy">199 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1402,14 +1438,14 @@
         <div class="dishinfo">
           <strong>Спагетти с сосиской гриль</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">489 ккал</span><span class="macros" aria-label="Белки 14,4 г, жиры 41,2 г, углеводы 15,1 г">Б 14,4 · Ж 41,2 · У 15,1</span></div>
+          <div class="meal-facts"><span class="energy">489 ккал</span></div>
           <b>238 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/vinegret-ovoshnoy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/3.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Овощной винегрет</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">110 ккал</span><span class="macros" aria-label="Белки 1,4 г, жиры 8,1 г, углеводы 7,7 г">Б 1,4 · Ж 8,1 · У 7,7</span></div>
+          <div class="meal-facts"><span class="energy">110 ккал</span></div>
           <b>105 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1421,14 +1457,14 @@
         <div class="dishinfo">
           <strong>Яичница из двух яиц</strong>
           <div class="portion">90 г</div>
-          <div class="meal-facts"><span class="energy">222 ккал</span><span class="macros" aria-label="Белки 13,8 г, жиры 18,2 г, углеводы 0,8 г">Б 13,8 · Ж 18,2 · У 0,8</span></div>
+          <div class="meal-facts"><span class="energy">222 ккал</span></div>
           <b>95 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-tvorogom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
           <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span><span class="macros" aria-label="Белки 4,7 г, жиры 11,9 г, углеводы 19,6 г">Б 4,7 · Ж 11,9 · У 19,6</span></div>
+          <div class="meal-facts"><span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1438,14 +1474,14 @@
         <div class="dishinfo">
           <strong>Борщ с говядиной</strong>
           <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">137 ккал</span><span class="macros" aria-label="Белки 3,4 г, жиры 8,8 г, углеводы 11 г">Б 3,4 · Ж 8,8 · У 11</span></div>
+          <div class="meal-facts"><span class="energy">137 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/makaroni-po-flotski" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/24.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Макароны по-флотски</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">342 ккал</span><span class="macros" aria-label="Белки 11,4 г, жиры 26,1 г, углеводы 15,5 г">Б 11,4 · Ж 26,1 · У 15,5</span></div>
+          <div class="meal-facts"><span class="energy">342 ккал</span></div>
           <b>250 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1455,7 +1491,7 @@
         <div class="dishinfo">
           <strong>Сырники</strong>
           <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span><span class="macros" aria-label="Белки 15,3 г, жиры 18,6 г, углеводы 29,4 г">Б 15,3 · Ж 18,6 · У 29,4</span></div>
+          <div class="meal-facts"><span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1465,14 +1501,14 @@
         <div class="dishinfo">
           <strong>Горбуша с томатом и рисом</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">502 ккал</span><span class="macros" aria-label="Белки 24,5 г, жиры 27 г, углеводы 38,7 г">Б 24,5 · Ж 27 · У 38,7</span></div>
+          <div class="meal-facts"><span class="energy">502 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-tsezar-s-kuritsey-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/9.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Цезарь с курицей</strong>
           <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">232 ккал</span><span class="macros" aria-label="Белки 8,7 г, жиры 19,6 г, углеводы 5,2 г">Б 8,7 · Ж 19,6 · У 5,2</span></div>
+          <div class="meal-facts"><span class="energy">232 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1484,14 +1520,14 @@
         <div class="dishinfo">
           <strong>Каша «5 злаков» с черникой и семечками</strong>
           <div class="portion">200 г</div>
-          <div class="meal-facts"><span class="energy">270 ккал</span><span class="macros" aria-label="Белки 9,1 г, жиры 11,9 г, углеводы 31,5 г">Б 9,1 · Ж 11,9 · У 31,5</span></div>
+          <div class="meal-facts"><span class="energy">270 ккал</span></div>
           <b>179 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/zapekanka-tvorojnaya" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/35.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Творожная запеканка</strong>
           <div class="portion">150 г</div>
-          <div class="meal-facts"><span class="energy">436 ккал</span><span class="macros" aria-label="Белки 7,2 г, жиры 35 г, углеводы 23,1 г">Б 7,2 · Ж 35 · У 23,1</span></div>
+          <div class="meal-facts"><span class="energy">436 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1501,14 +1537,14 @@
         <div class="dishinfo">
           <strong>Домашняя лапша с курицей</strong>
           <div class="portion">260 г</div>
-          <div class="meal-facts"><span class="energy">88 ккал</span><span class="macros" aria-label="Белки 4,1 г, жиры 5,5 г, углеводы 5,4 г">Б 4,1 · Ж 5,5 · У 5,4</span></div>
+          <div class="meal-facts"><span class="energy">88 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/otbivnaya-kurinaya-s-kartofelnim-pure" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/29.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Куриная отбивная с пюре</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">435 ккал</span><span class="macros" aria-label="Белки 23,6 г, жиры 26,2 г, углеводы 26,5 г">Б 23,6 · Ж 26,2 · У 26,5</span></div>
+          <div class="meal-facts"><span class="energy">435 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1518,7 +1554,7 @@
         <div class="dishinfo">
           <strong>Салат «Глория»</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">106 ккал</span><span class="macros" aria-label="Белки 3,4 г, жиры 7,8 г, углеводы 5,5 г">Б 3,4 · Ж 7,8 · У 5,5</span></div>
+          <div class="meal-facts"><span class="energy">106 ккал</span></div>
           <b>105 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1528,14 +1564,14 @@
         <div class="dishinfo">
           <strong>Голубцы с мясом, рисом и пюре</strong>
           <div class="portion">300 г</div>
-          <div class="meal-facts"><span class="energy">510 ккал</span><span class="macros" aria-label="Белки 13,4 г, жиры 39,1 г, углеводы 26,2 г">Б 13,4 · Ж 39,1 · У 26,2</span></div>
+          <div class="meal-facts"><span class="energy">510 ккал</span></div>
           <b>227 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/salat-vkusniy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/8.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Салат «Вкусный»</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">70 ккал</span><span class="macros" aria-label="Белки 0,9 г, жиры 5,5 г, углеводы 3,6 г">Б 0,9 · Ж 5,5 · У 3,6</span></div>
+          <div class="meal-facts"><span class="energy">70 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
@@ -1547,14 +1583,14 @@
         <div class="dishinfo">
           <strong>Яичница из двух яиц</strong>
           <div class="portion">90 г</div>
-          <div class="meal-facts"><span class="energy">222 ккал</span><span class="macros" aria-label="Белки 13,8 г, жиры 18,2 г, углеводы 0,8 г">Б 13,8 · Ж 18,2 · У 0,8</span></div>
+          <div class="meal-facts"><span class="energy">222 ккал</span></div>
           <b>95 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/sirniki-1" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/34.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Сырники</strong>
           <div class="portion">140 г</div>
-          <div class="meal-facts"><span class="energy">346 ккал</span><span class="macros" aria-label="Белки 15,3 г, жиры 18,6 г, углеводы 29,4 г">Б 15,3 · Ж 18,6 · У 29,4</span></div>
+          <div class="meal-facts"><span class="energy">346 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1564,14 +1600,14 @@
         <div class="dishinfo">
           <strong>Суп с фрикадельками</strong>
           <div class="portion">280 г</div>
-          <div class="meal-facts"><span class="energy">148 ккал</span><span class="macros" aria-label="Белки 5,9 г, жиры 5,7 г, углеводы 18,1 г">Б 5,9 · Ж 5,7 · У 18,1</span></div>
+          <div class="meal-facts"><span class="energy">148 ккал</span></div>
           <b>171 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/gulyash-iz-govyadini-s-grechkoy" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/31.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Гуляш из говядины с гречкой</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">459 ккал</span><span class="macros" aria-label="Белки 20,4 г, жиры 18,7 г, углеводы 52,2 г">Б 20,4 · Ж 18,7 · У 52,2</span></div>
+          <div class="meal-facts"><span class="energy">459 ккал</span></div>
           <b>398 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1581,7 +1617,7 @@
         <div class="dishinfo">
           <strong>Салат «Фасолинка»</strong>
           <div class="portion">100 г</div>
-          <div class="meal-facts"><span class="energy">181 ккал</span><span class="macros" aria-label="Белки 5,5 г, жиры 14,6 г, углеводы 6,9 г">Б 5,5 · Ж 14,6 · У 6,9</span></div>
+          <div class="meal-facts"><span class="energy">181 ккал</span></div>
           <b>116 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section><section class="serving">
@@ -1591,42 +1627,50 @@
         <div class="dishinfo">
           <strong>Куриная отбивная с макаронами</strong>
           <div class="portion">250 г</div>
-          <div class="meal-facts"><span class="energy">428 ккал</span><span class="macros" aria-label="Белки 24,1 г, жиры 28,3 г, углеводы 19,4 г">Б 24,1 · Ж 28,3 · У 19,4</span></div>
+          <div class="meal-facts"><span class="energy">428 ккал</span></div>
           <b>285 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a><a class="dish" href="https://pirogi86.ru/product/blinchiki-s-tvorogom" target="_blank" rel="noopener noreferrer">
         <img src="assets/food/36.webp" width="480" height="318" alt="" loading="lazy">
         <div class="dishinfo">
           <strong>Блинчики с творогом</strong>
           <div class="portion">2 шт. · 100 г</div>
-          <div class="meal-facts"><span class="energy">203 ккал</span><span class="macros" aria-label="Белки 4,7 г, жиры 11,9 г, углеводы 19,6 г">Б 4,7 · Ж 11,9 · У 19,6</span></div>
+          <div class="meal-facts"><span class="energy">203 ккал</span></div>
           <b>139 ₽ <svg class="icon" aria-hidden="true"><use href="#external"/></svg></b>
         </div></a></div>
     </section></div>
     <div class="day-amount"><b>Воскресенье</b><div><span>1 988 ккал</span><span>Б 89,6 г</span><span>Ж 116 г</span><span>У 146,4 г</span></div><strong>1 375 ₽</strong></div></div></div>
     <div class="week-total">
-      <div><span>49 порций по ценам каталога</span><strong>9 929 ₽</strong></div>
+      <div><span>Стоимость блюд за неделю</span><strong>9 929 ₽</strong></div>
       <div><span>В среднем за день</span><strong>1 418 ₽</strong></div>
-      <div><span>С четырьмя доставками</span><strong>10 129 ₽</strong></div>
+      <div><span>С учётом четырёх доставок</span><strong>10 129 ₽</strong></div>
     </div>
-    <p class="note">Пищевая ценность рассчитана по данным кухни для порций из <a href="https://pirogi86.ru/#poleznaya-eda">раздела «Полезная еда»</a>. Перед запуском нужно сверить состав и вес блюд с техкартами.</p>
+    <p class="note">В расчёте использованы розничные цены Пироговой без скидки за подписку.</p>
     <details class="fold">
-      <summary>Калорийность, БЖУ и цены на всю неделю <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-      <div class="inner"><div class="tablebox"><table><thead><tr><th scope="col">День</th><th scope="col">Ккал</th><th scope="col">Белки, г</th><th scope="col">Жиры, г</th><th scope="col">Углеводы, г</th><th scope="col">Блюда поштучно</th></tr></thead><tbody><tr><th scope="row">Понедельник</th><td data-label="Ккал">1 871</td><td data-label="Белки, г">75,7</td><td data-label="Жиры, г">108,6</td><td data-label="Углеводы, г">145,8</td><td data-label="Блюда поштучно">1 673 ₽</td></tr><tr><th scope="row">Вторник</th><td data-label="Ккал">1 934</td><td data-label="Белки, г">83,8</td><td data-label="Жиры, г">126,1</td><td data-label="Углеводы, г">116,2</td><td data-label="Блюда поштучно">1 383 ₽</td></tr><tr><th scope="row">Среда</th><td data-label="Ккал">1 960</td><td data-label="Белки, г">95,2</td><td data-label="Жиры, г">116,6</td><td data-label="Углеводы, г">132,3</td><td data-label="Блюда поштучно">1 393 ₽</td></tr><tr><th scope="row">Четверг</th><td data-label="Ккал">1 975</td><td data-label="Белки, г">72,2</td><td data-label="Жиры, г">123,1</td><td data-label="Углеводы, г">141,6</td><td data-label="Блюда поштучно">1 272 ₽</td></tr><tr><th scope="row">Пятница</th><td data-label="Ккал">1 984</td><td data-label="Белки, г">81,6</td><td data-label="Жиры, г">130,1</td><td data-label="Углеводы, г">120,1</td><td data-label="Блюда поштучно">1 588 ₽</td></tr><tr><th scope="row">Суббота</th><td data-label="Ккал">1 915</td><td data-label="Белки, г">61,7</td><td data-label="Жиры, г">131</td><td data-label="Углеводы, г">121,9</td><td data-label="Блюда поштучно">1 245 ₽</td></tr><tr><th scope="row">Воскресенье</th><td data-label="Ккал">1 988</td><td data-label="Белки, г">89,6</td><td data-label="Жиры, г">116</td><td data-label="Углеводы, г">146,4</td><td data-label="Блюда поштучно">1 375 ₽</td></tr><tr><th scope="row">В среднем за день</th><td data-label="Ккал">1 947</td><td data-label="Белки, г">80</td><td data-label="Жиры, г">121,6</td><td data-label="Углеводы, г">132</td><td data-label="Блюда поштучно">1 418 ₽</td></tr></tbody></table></div></div>
+      <summary>Калорийность, БЖУ и стоимость по дням <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+      <div class="inner"><div class="tablebox"><table><thead><tr><th scope="col">День</th><th scope="col">Ккал</th><th scope="col">Белки, г</th><th scope="col">Жиры, г</th><th scope="col">Углеводы, г</th><th scope="col">Стоимость по меню</th></tr></thead><tbody><tr><th scope="row">Понедельник</th><td data-label="Ккал">1 871</td><td data-label="Белки, г">75,7</td><td data-label="Жиры, г">108,6</td><td data-label="Углеводы, г">145,8</td><td data-label="Стоимость по меню">1 673 ₽</td></tr><tr><th scope="row">Вторник</th><td data-label="Ккал">1 934</td><td data-label="Белки, г">83,8</td><td data-label="Жиры, г">126,1</td><td data-label="Углеводы, г">116,2</td><td data-label="Стоимость по меню">1 383 ₽</td></tr><tr><th scope="row">Среда</th><td data-label="Ккал">1 960</td><td data-label="Белки, г">95,2</td><td data-label="Жиры, г">116,6</td><td data-label="Углеводы, г">132,3</td><td data-label="Стоимость по меню">1 393 ₽</td></tr><tr><th scope="row">Четверг</th><td data-label="Ккал">1 975</td><td data-label="Белки, г">72,2</td><td data-label="Жиры, г">123,1</td><td data-label="Углеводы, г">141,6</td><td data-label="Стоимость по меню">1 272 ₽</td></tr><tr><th scope="row">Пятница</th><td data-label="Ккал">1 984</td><td data-label="Белки, г">81,6</td><td data-label="Жиры, г">130,1</td><td data-label="Углеводы, г">120,1</td><td data-label="Стоимость по меню">1 588 ₽</td></tr><tr><th scope="row">Суббота</th><td data-label="Ккал">1 915</td><td data-label="Белки, г">61,7</td><td data-label="Жиры, г">131</td><td data-label="Углеводы, г">121,9</td><td data-label="Стоимость по меню">1 245 ₽</td></tr><tr><th scope="row">Воскресенье</th><td data-label="Ккал">1 988</td><td data-label="Белки, г">89,6</td><td data-label="Жиры, г">116</td><td data-label="Углеводы, г">146,4</td><td data-label="Стоимость по меню">1 375 ₽</td></tr><tr><th scope="row">В среднем за день</th><td data-label="Ккал">1 947</td><td data-label="Белки, г">80</td><td data-label="Жиры, г">121,6</td><td data-label="Углеводы, г">132</td><td data-label="Стоимость по меню">1 418 ₽</td></tr></tbody></table></div></div>
     </details>
   </section>
   <section id="menus" class="wash">
     <div class="wrap chapter">
       <div class="chapter-heading">
-        <h2>Сравнение меню на один день</h2>
-        <p>Ближе всего к нашему набору ProFood Balance. Разница в среднем за неделю — всего 13 ккал в день. При этом у ProFood на 24 г больше белка и на 46 г меньше жиров в сутки.</p>
+        <h2>Как рацион Пироговой выглядит на фоне конкурентов</h2>
+        <p>Сравнили четыре меню за неделю. Калорийность, белки, жиры и углеводы указаны в среднем за день.</p>
       </div>
-      <div class="control-line">
+      <div class="nutrition86" tabindex="0" role="region" aria-label="Сравнение четырёх меню за неделю"><table><thead><tr><th scope="col">Показатель</th><th scope="col"><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener">Пироговая</a><small>Пример меню · Сургут</small></th><th scope="col"><a href="https://surgut.pro-foood.ru/" target="_blank" rel="noopener">ProFood</a><small>Balance · Сургут</small></th><th scope="col"><a href="https://surgut.perfectbalance.ru/" target="_blank" rel="noopener">Perfect Balance</a><small>Slim Balance · Сургут</small></th><th scope="col"><a href="https://letbefit.ru/programmy/normal/" target="_blank" rel="noopener">BeFit</a><small>Normal · Москва</small></th></tr></thead><tbody><tr><th scope="row">Блюд в день</th><td>7</td><td>5</td><td>6</td><td>5</td></tr><tr><th scope="row">Ккал в день</th><td>1 947</td><td>1 934</td><td>1 783</td><td>1 409</td></tr><tr><th scope="row">Белки, г</th><td>80</td><td>104,3</td><td>124,7</td><td>91,6</td></tr><tr><th scope="row">Жиры, г</th><td>121,6</td><td>75,3</td><td>74,7</td><td>59,4</td></tr><tr><th scope="row">Углеводы, г</th><td>132</td><td>209,9</td><td>152,9</td><td>126,9</td></tr><tr><th scope="row">За 7 дней</th><td>9 929 ₽*</td><td>10 500 ₽</td><td>11 600 ₽</td><td>10 620 ₽</td></tr></tbody></table></div>
+      <p class="note">* У Пироговой указана стоимость блюд по меню без доставки и скидки. У конкурентов — цена недельной программы.</p>
+      <div class="findings86">
+        <div><strong>Количество блюд</strong><p>У Пироговой семь блюд на четыре приёма пищи. В выбранных программах конкурентов — пять или шесть блюд в день.</p></div>
+        <div><strong>Калорийность</strong><p>Ближе всего к меню Пироговой программа Balance от ProFood. Разница всего 13 ккал в день.</p></div>
+        <div><strong>Состав рациона</strong><p>У Пироговой в среднем на 24 г меньше белка и на 46 г больше жиров в день, чем у ProFood. Для линейки правильного питания стоит пересмотреть состав блюд.</p></div>
+      </div>
+      <details class="fold menu86"><summary>Сравнить рацион Пироговой с конкурентами по блюдам <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+      <div class="inner"><div class="control-line">
         <div class="switch rivals-switch controls" data-choice="brand" role="group" aria-label="Сравнить с сервисом"><button type="button" data-value="1" aria-pressed="true">ProFood</button><button type="button" data-value="0" aria-pressed="false">Perfect Balance</button><button type="button" data-value="2" aria-pressed="false">BeFit</button></div>
         <div class="daypicker compact controls" data-choice="day" role="group" aria-label="День для сравнения рационов"><button type="button" data-value="0" aria-pressed="true"><span>Пн</span></button><button type="button" data-value="1" aria-pressed="false"><span>Вт</span></button><button type="button" data-value="2" aria-pressed="false"><span>Ср</span></button><button type="button" data-value="3" aria-pressed="false"><span>Чт</span></button><button type="button" data-value="4" aria-pressed="false"><span>Пт</span></button><button type="button" data-value="5" aria-pressed="false"><span>Сб</span></button><button type="button" data-value="6" aria-pressed="false"><span>Вс</span></button></div>
       </div>
       <div id="duels"><div data-panel="day" data-id="0" class="paired"><h3 class="forprint">Понедельник</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1653,7 +1697,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1680,7 +1724,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1707,7 +1751,7 @@
             </section></div>
         </article></div><div data-panel="day" data-id="1" class="paired"><h3 class="forprint">Вторник</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1734,7 +1778,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1761,7 +1805,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1788,7 +1832,7 @@
             </section></div>
         </article></div><div data-panel="day" data-id="2" class="paired"><h3 class="forprint">Среда</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1815,7 +1859,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1842,7 +1886,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1869,7 +1913,7 @@
             </section></div>
         </article></div><div data-panel="day" data-id="3" class="paired"><h3 class="forprint">Четверг</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1896,7 +1940,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1923,7 +1967,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1950,7 +1994,7 @@
             </section></div>
         </article></div><div data-panel="day" data-id="4" class="paired"><h3 class="forprint">Пятница</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -1977,7 +2021,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2004,7 +2048,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2031,7 +2075,7 @@
             </section></div>
         </article></div><div data-panel="day" data-id="5" class="paired"><h3 class="forprint">Суббота</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2058,7 +2102,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2085,7 +2129,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2112,7 +2156,7 @@
             </section></div>
         </article></div><div data-panel="day" data-id="6" class="paired"><h3 class="forprint">Воскресенье</h3><article class="duel" data-panel="brand" data-id="0">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>Perfect Balance</h3><span>6 блюд · 11 600 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2139,7 +2183,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="1">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>ProFood</h3><span>5 блюд · 10 500 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2166,7 +2210,7 @@
             </section></div>
         </article><article class="duel" data-panel="brand" data-id="2">
           <div class="duel-names both">
-            <div><h3>Пироговая</h3><span>7 блюд · 9 900 ₽ в неделю</span></div>
+            <div><h3>Пироговая</h3><span>7 блюд · 9 929 ₽ по меню за неделю</span></div>
             <div><h3>BeFit</h3><span>5 блюд · 10 620 ₽ в неделю</span></div>
           </div>
           <div class="metrics"><div class="metric-line">
@@ -2192,36 +2236,7 @@
                 <div class="both"><div><div class="duel-food"><img src="assets/food/23.webp" alt="" width="96" height="72" loading="lazy"><div><b>Куриная отбивная с макаронами</b><span>250 г · 428 ккал</span></div></div><div class="duel-food"><img src="assets/food/36.webp" alt="" width="96" height="72" loading="lazy"><div><b>Блинчики с творогом</b><span>2 шт. · 100 г · 203 ккал</span></div></div></div><div><div class="duel-food"><img width="300" height="205" alt="" src="assets/market/2-6-4.webp" loading="lazy" decoding="async"><div><b>Булгур с куриной фриттатой и овощами</b><span>Ужин · 266 ккал</span></div></div></div></div>
             </section></div>
         </article></div></div>
-      <details class="fold averages"><summary>Средние показатели четырёх меню за неделю <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-        <div class="inner"><div class="tablebox overview"><table><thead><tr><th scope="col">Меню</th><th scope="col">Блюд в день</th><th scope="col">Ккал</th><th scope="col">Белки, г</th><th scope="col">Жиры, г</th><th scope="col">Углеводы, г</th><th scope="col">За 7 дней</th></tr></thead><tbody><tr><th scope="row">Пироговая</th><td data-label="Блюд в день">7</td><td data-label="Ккал">1 947</td><td data-label="Белки, г">80</td><td data-label="Жиры, г">121,6</td><td data-label="Углеводы, г">132</td><td data-label="За 7 дней">9 900 ₽</td></tr><tr><th scope="row">Perfect Balance · Slim Balance</th><td data-label="Блюд в день">6</td><td data-label="Ккал">1 783</td><td data-label="Белки, г">124,7</td><td data-label="Жиры, г">74,7</td><td data-label="Углеводы, г">152,9</td><td data-label="За 7 дней">11 600 ₽</td></tr><tr><th scope="row">ProFood · Balance</th><td data-label="Блюд в день">5</td><td data-label="Ккал">1 934</td><td data-label="Белки, г">104,3</td><td data-label="Жиры, г">75,3</td><td data-label="Углеводы, г">209,9</td><td data-label="За 7 дней">10 500 ₽</td></tr><tr><th scope="row">BeFit · Normal</th><td data-label="Блюд в день">5</td><td data-label="Ккал">1 409</td><td data-label="Белки, г">91,6</td><td data-label="Жиры, г">59,4</td><td data-label="Углеводы, г">126,9</td><td data-label="За 7 дней">10 620 ₽</td></tr></tbody></table></div>
-        <p>Все показатели питания приведены в среднем за день. За семь дней указана полная цена программы. Для «Пироговой» это предлагаемая цена стандартного набора.</p></div>
-      </details>
-      <section class="office-box" id="office">
-        <h3>Сколько стоит обед в офис</h3>
-        <p>Сопоставим один из вариантов бизнес-ланча на понедельник с похожими блюдами из каталога «Пироговой».</p>
-        <div class="office-pair">
-          <article>
-            <div class="lunch-pics">
-              <img src="assets/food/17.webp" loading="lazy" alt="Домашняя лапша с курицей">
-              <img src="assets/food/29.webp" loading="lazy" alt="Куриная отбивная с пюре">
-              <img src="assets/food/7.webp" loading="lazy" alt="Оливье">
-            </div>
-            <h4><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener noreferrer">Пироговая <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><strong>552 ₽</strong></h4>
-            <p>Лапша с курицей за 139 ₽, отбивная с пюре за 285 ₽ и оливье за 128 ₽. Без булочки и доставки.</p>
-          </article>
-          <article>
-            <div class="lunch-pics"><img src="assets/market/office.webp" loading="lazy" alt="Пример подачи бизнес-ланча на сайте кафе «Ешь, как дома!»"></div>
-            <h4><a href="https://yesh-kak-doma.ru/" target="_blank" rel="noopener noreferrer">Ешь, как дома!<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><strong>390 ₽</strong></h4>
-            <p>В понедельник можно выбрать домашнюю лапшу, куриную отбивную с пюре, оливье и булочку. На фото — другой вариант подачи из меню кафе.</p>
-          </article>
-        </div>
-        <p>Даже без булочки и доставки обед «Пироговой» дороже на <strong>162 ₽</strong>. Кафе доставляет бесплатно от шести порций. У <a href="https://gurmanfoodsurgut.ru/korporativnoe-pitanie">GurmanFood</a> обед с супом стоит от 525 ₽ при заказе от десяти обедов. Для офисов стоит отдельно рассчитать меню с общей доставкой.</p>
-      </section>
-      <div class="recommend">
-        <h3>Что доработать на кухне</h3>
-        <p>В субботу в меню около 62 г белка. Если заменить голубцы с пюре на куриное филе с рисом, получится около 74 г. Калорийность снизится примерно на 23 ккал, а сумма цен блюд вырастет на 58 ₽.</p>
-        <p>В следующую неделю стоит добавить тыквенный, грибной и чечевичный супы. Три новых рецепта позволят предлагать разные первые блюда все семь дней.</p>
-      </div>
+      </div></details>
     </div>
   </section>
 
@@ -2251,20 +2266,25 @@
       </div>
     </div>
     <p class="note">Цены за выбранный срок без скидки на первый заказ.</p>
+    <section id="discounts86"><h3>Сколько может стоить подписка на неделю</h3>
+<p>По меню 49 порций стоят <strong>9 929 ₽</strong>. Если заказать их четырьмя партиями, с доставкой получится <strong>10 129 ₽</strong>. В каждом варианте подписки ниже все четыре доставки по основной зоне уже включены в цену.</p>
+<div class="tablebox"><table><thead><tr><th scope="col">Скидка на блюда</th><th scope="col">Цена недели</th><th scope="col">В день</th><th scope="col">Скидка в рублях</th><th scope="col">Экономия с доставкой</th></tr></thead><tbody><tr><th scope="row">Без скидки</th><td data-label="Цена недели">9 929 ₽</td><td data-label="В день">1 418 ₽</td><td data-label="Скидка в рублях">0 ₽</td><td data-label="Экономия с доставкой">200 ₽</td></tr><tr><th scope="row">5%</th><td data-label="Цена недели">9 433 ₽</td><td data-label="В день">1 348 ₽</td><td data-label="Скидка в рублях">496 ₽</td><td data-label="Экономия с доставкой">696 ₽</td></tr><tr class="example86"><th scope="row">10%</th><td data-label="Цена недели">8 936 ₽</td><td data-label="В день">1 277 ₽</td><td data-label="Скидка в рублях">993 ₽</td><td data-label="Экономия с доставкой">1 193 ₽</td></tr><tr><th scope="row">15%</th><td data-label="Цена недели">8 440 ₽</td><td data-label="В день">1 206 ₽</td><td data-label="Скидка в рублях">1 489 ₽</td><td data-label="Экономия с доставкой">1 689 ₽</td></tr><tr><th scope="row">20%</th><td data-label="Цена недели">7 943 ₽</td><td data-label="В день">1 135 ₽</td><td data-label="Скидка в рублях">1 986 ₽</td><td data-label="Экономия с доставкой">2 186 ₽</td></tr></tbody></table></div>
+<p class="note">Скидку считаем от стоимости блюд. При скидке 10% покупатель сэкономит 993 ₽ на еде и ещё 200 ₽ на доставке. Чтобы выбрать цену, нужно учесть расходы кухни и стоимость всех четырёх поездок курьера.</p></section>
   </section>
   <section class="ink" id="compare">
     <div class="wrap chapter">
       <div class="chapter-heading">
-        <h2>Что получит покупатель за 9 900 ₽ в неделю</h2>
-        <p>Если заказать те же блюда на сайте четырьмя партиями, получится 10 129 ₽ с доставкой. Разница — всего <strong>229 ₽ за неделю</strong>. Главная выгода для покупателя в том, что он один раз выбирает меню, согласует даты и больше не собирает корзину каждый вечер.</p>
+        <h2>Как меняется выгода покупателя</h2>
+        <p>Для примера возьмём 9 900 ₽ в неделю с доставкой. Покупатель сэкономит 229 ₽ по сравнению с четырьмя отдельными заказами. Выберите другую цену, чтобы сравнить её с обычным заказом и предложениями в Сургуте.</p>
       </div>
       <div class="comparegrid">
         <div class="slide">
           <label for="price">Цена недели с доставкой по городу</label>
           <output id="amount" for="price">9 900 ₽</output>
-          <input class="controls" type="range" min="7500" max="12500" step="50" value="9900" id="price">
+          <input class="controls" type="range" min="7500" max="12500" step="1" value="9900" id="price">
           <div class="ends controls"><span>7 500 ₽</span><span>12 500 ₽</span></div>
           <div id="per" class="per">1 414 ₽ в день · 39 600 ₽ за 4 недели</div>
+          <div class="quick86 controls" role="group" aria-label="Скидка на блюда"><button type="button" data-rate="0" aria-pressed="false">Без скидки</button><button type="button" data-rate="5" aria-pressed="false">5%</button><button type="button" data-rate="10" aria-pressed="false">10%</button><button type="button" data-rate="15" aria-pressed="false">15%</button><button type="button" data-rate="20" aria-pressed="false">20%</button></div>
           <button type="button" class="reset controls" id="reset">Вернуть 9 900 ₽</button>
         </div>
         <div class="deltas" aria-live="polite">
@@ -2280,6 +2300,27 @@
       </div></details>
     </div>
   </section>
+  <div class="wrap"><section class="office-box" id="office">
+        <h3>Сколько стоит обед в офис</h3>
+        <p>Сопоставим один из вариантов бизнес-ланча на понедельник с похожими блюдами из каталога «Пироговой».</p>
+        <div class="office-pair">
+          <article>
+            <div class="lunch-pics">
+              <img src="assets/food/17.webp" loading="lazy" alt="Домашняя лапша с курицей">
+              <img src="assets/food/29.webp" loading="lazy" alt="Куриная отбивная с пюре">
+              <img src="assets/food/7.webp" loading="lazy" alt="Оливье">
+            </div>
+            <h4><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener noreferrer">Пироговая <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><strong>552 ₽</strong></h4>
+            <p>Лапша с курицей за 139 ₽, отбивная с пюре за 285 ₽ и оливье за 128 ₽. Без булочки и доставки.</p>
+          </article>
+          <article>
+            <div class="lunch-pics"><img src="assets/market/office.webp" loading="lazy" alt="Пример подачи бизнес-ланча на сайте кафе «Ешь, как дома!»"></div>
+            <h4><a href="https://yesh-kak-doma.ru/" target="_blank" rel="noopener noreferrer">Ешь, как дома!<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><strong>390 ₽</strong></h4>
+            <p>В понедельник можно выбрать домашнюю лапшу, куриную отбивную с пюре, оливье и булочку. На фото — другой вариант подачи из меню кафе.</p>
+          </article>
+        </div>
+        <p>Даже без булочки и доставки обед «Пироговой» дороже на <strong>162 ₽</strong>. Кафе доставляет бесплатно от шести порций. У <a href="https://gurmanfoodsurgut.ru/korporativnoe-pitanie">GurmanFood</a> обед с супом стоит от 525 ₽ при заказе от десяти обедов. Для офисов стоит отдельно рассчитать меню с общей доставкой.</p>
+      </section></div>
   <section id="launch" class="wrap chapter">
     <div class="chapter-heading">
       <h2>Как проверить спрос за четыре недели</h2>
@@ -2290,6 +2331,14 @@
       <li><strong>Первая неделя</strong><p>Предложить два дня за 2 950 ₽ покупателям готовых блюд на сайте и в приложении. В заказы пирогов вложить карточку со ссылкой на меню. Посчитать, сколько заказов пришло из каждой группы.</p></li>
       <li><strong>Следующие три недели</strong><p>После пробы предложить пять или семь дней. Перед последней доставкой показать следующее меню. Посчитать, сколько покупателей оплатили его по обычной цене, и спросить остальных, что им не подошло.</p></li>
     </ol>
+    <details class="fold prep86"><summary>Что подготовить на кухне до запуска <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+      <div class="inner"><ul>
+        <li>Сверить вес порций, калорийность и БЖУ с технологическими картами.</li>
+        <li>Подобрать блюда с большим содержанием белка и варианты порций разной калорийности.</li>
+        <li>Расширить выбор супов и гарниров, чтобы блюда реже повторялись в течение двух недель.</li>
+        <li>Для популярных блюд заранее подобрать замены и рассчитать их стоимость.</li>
+      </ul></div>
+    </details>
     <p class="clienttake"><strong>Сколько должна приносить неделя?</strong> Если хотим оставлять 10% от 9 900 ₽, на все расходы по одному заказу остаётся 8 910 ₽. Сюда входят продукты, работа кухни, упаковка, четыре доставки, привлечение клиента, списания, налоги и доля общих расходов. Это пример для расчёта. Фактическую прибыль покажут затраты «Пироговой».</p>
     <details class="fold"><summary>Как посчитать повторные заказы <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
       <div class="renewal">
@@ -2322,5 +2371,21 @@
   </section>
 </main>
 <script id="facts" type="application/json">{"base": 10583.333333333334, "regular": 10129, "proposal": 9900, "groups": [[{"name": "ProFood", "program": "Everyday", "kcal": 1540, "p5": 6750, "p7": 9000}, {"name": "Твой выбор", "program": "Коррекция фигуры", "kcal": 1400, "p5": 6750, "p7": 9300}, {"name": "Perfect Balance", "program": "Slim Balance", "kcal": 1525, "p5": 7950, "p7": 10900}], [{"name": "Твой выбор", "program": "Будь в форме", "kcal": 1800, "p5": 7000, "p7": 9650}, {"name": "ProFood", "program": "Balance", "kcal": 1934, "p5": 8000, "p7": 10500}, {"name": "Perfect Balance", "program": "Slim Balance", "kcal": 1800, "p5": 8400, "p7": 11600}]]}</script>
+<script>
+(() => {
+  const slider = document.getElementById('price');
+  const rates = document.querySelectorAll('.quick86 button');
+  const priceFor = b => Math.round(9929 * (100 - Number(b.dataset.rate)) / 100);
+  function syncRates() {
+    for (const b of rates) b.setAttribute('aria-pressed', String(slider.valueAsNumber === priceFor(b)));
+  }
+  for (const b of rates) b.addEventListener('click', () => {
+    slider.value = String(priceFor(b));
+    slider.dispatchEvent(new Event('input', {bubbles:true}));
+  });
+  slider.addEventListener('input',syncRates);
+  document.getElementById('reset').addEventListener('click', () => queueMicrotask(syncRates));
+})();
+</script>
 </body>
 </html>
