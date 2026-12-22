@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/logo.svg?v=b0a10c276ee4" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-cyrillic-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css?v=4a150de3bdaa">
-  <script src="assets/app.js?v=dfe2c1ea93f0" defer></script>
+
 <style>
 .signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,52px)}
 .signals>div{border-top:2px solid var(--accent);padding-top:15px;break-inside:avoid}
@@ -72,32 +72,18 @@
 .nutrition86 table{font-variant-numeric:tabular-nums;min-width:650px}
 .nutrition86 :is(th,td){padding:14px;text-align:right;vertical-align:middle}
 .nutrition86 tr>:first-child{text-align:left}
-.nutrition86 tr>:nth-child(2),#discounts86 .example86{background:#dcecff;color:#093c96;font-weight:650}
+.nutrition86 tr>:nth-child(2){background:#dcecff;color:#093c96;font-weight:650}
 .nutrition86 small{display:block;color:var(--muted);font-size:.84em;font-weight:450;margin-top:4px}
 .nutrition86 tr:last-child td{font-weight:650}
 .menu86 .control-line{margin-top:12px}
-#discounts86{scroll-margin-top:95px;border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
-#discounts86 h3+p{margin-top:14px;max-width:82ch}
-#discounts86 table{font-variant-numeric:tabular-nums}
-#discounts86 .example86 td{font-weight:650}
-.quick86{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
-.quick86 button{border:1px solid #95b9e2;border-radius:24px;color:white;background:transparent;padding:7px 13px;font-size:.94rem;cursor:pointer}
-.quick86 button:is(:hover,[aria-pressed=true]){color:#112741;background:#dcecff}
-.prep86{margin-top:28px}.prep86 ul{padding-left:22px}.prep86 li+li{margin-top:8px}
-#office{scroll-margin-top:90px}.office-pair article{background:var(--wash)}
-@media(min-width:781px){#discounts86 tr>:not(:first-child){text-align:right}}
 @media(max-width:780px){
 .week-facts{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.93rem}
 .findings86{grid-template-columns:1fr;gap:16px}
 .nutrition86 table{min-width:580px;font-size:.88rem}
 .nutrition86 :is(th,td){padding:10px 7px}
 .nutrition86 tr>:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 0 var(--line)}
-#discounts86 .tablebox tr{padding:12px}
-#discounts86 .tablebox td:before{white-space:normal}
-#discounts86 .tablebox td{white-space:nowrap}
-.quick86 button{padding:6px 10px;font-size:.87rem}
 }
-@media print{.nutrition86 table{min-width:0}.nutrition86 :is(th,td){padding:5pt}.nutrition86{overflow:visible}.quick86{display:none}}
+@media print{.nutrition86 table{min-width:0}.nutrition86 :is(th,td){padding:5pt}.nutrition86{overflow:visible}}
 #profiles summary a,#samples h3 a,#menus .nutrition86 a{color:var(--ink);text-decoration:none}
 #profiles summary a:is(:hover,:focus-visible),#samples h3 a:is(:hover,:focus-visible),#menus .nutrition86 a:is(:hover,:focus-visible){color:var(--accent)}
 #menus .nutrition86 a .icon,#samples h3 .icon{width:.75em;height:.75em;color:var(--accent)}
@@ -148,6 +134,79 @@
 #menus .nutrition86 :is(th,td){padding:9px 4px}
 }
 @media print{.byday86 :is(td,th){font-size:8pt;padding:5pt 2pt}}
+.plan86,#office{scroll-margin-top:var(--top)}
+.plan86{font-variant-numeric:tabular-nums}
+.plan86 h3{font-size:clamp(1.16rem,1.5vw,1.36rem);line-height:1.28}
+.volume86,.formats86,.tariffs86,.reach86,.offers86{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.volume86{grid-template-columns:1fr 1.2fr;align-items:center;background:var(--wash);border-radius:20px;padding:clamp(20px,3vw,38px);gap:4%}
+.volume86 p,.reach86 p,.formats86 p,.offers86 p,.conclusion86 p,.scope86 p,#office p+p{margin-top:10px}
+.plan86 .explain86,.volume86 p.explain86{font-size:.94rem;line-height:1.5;color:var(--muted);margin-top:16px;max-width:95ch}
+.volume86 table{table-layout:fixed}
+.volume86 th,.volume86 td{vertical-align:middle;text-align:right;padding:10px 6px}
+.volume86 th:first-child{text-align:left;width:28%}
+.volume86 tr>:last-child{width:44%}
+.volume86 td span{display:block;position:relative;color:var(--accent);font-size:clamp(1rem,1.48vw,1.28rem);font-weight:675;white-space:nowrap;padding-bottom:6px}
+.volume86 td span:after{content:'';position:absolute;right:0;bottom:0;width:var(--share);height:3px;background:var(--accent);border-radius:4px}
+.volume86 tbody tr:last-child>*{border:none}
+.formats86{margin-bottom:32px}
+.formats86 article,.offers86 article{background:white; border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2vw,28px)}
+.formats86 article>span{display:block;color:var(--accent);font-size:.92rem;font-weight:650;margin-bottom:14px}
+.reach86 p,.formats86 p,.offers86 ul{color:var(--muted)}
+.tariffs86{margin:18px 0 0;gap:0;background:#dfeeff;border-radius:16px;padding:22px 0}
+.tariffs86>div{padding:0 clamp(16px,2.3vw,32px);display:grid;gap:3px}
+.tariffs86>div+div{border-left:1px solid #b2cde9}
+.tariffs86 strong,.offers86 strong{letter-spacing:-.045em;line-height:1.18;font-weight:670;display:block;font-size:clamp(1.8rem,3vw,2.55rem);color:var(--accent)}
+.tariffs86 small{color:var(--muted);font-size:.9rem}
+.plan86 .fold{margin-top:24px}
+.plan86 .fold+.fold{margin-top:0}
+.check86,.offers86 ul{padding-left:1.2em}
+.check86 li+li,.offers86 li+li{margin-top:8px}
+.reach86{gap:28px 32px}
+.reach86 article{padding-top:18px;border-top:1px solid var(--line)}
+.reach86 h3{display:flex;align-items:center;gap:12px;font-size:1.14rem}
+.reach86 svg{flex:none;color:var(--accent)}
+.offers86{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.offers86 article{display:flex;flex-direction:column;--ink:#102d53;--accent:#104bc3;--muted:#345270;color:var(--ink);border:0;padding:clamp(22px,2.4vw,36px)}
+.offers86 article:first-child{background:#e5f1ff}
+.offers86 strong{margin:12px 0 4px;font-size:clamp(2.3rem,3.8vw,3.4rem)}
+.offers86 ul{margin:18px 0 24px}
+.offers86 li::marker{color:var(--accent)}
+.offers86 footer{margin-top:auto;padding-top:16px;border-top:1px solid #c1d3e6;font-weight:640;font-size:1rem}
+.scope86 th,.scope86 td{text-align:left;width:36%}
+.scope86 tr>:first-child{width:28%}
+.scope86 tbody tr:last-child>*{font-weight:680}
+.extra86,.scope86 p{color:var(--muted);font-size:.94rem}
+.extra86{margin-top:15px}
+.conclusion86{border-left:3px solid #8bc3ff;padding-left:22px;margin-top:34px;max-width:94ch}
+#summary .to-top{color:var(--muted)}
+@media screen and (max-width:1000px){.volume86{grid-template-columns:1fr;gap:12px}.reach86{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:780px){
+.formats86,.offers86,.tariffs86,.reach86{grid-template-columns:1fr;gap:14px}
+.formats86 article{display:grid;grid-template-columns:auto 1fr;gap:0 12px}
+.formats86 article>span{margin:0;line-height:1.73}
+.formats86 p{grid-column:2}
+.tariffs86{padding:16px;gap:12px}
+.tariffs86>div{padding:0;grid-template-columns:1fr auto;align-items:center}
+.tariffs86>div+div{border:0;border-top:1px solid #b2cde9;padding-top:12px}
+.tariffs86 strong{font-size:1.48rem;text-align:right}
+.tariffs86 span{grid-column:2;grid-row:2;font-size:.85rem;text-align:right}
+.tariffs86 small{grid-column:1;grid-row:2;font-size:.85rem}
+.volume86{padding:16px}
+.volume86 table{font-size:.85rem}
+.volume86 td span{font-size:1rem}
+.volume86 :is(td,th){padding:9px 2px}
+.volume86 th:first-child{width:30%}
+.volume86 tr>:last-child{width:40%}
+.scope86 table,.scope86 tbody,.scope86 tr,.scope86 tbody th{display:block;width:100%!important}
+.scope86 thead{display:none}
+.scope86 tr{padding:12px 0;border-bottom:1px solid var(--line)}
+.scope86 :is(td,th){border:none;padding:3px 0}
+.scope86 td{display:grid;grid-template-columns:64px 1fr;gap:6px;width:100%;line-height:1.42}
+.scope86 td:before{content:attr(data-label);color:var(--muted);font-size:.85rem}
+.conclusion86{padding-left:14px}
+}
+@media screen and (max-width:390px){.volume86 table{font-size:.77rem}.volume86 td span{font-size:.9rem}.tariffs86 small,.tariffs86 span{font-size:.77rem}.tariffs86 strong{font-size:1.25rem}.tariffs86 b{font-size:.9rem}.volume86 th:first-child{width:32%}}
+@media print{.plan86{break-before:auto!important}.plan86 article,.volume86,.tariffs86,.conclusion86{break-inside:avoid}.plan86 p,.plan86 li,.plan86 td,.plan86 th,.plan86 small,.offers86 footer{font-size:9pt!important}.plan86 .fold>.inner{display:block!important}.offers86 article{border:1px solid #b1c9de;padding:14px}.offers86 strong{font-size:22pt}.volume86{gap:12px;padding:10pt}.reach86{gap:10pt}.plan86 h3{font-size:12pt}.scope86 tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -165,7 +224,7 @@
   <div class="bar wrap">
     <a class="brand" href="#idea" aria-label="Пироговая компания. К началу"><img src="assets/logo.svg?v=b0a10c276ee4" alt="Пироговая компания" width="83" height="63"></a>
     <nav id="nav" aria-label="Разделы анализа">
-      <a href="#idea">Рынок</a><a href="#audience">Покупатели</a><a href="#companies">Конкуренты</a><a href="#week">Меню</a><a href="#menus">Сравнение</a><a href="#prices">Цены</a><a href="#launch">Запуск</a><a href="#summary">Итог</a>
+      <a href="#idea">Рынок</a><a href="#audience">Покупатели</a><a href="#companies">Конкуренты</a><a href="#week">Меню</a><a href="#menus">Сравнение</a><a href="#prospects">Перспективы</a><a href="#launch">Запуск</a><a href="#reach">Продвижение</a><a href="#summary">Стоимость</a>
     </nav>
     <div class="tools">
       <button class="print" type="button" aria-label="Печать" title="Распечатать обзор"><svg class="icon" aria-hidden="true"><use href="#printer"/></svg></button>
@@ -256,7 +315,7 @@
               <div class="inner">
                 <p>По будням принимают заказы до 10:00, привозят с 12:00 до 14:00. К каждому обеду добавляют булочку.</p>
                 <div class="tablebox"><table><thead><tr><th scope="col">День</th><th scope="col">Суп</th><th scope="col">Горячее с гарниром</th><th scope="col">Салат</th></tr></thead><tbody><tr><th scope="row">Пн</th><td data-label="Суп">Домашняя лапша</td><td data-label="Горячее с гарниром">Куриная отбивная с пюре</td><td data-label="Салат">Оливье</td></tr><tr><th scope="row">Вт</th><td data-label="Суп">Уха</td><td data-label="Горячее с гарниром">Мясная котлета с картофелем по-деревенски</td><td data-label="Салат">Крабовый</td></tr><tr><th scope="row">Ср</th><td data-label="Суп">Солянка</td><td data-label="Горячее с гарниром">Курица в сливочном соусе с макаронами</td><td data-label="Салат">Свежие овощи</td></tr><tr><th scope="row">Чт</th><td data-label="Суп">Борщ</td><td data-label="Горячее с гарниром">Жаркое из свинины</td><td data-label="Салат">Винегрет</td></tr><tr><th scope="row">Пт</th><td data-label="Суп">Гороховый суп</td><td data-label="Горячее с гарниром">Свиной гуляш с гречкой</td><td data-label="Салат">Свекольный</td></tr></tbody></table></div>
-                <a class="plain" href="#office">Сравнить обеды <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+                <a class="plain" href="#office">Цены на обеды <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
               </div></details>
 <details class="company lunch-row"><summary><b><a href="https://gurmanfoodsurgut.ru/korporativnoe-pitanie" target="_blank" rel="noopener noreferrer">GurmanFood<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></b><span>Корпоративная доставка от 10 обедов</span><strong>от 525 ₽ за обед</strong><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner"><p>В тариф «Оптимальный» входят салат или закуска, суп и горячее. Обеды привозят к согласованному времени. Для организаций доступна постоплата.</p></div></details>
 </div><div class="roster" data-panel="city" data-id="1"><h3 class="forprint">Москва</h3>
@@ -2226,152 +2285,183 @@
     </div>
   </section>
 
-  <section class="wrap chapter" id="prices">
-    <div class="chapter-heading">
-      <h2>Сколько стоят похожие рационы в Сургуте</h2>
-      <p id="priceIntro">Неделя питания на 1 800–2 000 ккал в сутки стоит от 9 650 до 11 600 ₽.</p>
-    </div>
-    <div class="switches controls">
-      <div class="switch" role="group" aria-label="Продолжительность" data-choice="length"><button type="button" data-value="5" aria-pressed="false">5 дней</button><button type="button" data-value="7" aria-pressed="true">7 дней</button></div>
-      <div class="switch" role="group" aria-label="Калорийность в день" data-choice="calories"><button type="button" data-value="0" aria-pressed="false">1 400–1 600 ккал</button><button type="button" data-value="1" aria-pressed="true">1 800–2 000 ккал</button></div>
-    </div>
-    <p class="forprint" id="selectedRange">7 дней · 1 800–2 000 ккал</p>
-    <div class="benchmark" aria-live="polite" aria-atomic="true">
-      <div class="bars" id="bars"><div class="barrow"><div class="bartext"><div><strong>Твой выбор</strong>
-    <span>Будь в форме · 1 800 ккал</span></div><b>9 650 ₽</b></div>
-    <div class="track"><i style="width:80.417%"></i></div></div><div class="barrow"><div class="bartext"><div><strong>ProFood</strong>
-    <span>Balance · 1 934 ккал</span></div><b>10 500 ₽</b></div>
-    <div class="track"><i style="width:87.500%"></i></div></div><div class="barrow"><div class="bartext"><div><strong>Perfect Balance</strong>
-    <span>Slim Balance · 1 800 ккал</span></div><b>11 600 ₽</b></div>
-    <div class="track"><i style="width:96.667%"></i></div></div></div>
-      <div class="avg">
-        <span id="avgLabel">В среднем за 7 дней</span>
-        <strong id="avgPrice">10 583 ₽</strong>
-        <span id="avgDay">1 512 ₽ в день</span>
-        <div class="median">Медиана <b id="median">10 500 ₽</b></div>
-      </div>
-    </div>
-    <p class="note">Цены за выбранный срок без скидки на первый заказ.</p>
-    <section id="discounts86"><h3>Сколько может стоить подписка на неделю</h3>
-<p>По меню 49 порций стоят <strong>9 929 ₽</strong>. Если заказать их четырьмя партиями, с доставкой получится <strong>10 129 ₽</strong>. В каждом варианте подписки ниже все четыре доставки по основной зоне уже включены в цену.</p>
-<div class="tablebox"><table><thead><tr><th scope="col">Скидка на блюда</th><th scope="col">Цена недели</th><th scope="col">В день</th><th scope="col">Скидка в рублях</th><th scope="col">Экономия с доставкой</th></tr></thead><tbody><tr><th scope="row">Без скидки</th><td data-label="Цена недели">9 929 ₽</td><td data-label="В день">1 418 ₽</td><td data-label="Скидка в рублях">0 ₽</td><td data-label="Экономия с доставкой">200 ₽</td></tr><tr><th scope="row">5%</th><td data-label="Цена недели">9 433 ₽</td><td data-label="В день">1 348 ₽</td><td data-label="Скидка в рублях">496 ₽</td><td data-label="Экономия с доставкой">696 ₽</td></tr><tr class="example86"><th scope="row">10%</th><td data-label="Цена недели">8 936 ₽</td><td data-label="В день">1 277 ₽</td><td data-label="Скидка в рублях">993 ₽</td><td data-label="Экономия с доставкой">1 193 ₽</td></tr><tr><th scope="row">15%</th><td data-label="Цена недели">8 440 ₽</td><td data-label="В день">1 206 ₽</td><td data-label="Скидка в рублях">1 489 ₽</td><td data-label="Экономия с доставкой">1 689 ₽</td></tr><tr><th scope="row">20%</th><td data-label="Цена недели">7 943 ₽</td><td data-label="В день">1 135 ₽</td><td data-label="Скидка в рублях">1 986 ₽</td><td data-label="Экономия с доставкой">2 186 ₽</td></tr></tbody></table></div>
-<p class="note">Скидку считаем от стоимости блюд. При скидке 10% покупатель сэкономит 993 ₽ на еде и ещё 200 ₽ на доставке. Чтобы выбрать цену, нужно учесть расходы кухни и стоимость всех четырёх поездок курьера.</p></section>
-  </section>
-  <section class="ink" id="compare">
-    <div class="wrap chapter">
-      <div class="chapter-heading">
-        <h2>Как меняется выгода покупателя</h2>
-        <p>Для примера возьмём 9 900 ₽ в неделю с доставкой. Покупатель сэкономит 229 ₽ по сравнению с четырьмя отдельными заказами. Выберите другую цену, чтобы сравнить её с обычным заказом и предложениями в Сургуте.</p>
-      </div>
-      <div class="comparegrid">
-        <div class="slide">
-          <label for="price">Цена недели с доставкой по городу</label>
-          <output id="amount" for="price">9 900 ₽</output>
-          <input class="controls" type="range" min="7500" max="12500" step="1" value="9900" id="price">
-          <div class="ends controls"><span>7 500 ₽</span><span>12 500 ₽</span></div>
-          <div id="per" class="per">1 414 ₽ в день · 39 600 ₽ за 4 недели</div>
-          <div class="quick86 controls" role="group" aria-label="Скидка на блюда"><button type="button" data-rate="0" aria-pressed="false">Без скидки</button><button type="button" data-rate="5" aria-pressed="false">5%</button><button type="button" data-rate="10" aria-pressed="false">10%</button><button type="button" data-rate="15" aria-pressed="false">15%</button><button type="button" data-rate="20" aria-pressed="false">20%</button></div>
-          <button type="button" class="reset controls" id="reset">Вернуть 9 900 ₽</button>
-        </div>
-        <div class="deltas" aria-live="polite">
-          <div><span>Среднее по трём программам на 1 800–2 000 ккал за 7 дней</span><strong>10 583 ₽</strong><p id="vsMarket"></p></div>
-          <div><span>Те же блюда «Пироговой» четырьмя заказами</span><strong>10 129 ₽</strong><p id="vsCart"></p></div>
-        </div>
-      </div>
-      <p id="priceComment">Разница с покупкой поштучно небольшая. В стоимость подписки стоит включить одну замену и перенос доставки.</p>
-      <details class="fold"><summary>Стоимость четырёх заказов с доставкой <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner">
-        <p>По <a href="https://pirogi86.ru/delivery" target="_blank" rel="noopener noreferrer">условиям доставки «Пироговой»<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a> в основной зоне заказы от 2 000 ₽ привозят бесплатно. Доплата 200 ₽ потребуется только за воскресенье. Для других районов и сильных морозов действуют отдельные тарифы.</p>
-        <div class="tablebox"><table><thead><tr><th scope="col">Дни питания</th><th scope="col">Блюда</th><th scope="col">Доставка</th><th scope="col">Всего</th></tr></thead><tbody><tr><th scope="row">Пн и вт</th><td data-label="Блюда">3 056 ₽</td><td data-label="Доставка">0 ₽</td><td data-label="Всего">3 056 ₽</td></tr><tr><th scope="row">Ср и чт</th><td data-label="Блюда">2 665 ₽</td><td data-label="Доставка">0 ₽</td><td data-label="Всего">2 665 ₽</td></tr><tr><th scope="row">Пт и сб</th><td data-label="Блюда">2 833 ₽</td><td data-label="Доставка">0 ₽</td><td data-label="Всего">2 833 ₽</td></tr><tr><th scope="row">Вс</th><td data-label="Блюда">1 375 ₽</td><td data-label="Доставка">200 ₽</td><td data-label="Всего">1 575 ₽</td></tr><tr><th scope="row">Итого</th><td data-label="Блюда">9 929 ₽</td><td data-label="Доставка">200 ₽</td><td data-label="Всего">10 129 ₽</td></tr></tbody></table></div>
-        <p>Привозить еду на два дня можно лишь после проверки сроков хранения каждого блюда.</p>
-      </div></details>
-    </div>
-  </section>
-  <div class="wrap"><section class="office-box" id="office">
-        <h3>Сколько стоит обед в офис</h3>
-        <p>Сопоставим один из вариантов бизнес-ланча на понедельник с похожими блюдами из каталога «Пироговой».</p>
-        <div class="office-pair">
-          <article>
-            <div class="lunch-pics">
-              <img src="assets/food/17.webp" loading="lazy" alt="Домашняя лапша с курицей">
-              <img src="assets/food/29.webp" loading="lazy" alt="Куриная отбивная с пюре">
-              <img src="assets/food/7.webp" loading="lazy" alt="Оливье">
-            </div>
-            <h4><a href="https://pirogi86.ru/#poleznaya-eda" target="_blank" rel="noopener noreferrer">Пироговая <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><strong>552 ₽</strong></h4>
-            <p>Лапша с курицей за 139 ₽, отбивная с пюре за 285 ₽ и оливье за 128 ₽. Без булочки и доставки.</p>
-          </article>
-          <article>
-            <div class="lunch-pics"><img src="assets/market/office.webp" loading="lazy" alt="Пример подачи бизнес-ланча на сайте кафе «Ешь, как дома!»"></div>
-            <h4><a href="https://yesh-kak-doma.ru/" target="_blank" rel="noopener noreferrer">Ешь, как дома!<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><strong>390 ₽</strong></h4>
-            <p>В понедельник можно выбрать домашнюю лапшу, куриную отбивную с пюре, оливье и булочку. На фото — другой вариант подачи из меню кафе.</p>
-          </article>
-        </div>
-        <p>Даже без булочки и доставки обед «Пироговой» дороже на <strong>162 ₽</strong>. Кафе доставляет бесплатно от шести порций. У <a href="https://gurmanfoodsurgut.ru/korporativnoe-pitanie">GurmanFood</a> обед с супом стоит от 525 ₽ при заказе от десяти обедов. Для офисов стоит отдельно рассчитать меню с общей доставкой.</p>
-      </section></div>
-  <section id="launch" class="wrap chapter">
-    <div class="chapter-heading">
-      <h2>Как проверить спрос за четыре недели</h2>
-      <p>Для первых продаж достаточно страницы в разделе «Полезная еда» на <a href="https://pirogi86.ru/">pirogi86.ru</a>. Покажем оба дня целиком, реальные фотографии, вес порций, цену и время доставки. Покупатель сможет оформить заказ в знакомой корзине. Переносы и замены на первом этапе возьмёт на себя оператор.</p>
-    </div>
-    <ol class="customer-steps">
-      <li><strong>До первого заказа</strong><p>Приготовить пробный набор и проверить вкус каждого блюда после хранения и разогрева. Подтвердить сроки годности. Сразу подготовить вторую неделю, чтобы предложить другое меню тем, кто вернётся.</p></li>
-      <li><strong>Первая неделя</strong><p>Предложить два дня за 2 950 ₽ покупателям готовых блюд на сайте и в приложении. В заказы пирогов вложить карточку со ссылкой на меню. Посчитать, сколько заказов пришло из каждой группы.</p></li>
-      <li><strong>Следующие три недели</strong><p>После пробы предложить пять или семь дней. Перед последней доставкой показать следующее меню. Посчитать, сколько покупателей оплатили его по обычной цене, и спросить остальных, что им не подошло.</p></li>
-    </ol>
-    <details class="fold prep86"><summary>Что подготовить на кухне до запуска <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-      <div class="inner"><ul>
-        <li>Сверить вес порций, калорийность и БЖУ с технологическими картами.</li>
-        <li>Подобрать блюда с большим содержанием белка и варианты порций разной калорийности.</li>
-        <li>Расширить выбор супов и гарниров, чтобы блюда реже повторялись в течение двух недель.</li>
-        <li>Для популярных блюд заранее подобрать замены и рассчитать их стоимость.</li>
-      </ul></div>
-    </details>
-    <p class="clienttake"><strong>Сколько должна приносить неделя?</strong> Если хотим оставлять 10% от 9 900 ₽, на все расходы по одному заказу остаётся 8 910 ₽. Сюда входят продукты, работа кухни, упаковка, четыре доставки, привлечение клиента, списания, налоги и доля общих расходов. Это пример для расчёта. Фактическую прибыль покажут затраты «Пироговой».</p>
-    <details class="fold"><summary>Как посчитать повторные заказы <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-      <div class="renewal">
-        <h3>Сколько покупателей возвращается</h3>
-        <p>Для примера взяли 30 покупателей пробного набора. После запуска подставьте результаты одной группы за одинаковый срок.</p>
-        <div class="renewal-grid">
-          <label>Получили пробу<input id="tries" type="number" value="30" min="0" max="99999" inputmode="numeric" step="1"></label>
-          <label>Купили 5 или 7 дней<input id="buyers" type="number" value="10" min="0" max="99999" inputmode="numeric" step="1"></label>
-          <label>Продлили ещё раз<input id="repeats" type="number" value="5" min="0" max="99999" inputmode="numeric" step="1"></label>
-        </div>
-        <div class="results" role="status"><span id="paidRatio"></span><span id="repeatRatio"></span><span id="allRatio"></span></div>
-        <p>Если пробу покупают, а на неделю не переходят, проверьте цену, объём еды и удобство графика. Если уходят после первой недели, начните с отзывов о блюдах, повторах и качестве после разогрева.</p>
-      </div>
-    </details>
-  </section>
-  <section id="summary" class="ink">
-    <div class="wrap chapter">
-      <div class="chapter-heading">
-        <h2>С чего предлагаем начать</h2>
-        <p>Один вариант домашнего меню на человека и три срока на выбор. Начать можно с двух дней без автопродления. Если покупателю понравятся блюда и подойдёт график, он сможет заказать будни или полную неделю.</p>
-      </div>
-      <div class="packages"><div><h3>Пробный набор</h3><span>2 дня · 14 блюд · 1 доставка</span>
-                        <strong>2 950 ₽</strong><span>1 475 ₽ в день</span></div><div><h3>Пять будней</h3><span>5 дней · 35 блюд · 3 доставки</span>
-                        <strong>7 250 ₽</strong><span>1 450 ₽ в день</span></div><div><h3>Полная неделя</h3><span>7 дней · 49 блюд · 4 доставки</span>
-                        <strong>9 900 ₽</strong><span>1 414 ₽ в день</span></div></div>
-      <p class="summary-note">Предварительные цены с доставкой по основной зоне Сургута. Перед запуском нужно подтвердить себестоимость и сроки хранения блюд.</p>
-      <p class="verdict">Расширять доставку стоит, когда покупатели возвращаются за следующей неделей без скидки и каждый заказ приносит прибыль. Если людям нравятся блюда, но еды слишком много, следующим предложением станут обеды и ужины без завтраков.</p>
-      <a class="plain to-top" href="#idea">К началу <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-    </div>
-  </section>
+  <section id="prospects" class="wrap chapter plan86">
+  <div class="chapter-heading">
+    <h2>Стоит ли запускать доставку рационов?</h2>
+    <p><strong>Рекомендуем начать с пробных продаж на сайте Пироговой.</strong> Кухня, доставка и постоянные покупатели уже есть. За первый месяц можно проверить, сколько людей возвращаются за следующей неделей и сколько Пироговая зарабатывает на каждом заказе.</p>
+  </div>
+  <div class="volume86">
+    <div><h3>Выручка и нагрузка на кухню</h3>
+    <p>Для расчёта взяли полный рацион за <b>8 990 ₽ в неделю</b>. Каждый покупатель заказывает по семь блюд в день и оплачивает четыре недели подряд.</p>
+    <p class="explain86">Это примеры при разном числе постоянных покупателей. Для расчёта прибыли нужно вычесть все расходы.</p></div>
+    <table aria-label="Выручка за четыре недели и объём производства"><thead><tr><th scope="col">Покупатели</th><th scope="col">Порций в день</th><th scope="col">Выручка за 4 недели</th></tr></thead><tbody>
+    <tr><th scope="row">10</th><td>70</td><td><span style="--share:20%">359 600 ₽</span></td></tr>
+<tr><th scope="row">20</th><td>140</td><td><span style="--share:40%">719 200 ₽</span></td></tr>
+<tr><th scope="row">30</th><td>210</td><td><span style="--share:60%">1 078 800 ₽</span></td></tr>
+<tr><th scope="row">50</th><td>350</td><td><span style="--share:100%">1 798 000 ₽</span></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="launch" class="wash plan86"><div class="wrap chapter">
+  <div class="chapter-heading"><h2>Что предлагаем запустить</h2>
+  <p>Начнём с домашней еды на несколько дней. Покупатель сможет заказать полный рацион или выбрать только те приёмы пищи, на которые у него не хватает времени.</p></div>
+  <div class="formats86">
+    <article><span>01</span><h3>Полный рацион</h3><p>Завтрак, обед, полдник и ужин на одного человека. Семь блюд в день, меню на пять или семь дней.</p></article>
+    <article><span>02</span><h3>Обеды и ужины</h3><p>Для тех, кто завтракает дома. Днём можно взять обед на работу, вечером — разогреть готовый ужин.</p></article>
+    <article><span>03</span><h3>Обеды на будни</h3><p>Пять обедов с понедельника по пятницу. Для организаций объединим заказы сотрудников с доставкой к обеденному перерыву.</p></article>
+  </div>
+  <h3>Предварительные цены на полный рацион</h3>
+  <div class="tariffs86">
+    <div><b>На пробу · 2 дня</b><strong>2 490 ₽</strong><span>1 245 ₽ в день</span><small>14 блюд · 1 доставка</small></div><div><b>Пять будней</b><strong>6 490 ₽</strong><span>1 298 ₽ в день</span><small>35 блюд · 3 доставки</small></div><div><b>Полная неделя</b><strong>8 990 ₽</strong><span>1 284 ₽ в день</span><small>49 блюд · 4 доставки</small></div>
+  </div>
+  <p class="explain86">Пробный набор доступен один раз, без автопродления. Цены включают доставку по основной зоне Сургута. Перед запуском Пироговой нужно подтвердить себестоимость, сроки хранения и график доставки.</p>
+  <details class="fold"><summary>Что подготовить на кухне <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner">
+    <ul class="check86"><li>Сверить вес порций, калорийность и БЖУ с технологическими картами. Для будущей линейки правильного питания проработать блюда с большим содержанием белка.</li>
+    <li>Составить меню на две недели, расширить выбор супов и гарниров, подобрать замены и варианты порций.</li>
+    <li>Проверить сроки годности каждого блюда, условия перевозки и вкус после разогрева. По результатам утвердить частоту доставок.</li>
+    <li>Для каждого формата посчитать затраты на продукты, работу кухни, упаковку, доставку, списания, привлечение покупателя, налоги и долю общих расходов.</li></ul>
+  </div></details>
+  <details class="fold" id="office"><summary>Сколько может стоить обед для офиса <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><div class="inner">
+    <p>Лапша с курицей, отбивная с пюре и оливье по меню Пироговой стоят <strong>552 ₽</strong> без доставки. В «Ешь, как дома!» похожий комплекс с булочкой стоит <strong>390 ₽</strong>, от шести порций доставка бесплатная. У GurmanFood комплекс с супом и горячим стоит от <strong>525 ₽</strong> при заказе от десяти обедов.</p>
+    <p>Для офисов предлагаем рассчитать отдельное меню и минимальное число порций на один адрес. От этого зависит, какую цену можно предложить организациям.</p></div></details>
+</div></section>
+<section id="reach" class="wrap chapter plan86">
+  <div class="chapter-heading"><h2>Как привлекать покупателей</h2><p>Первые заказы предлагаем получить через сайт и действующую доставку. Параллельно можно проверить спрос в офисах. Для привлечения новой аудитории предусмотрели тестовую рекламу в варианте с отдельным сайтом.</p></div>
+  <div class="reach86"><article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a5 5 0 0 1 4 5v1"/></svg>Постоянные покупатели</h3><p>Предложить пробный набор тем, кто уже заказывает готовые блюда. Для рассылок использовать базу клиентов, согласившихся получать предложения.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 10h8M8 14h3v3H8zM15 14h1v3h-2"/></svg>Вкладыши в заказы</h3><p>Вложить в заказы Пироговой листовку с предложением двух дней питания за 2 490 ₽. Отдельный QR-код поможет отследить заказы.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2M6 13h7M6 16h4"/></svg>Сайт Пироговой</h3><p>Разместить предложение на главной странице, в меню сайта и после оформления заказа. На странице набора показать блюда на оба дня.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 21V3h12v18M16 9h4v12M8 7h.5M11.5 7h.5M8 11h.5M11.5 11h.5M8 21v-5h4v5"/></svg>Организации</h3><p>Предложить пробный обед сотрудникам ближайших офисов, клиник и автосалонов. Согласовать общую доставку и время перерыва.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>Яндекс Директ</h3><p>Проверить спрос в Сургуте по запросам о еде на неделю, готовых рационах и обедах в офис. Сравнить стоимость оплаченного заказа по каждому направлению.</p></article>
+<article><h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>Соцсети и ретаргетинг</h3><p>Показать реальные порции и распаковку заказа на два дня. Напомнить о пробном наборе тем, кто уже смотрел меню на сайте.</p></article></div>
+</section>
+<section id="summary" class="ink plan86"><div class="wrap chapter">
+  <div class="chapter-heading"><h2>Варианты запуска и стоимость</h2></div>
+  <div class="offers86">
+    <article><h3>Тестовый запуск</h3><strong>30 000 ₽</strong><p>Проверим спрос среди покупателей Пироговой на действующем сайте.</p>
+    <ul><li>Оформим раздел с готовыми наборами, меню по дням и выбором срока.</li><li>Подключим заказ через корзину или форму с подтверждением оператором.</li><li>Подготовим баннеры, макет вкладыша и настроим отслеживание заказов.</li></ul>
+    <footer>30 000 ₽ за работу · без платной рекламы</footer></article>
+    <article><h3>Отдельный проект</h3><strong>150 000 ₽</strong><p>Разработаем самостоятельный сайт с конструктором питания и запустим рекламу в Сургуте.</p>
+    <ul><li>Создадим адаптивный сайт с каталогом программ и меню по дням.</li><li>Добавим выбор приёмов пищи, замену блюд и автоматический пересчёт цены.</li><li>Разместим предложение на сайте Пироговой, подготовим вкладыш, настроим аналитику и Яндекс Директ.</li></ul>
+    <footer>130 000 ₽ за работу + 20 000 ₽ на рекламу</footer></article>
+  </div>
+  <details class="fold scope86"><summary>Сравнить состав работ и бюджет <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+  <div class="inner"><table aria-label="Состав работ по двум вариантам запуска"><thead><tr><th scope="col">Состав работ</th><th scope="col">Тестовый запуск</th><th scope="col">Отдельный проект</th></tr></thead><tbody><tr><th scope="row">Площадка</th><td data-label="Тест">Раздел pirogi86.ru</td><td data-label="Проект">Отдельный сайт и размещение на pirogi86.ru</td></tr>
+<tr><th scope="row">Дизайн</th><td data-label="Тест">В стиле Пироговой</td><td data-label="Проект">Индивидуальный дизайн</td></tr>
+<tr><th scope="row">Меню</th><td data-label="Тест">Готовые наборы по дням, фото и цены</td><td data-label="Проект">Каталог рационов с фото, составом и БЖУ</td></tr>
+<tr><th scope="row">Выбор питания</th><td data-label="Тест">Готовый набор и срок</td><td data-label="Проект">Конструктор по дням и приёмам пищи</td></tr>
+<tr><th scope="row">Замены</th><td data-label="Тест">Через оператора</td><td data-label="Проект">На сайте из доступных вариантов</td></tr>
+<tr><th scope="row">Стоимость заказа</th><td data-label="Тест">Фиксированная за набор</td><td data-label="Проект">Пересчитывается при изменении меню</td></tr>
+<tr><th scope="row">Оформление</th><td data-label="Тест">Корзина Пироговой или форма заявки</td><td data-label="Проект">Оформление на сайте с подтверждением оператором</td></tr>
+<tr><th scope="row">Материалы</th><td data-label="Тест">Баннеры и макет вкладыша</td><td data-label="Проект">Баннеры и макет вкладыша</td></tr>
+<tr><th scope="row">Аналитика</th><td data-label="Тест">Источники заявок и заказов</td><td data-label="Проект">Источники заказов и результаты рекламы</td></tr>
+<tr><th scope="row">Контекстная реклама</th><td data-label="Тест">Без платного запуска</td><td data-label="Проект">Настройка и тестовая кампания</td></tr>
+<tr><th scope="row">Наши работы</th><td data-label="Тест">30 000 ₽</td><td data-label="Проект">130 000 ₽</td></tr>
+<tr><th scope="row">Рекламный бюджет</th><td data-label="Тест">0 ₽</td><td data-label="Проект">20 000 ₽</td></tr>
+<tr><th scope="row">Всего на запуск</th><td data-label="Тест">30 000 ₽</td><td data-label="Проект">150 000 ₽</td></tr></tbody></table>
+  <p>В отдельном проекте 110 000 ₽ заложено на проектирование, дизайн и разработку сайта, 10 000 ₽ — на размещение на pirogi86.ru и рекламные материалы, ещё 10 000 ₽ — на настройку рекламы и аналитики.</p>
+  <p>При переходе с тестового запуска на отдельный сайт в течение трёх месяцев можно обсудить зачёт стоимости работ, которые получится использовать повторно.</p>
+  <p>В обоих вариантах Пироговая предоставляет фотографии, цены и состав блюд, готовит и доставляет заказы. Обработку заявок и переносы ведёт оператор Пироговой. Личный кабинет, автосписания и интеграцию с производственной системой можно оценить отдельно.</p></div></details>
+  <p class="extra86">Предварительная оценка запуска. Печать вкладышей, новая фотосъёмка и дальнейшее ведение рекламы в стоимость не входят.</p>
+  <div class="conclusion86"><h3>Наша рекомендация</h3><p>Начать с раздела на сайте Пироговой за <strong>30 000 ₽</strong>. В первый месяц отследить, сколько покупателей после пробных двух дней оплачивают пять или семь дней и сколько возвращаются за следующей неделей по обычной цене.</p>
+  <p>Если покупатели заказывают снова, каждый рацион приносит прибыль и кухня справляется с нагрузкой, стоит перейти к отдельному сайту и расширить рекламу.</p></div>
+  <a class="plain to-top" href="#idea">К началу <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</div></section>
 </main>
-<script id="facts" type="application/json">{"base": 10583.333333333334, "regular": 10129, "proposal": 9900, "groups": [[{"name": "ProFood", "program": "Everyday", "kcal": 1540, "p5": 6750, "p7": 9000}, {"name": "Твой выбор", "program": "Коррекция фигуры", "kcal": 1400, "p5": 6750, "p7": 9300}, {"name": "Perfect Balance", "program": "Slim Balance", "kcal": 1525, "p5": 7950, "p7": 10900}], [{"name": "Твой выбор", "program": "Будь в форме", "kcal": 1800, "p5": 7000, "p7": 9650}, {"name": "ProFood", "program": "Balance", "kcal": 1934, "p5": 8000, "p7": 10500}, {"name": "Perfect Balance", "program": "Slim Balance", "kcal": 1800, "p5": 8400, "p7": 11600}]]}</script>
 <script>
 (() => {
-  const slider = document.getElementById('price');
-  const rates = document.querySelectorAll('.quick86 button');
-  const priceFor = b => Math.round(9929 * (100 - Number(b.dataset.rate)) / 100);
-  function syncRates() {
-    for (const b of rates) b.setAttribute('aria-pressed', String(slider.valueAsNumber === priceFor(b)));
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const all = (s) => Array.from(document.querySelectorAll(s));
+  function updateChoice(group, button) {
+    const name = group.dataset.choice;
+    const value = button.dataset.value;
+    const hold = document.documentElement.classList.contains('ready') && ['brand','day','length','breakdown'].includes(name) && group.getBoundingClientRect().top > 0;
+    const top = hold ? group.getBoundingClientRect().top : 0;
+
+    for (const b of all('[data-choice="' + name + '"] button')) {
+      b.setAttribute('aria-pressed', String(b.dataset.value === value));
+    }
+    if (name === 'length') {
+      for (const val of all('[data-five]')) val.textContent = value === '7' ? val.dataset.seven : val.dataset.five;
+      for (const label of all('.term')) label.textContent = value + ' дней';
+    }
+    for (const panel of all('[data-panel="' + name + '"]')) panel.hidden = panel.dataset.id !== value;
+    if (hold) {
+      const dy = group.getBoundingClientRect().top - top;
+      if (Math.abs(dy)>1) window.scrollBy({top:dy,behavior:'instant'});
+    }
   }
-  for (const b of rates) b.addEventListener('click', () => {
-    slider.value = String(priceFor(b));
-    slider.dispatchEvent(new Event('input', {bubbles:true}));
+  for (const group of all('[data-choice]')) {
+    updateChoice(group,group.querySelector('[aria-pressed="true"]'));
+    group.addEventListener('click', event => {
+      const b = event.target.closest('button');
+      if (b) updateChoice(group,b);
+    });
+    group.addEventListener('keydown', event => {
+      if (!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const items = Array.from(group.querySelectorAll('button'));
+      const d = ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1;
+      const button = items[(items.indexOf(event.target) + d + items.length) % items.length];
+      button.focus();
+      updateChoice(group,button);
+    });
+  }
+  const office = $('#office');
+  const revealOffice = () => { if (location.hash === '#office') office.open = true; };
+  window.addEventListener('hashchange', revealOffice);
+  revealOffice();
+  const nav = $('#nav');
+  const toggle = $('.toggle');
+  function openNav(value) {
+    toggle.setAttribute('aria-expanded',String(value));
+    nav.classList.toggle('expanded',value);
+  }
+  toggle.addEventListener('click', () => openNav(!nav.classList.contains('expanded')));
+  document.addEventListener('click', e => { if (!toggle.contains(e.target)) openNav(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('expanded')) { openNav(false); toggle.focus(); }
   });
-  slider.addEventListener('input',syncRates);
-  document.getElementById('reset').addEventListener('click', () => queueMicrotask(syncRates));
+  const links = all('#nav a');
+  const sections = links.map(a => $(a.hash));
+  const indicator = $('.progress');
+  function onScroll() {
+    const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight-3;
+    const current = atBottom ? sections.length-1 : sections.filter(s => s.getBoundingClientRect().top <= 145).length - 1;
+    links.forEach((l,i) => {
+      if (i === current) l.setAttribute('aria-current','location');
+      else l.removeAttribute('aria-current');
+    });
+    indicator.style.transform = 'scaleX(' + Math.min(1,Math.max(0,window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))) + ')';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  document.addEventListener('toggle',onScroll,true);
+  const full = $('.fullscreen');
+  full.hidden = !document.fullscreenEnabled;
+  full.addEventListener('click',async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { full.hidden = true; }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    full.title = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+    full.setAttribute('aria-label',full.title);
+  });
+  let openedForPrint = [];
+  $('.print').addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint', () => {
+    openedForPrint = all('details:not([open])');
+    openedForPrint.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    openedForPrint.forEach(d => { d.open = false; });
+    openedForPrint = [];
+  });
+  document.documentElement.classList.add('ready');
+  onScroll();
 })();
 </script>
-</body>
-</html>
+</body></html>
